@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-23T15:19:12.012Z",
+  "updatedAt": "2026-11-29T14:37:42.758Z",
   "syncCode": "JP-UHKQBF",
   "appState": {
     "tripCode": "JP-UHKQBF",
@@ -253,27 +253,6 @@
     "jpyRate": 0.215,
     "fixedExpenses": [
       {
-        "id": "fx-1795434931008",
-        "type": "住宿費用",
-        "item": "Day1",
-        "currency": "TWD",
-        "amount": 1171
-      },
-      {
-        "id": "fx-1795434938744",
-        "type": "住宿費用",
-        "item": "Day2",
-        "currency": "TWD",
-        "amount": 1296
-      },
-      {
-        "id": "fx-1795434951663",
-        "type": "住宿費用",
-        "item": "Day3",
-        "currency": "TWD",
-        "amount": 1920
-      },
-      {
         "id": "fx-1795434972763",
         "type": "住宿費用",
         "item": "Day4",
@@ -300,6 +279,13 @@
         "item": "Day4-5",
         "currency": "JPY",
         "amount": 23864
+      },
+      {
+        "id": "fx-1795963046966",
+        "type": "住宿費用",
+        "item": "Day1-3",
+        "currency": "JPY",
+        "amount": 33284
       }
     ],
     "expensesByDay": {},
