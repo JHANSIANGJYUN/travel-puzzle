@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T00:36:39.482Z",
+  "updatedAt": "2026-11-29T14:51:37.388Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -38,7 +38,7 @@
     "useSecondJrPass": false,
     "jrPassId2": "jr-kansai-wide-5",
     "jrPassStartDay2": 4,
-    "activeDay": 4,
+    "activeDay": 3,
     "timelineViewMode": "overview",
     "dayStartTimes": {
       "1": "20:15",
@@ -66,7 +66,7 @@
     "dayHotels": {
       "1": "遠東悅樂大阪難波南酒店",
       "2": "Urban Kyoto Eki Nishi",
-      "3": "新大阪微笑飯店"
+      "3": "東橫INN 新大阪東口"
     },
     "dropLuggageFirst": {
       "1": true,
@@ -922,6 +922,13 @@
         "detailText": "沿途步行前往約 5 分（距離約 0.3 km）",
         "fareText": "步行免費 ¥0",
         "ts": 1795446554149
+      },
+      "TRANSIT|Urban Kyoto Eki Nishi|東橫INN 新大阪東口": {
+        "minutes": 72,
+        "modeBadge": "🚄 JR 新快速／特急直達（約 46 km）",
+        "detailText": "搭乘 JR 幹線列車含兩端步行轉乘約 72 分",
+        "fareText": "原價車資 ¥1,000（持 JR PASS 可全額折抵）",
+        "ts": 1795963101488
       }
     },
     "trashBin": [
