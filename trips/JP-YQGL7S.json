@@ -1,0 +1,130 @@
+{
+  "updatedAt": "2026-11-29T15:28:29.143Z",
+  "syncCode": "JP-YQGL7S",
+  "appState": {
+    "tripCode": "JP-YQGL7S",
+    "tripTitle": "暫定鳥取6日",
+    "tripAuthor": "旅人手札",
+    "coverUrl": "",
+    "startDate": "2027-04-29",
+    "endDate": "2027-05-04",
+    "travelers": 2,
+    "region": "kansai",
+    "extraRegions": [
+      "sanin",
+      "sanyo"
+    ],
+    "outboundFlight": {
+      "code": "AK176",
+      "airline": "AirAsia 亞洲航空",
+      "airport": "關西國際機場 (KIX)",
+      "terminal": "T1",
+      "time": "19:30",
+      "aircraft": "A321neo",
+      "region": "kansai"
+    },
+    "inboundFlight": {
+      "code": "AK177",
+      "airline": "AirAsia 亞洲航空",
+      "airport": "關西國際機場 (KIX)",
+      "terminal": "T1",
+      "time": "20:45",
+      "aircraft": "A321neo",
+      "region": "kansai"
+    },
+    "drivingMode": false,
+    "rentalCost": 32000,
+    "tollFuelCost": 8500,
+    "useJrPass": true,
+    "jrPassId": "jr-kansai-wide-5",
+    "jrPassStartDay": 2,
+    "useSecondJrPass": true,
+    "jrPassId2": "jr-haruka-oneway",
+    "jrPassStartDay2": 1,
+    "activeDay": 2,
+    "timelineViewMode": "single",
+    "dayStartTimes": {
+      "1": "20:15",
+      "2": "09:00",
+      "3": "09:00",
+      "4": "09:30"
+    },
+    "dayHotels": {
+      "1": "Via Inn Shin Osaka West",
+      "2": "Via Inn Shin Osaka West",
+      "3": "東橫INN 新大阪東口"
+    },
+    "dropLuggageFirst": {
+      "1": false,
+      "2": true,
+      "3": false
+    },
+    "activitiesByDay": {
+      "1": [],
+      "2": [],
+      "3": [],
+      "4": []
+    },
+    "manualTransitMinutes": {},
+    "routeCache": {
+      "TRANSIT|關西國際機場 (KIX)|東橫INN 大阪難波西": {
+        "minutes": 73,
+        "modeBadge": "🚆 南海電鐵特急 Rapi:t / 空港急行直達最快",
+        "detailText": "南海空港線一班車直達難波加兩端步行約 73 分（若改搭 JR 需在天王寺/新今宮轉乘約 85 分）",
+        "fareText": "原價車資 ¥970（南海空港急行／特急 Rapi:t ¥1,490）",
+        "ts": 1795964338798
+      },
+      "TRANSIT|關西國際機場 (KIX)|VIA INN": {
+        "minutes": 73,
+        "modeBadge": "🚄 JR 新快速／特急直達（約 51 km）",
+        "detailText": "搭乘 JR 幹線列車含兩端步行轉乘約 73 分",
+        "fareText": "原價車資 ¥1,080（持 JR PASS 可全額折抵）",
+        "ts": 1795964403373
+      },
+      "TRANSIT|關西國際機場 (KIX)|Via Inn Shin Osaka West": {
+        "minutes": 81,
+        "modeBadge": "🚄 JR 新快速／特急直達（約 61 km）",
+        "detailText": "搭乘 JR 幹線列車含兩端步行轉乘約 81 分",
+        "fareText": "原價車資 ¥1,240（持 JR PASS 可全額折抵）",
+        "ts": 1795965538860
+      },
+      "TRANSIT|Via Inn Shin Osaka West|東橫INN 新大阪東口": {
+        "minutes": 17,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 17 分（距離約 1.1 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1795965540171
+      }
+    },
+    "trashBin": [],
+    "trashDrawerOpen": false,
+    "jpyRate": 0.215,
+    "fixedExpenses": [
+      {
+        "id": "fx-1795965591458",
+        "type": "住宿費用",
+        "item": "Day1-2",
+        "currency": "JPY",
+        "amount": 11010
+      },
+      {
+        "id": "fx-1795965704428",
+        "type": "機票費用",
+        "item": "去程",
+        "currency": "TWD",
+        "amount": 2575
+      },
+      {
+        "id": "fx-1795965724095",
+        "type": "機票費用",
+        "item": "回程",
+        "currency": "TWD",
+        "amount": 3148
+      }
+    ],
+    "expensesByDay": {},
+    "recFilter": "all",
+    "customRecItems": [],
+    "expenseSelectedDay": 1
+  }
+}
