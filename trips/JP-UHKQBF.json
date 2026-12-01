@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T14:38:01.510Z",
+  "updatedAt": "2026-12-01T13:29:59.348Z",
   "syncCode": "JP-UHKQBF",
   "appState": {
     "tripCode": "JP-UHKQBF",
@@ -38,7 +38,7 @@
     "useSecondJrPass": false,
     "jrPassId2": "jr-haruka-oneway",
     "jrPassStartDay2": 1,
-    "activeDay": 1,
+    "activeDay": 3,
     "timelineViewMode": "single",
     "dayStartTimes": {
       "1": "16:20",
@@ -47,8 +47,8 @@
       "4": "09:30"
     },
     "dayHotels": {
-      "1": "皇冠山飯店 金澤",
-      "2": "皇冠山飯店 金澤",
+      "1": "金澤西口站前微笑飯店",
+      "2": "金澤西口站前微笑飯店",
       "3": "皇冠山飯店 金澤",
       "4": "SMART PLACE INN Kyoto Nijojo-mae Station",
       "5": "東橫INN 新大阪東口",
@@ -246,6 +246,34 @@
         "detailText": "搭乘 JR 幹線列車含兩端步行轉乘約 90 分",
         "fareText": "原價車資 ¥1,520（持 JR PASS 可全額折抵）",
         "ts": 1795435625984
+      },
+      "TRANSIT|麵屋大河|金澤西口站前微笑飯店": {
+        "minutes": 20,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 20 分（距離約 1.1 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796131410879
+      },
+      "TRANSIT|金澤西口站前微笑飯店|近江町市場": {
+        "minutes": 23,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 23 分（距離約 2.0 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796131411408
+      },
+      "TRANSIT|兼六園|金澤西口站前微笑飯店": {
+        "minutes": 30,
+        "modeBadge": "🚃 JR 在來線／地鐵轉乘",
+        "detailText": "市區電車轉乘含兩端進出站步行約 30 分（約 3.9 km）",
+        "fareText": "原價車資 ¥250（JR 路段可用 PASS 折抵／私鐵地鐵需自付）",
+        "ts": 1796131412740
+      },
+      "TRANSIT|金澤西口站前微笑飯店|皇冠山飯店 金澤": {
+        "minutes": 30,
+        "modeBadge": "🚃 JR 在來線／地鐵轉乘",
+        "detailText": "市區電車轉乘含兩端進出站步行約 30 分（約 3.5 km）",
+        "fareText": "原價車資 ¥240（JR 路段可用 PASS 折抵／私鐵地鐵需自付）",
+        "ts": 1796131415724
       }
     },
     "trashBin": [],
