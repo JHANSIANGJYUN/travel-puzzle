@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T13:22:47.373Z",
+  "updatedAt": "2026-12-01T13:53:08.602Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -38,7 +38,7 @@
     "useSecondJrPass": false,
     "jrPassId2": "jr-kansai-wide-5",
     "jrPassStartDay2": 4,
-    "activeDay": 1,
+    "activeDay": 3,
     "timelineViewMode": "overview",
     "dayStartTimes": {
       "1": "20:15",
@@ -140,6 +140,13 @@
           "isIndoor": false,
           "note": "京都市下京區（JR京都車站中央口大階段）",
           "imageUrl": ""
+        },
+        {
+          "id": "act-1796132712125",
+          "title": "京都AEON",
+          "tag": "美食逛街",
+          "duration": 60,
+          "note": ""
         }
       ],
       "3": [
@@ -957,6 +964,20 @@
         "detailText": "JR 新快速直達京都車站（轉乘奈良線/嵯峨野線），含兩端步行約 73 分",
         "fareText": "原價車資 ¥580（持 JR PASS 可全額折抵）",
         "ts": 1796129471827
+      },
+      "TRANSIT|京都車站大樓冬季點燈・大階段光之階梯|京都AEON": {
+        "minutes": 21,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 21 分（距離約 1.3 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796132712583
+      },
+      "TRANSIT|京都AEON|VIA INN飯店 京都站八條口": {
+        "minutes": 20,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 20 分（距離約 1.1 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796132712604
       }
     },
     "trashBin": [
