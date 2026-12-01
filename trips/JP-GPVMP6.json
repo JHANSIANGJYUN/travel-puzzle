@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T12:51:07.329Z",
+  "updatedAt": "2026-12-01T13:22:47.373Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -38,7 +38,7 @@
     "useSecondJrPass": false,
     "jrPassId2": "jr-kansai-wide-5",
     "jrPassStartDay2": 4,
-    "activeDay": 2,
+    "activeDay": 1,
     "timelineViewMode": "overview",
     "dayStartTimes": {
       "1": "20:15",
@@ -950,6 +950,13 @@
         "detailText": "地鐵一班車直達加兩端步行約 76 分（若改搭 JR 轉乘約需 84 分）",
         "fareText": "原價車資 ¥290（地鐵需自付／若改搭 JR 轉乘可用 PASS）",
         "ts": 1796129463537
+      },
+      "TRANSIT|VIA INN飯店 京都站八條口|東橫INN 新大阪東口": {
+        "minutes": 73,
+        "modeBadge": "🚄 JR 京都線新快速直達最快",
+        "detailText": "JR 新快速直達京都車站（轉乘奈良線/嵯峨野線），含兩端步行約 73 分",
+        "fareText": "原價車資 ¥580（持 JR PASS 可全額折抵）",
+        "ts": 1796129471827
       }
     },
     "trashBin": [
