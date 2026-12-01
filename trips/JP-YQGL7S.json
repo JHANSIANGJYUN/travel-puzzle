@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T15:29:02.224Z",
+  "updatedAt": "2026-12-01T13:42:31.008Z",
   "syncCode": "JP-YQGL7S",
   "appState": {
     "tripCode": "JP-YQGL7S",
@@ -41,7 +41,7 @@
     "useSecondJrPass": true,
     "jrPassId2": "jr-haruka-oneway",
     "jrPassStartDay2": 1,
-    "activeDay": 4,
+    "activeDay": 2,
     "timelineViewMode": "single",
     "dayStartTimes": {
       "1": "20:15",
@@ -57,7 +57,7 @@
     },
     "dropLuggageFirst": {
       "1": false,
-      "2": true,
+      "2": false,
       "3": false
     },
     "activitiesByDay": {
