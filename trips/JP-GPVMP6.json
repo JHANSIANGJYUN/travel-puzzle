@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T12:50:20.702Z",
+  "updatedAt": "2026-12-01T12:51:07.329Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -38,7 +38,7 @@
     "useSecondJrPass": false,
     "jrPassId2": "jr-kansai-wide-5",
     "jrPassStartDay2": 4,
-    "activeDay": 3,
+    "activeDay": 2,
     "timelineViewMode": "overview",
     "dayStartTimes": {
       "1": "20:15",
@@ -65,7 +65,7 @@
     },
     "dayHotels": {
       "1": "遠東悅樂大阪難波南酒店",
-      "2": "Urban Kyoto Eki Nishi",
+      "2": "VIA INN飯店 京都站八條口",
       "3": "東橫INN 新大阪東口"
     },
     "dropLuggageFirst": {
@@ -929,6 +929,27 @@
         "detailText": "搭乘 JR 幹線列車含兩端步行轉乘約 72 分",
         "fareText": "原價車資 ¥1,000（持 JR PASS 可全額折抵）",
         "ts": 1795963101488
+      },
+      "TRANSIT|京都車站大樓冬季點燈・大階段光之階梯|VIA INN飯店 京都站八條口": {
+        "minutes": 24,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 24 分（距離約 1.7 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796129463478
+      },
+      "TRANSIT|VIA INN飯店 京都站八條口|% ARABICA 京都嵐山店": {
+        "minutes": 47,
+        "modeBadge": "🚃 JR 在來線／地鐵轉乘",
+        "detailText": "市區電車轉乘含兩端進出站步行約 47 分（約 10.1 km）",
+        "fareText": "原價車資 ¥330（JR 路段可用 PASS 折抵／私鐵地鐵需自付）",
+        "ts": 1796129463516
+      },
+      "TRANSIT|遠東悅樂大阪難波南酒店|VIA INN飯店 京都站八條口": {
+        "minutes": 76,
+        "modeBadge": "🚇 地鐵御堂筋線直達最快（亦可搭 JR 轉乘）",
+        "detailText": "地鐵一班車直達加兩端步行約 76 分（若改搭 JR 轉乘約需 84 分）",
+        "fareText": "原價車資 ¥290（地鐵需自付／若改搭 JR 轉乘可用 PASS）",
+        "ts": 1796129463537
       }
     },
     "trashBin": [
