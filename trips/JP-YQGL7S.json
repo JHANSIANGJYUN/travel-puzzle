@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T13:23:25.302Z",
+  "updatedAt": "2026-12-02T13:57:40.401Z",
   "syncCode": "JP-YQGL7S",
   "appState": {
     "tripCode": "JP-YQGL7S",
@@ -138,7 +138,9 @@
         "amount": 3148
       }
     ],
-    "expensesByDay": {},
+    "expensesByDay": {
+      "1": []
+    },
     "recFilter": "all",
     "customRecItems": [],
     "expenseSelectedDay": 1
