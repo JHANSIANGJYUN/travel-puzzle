@@ -55,7 +55,7 @@
                 <div>
                     <div class="flex items-center flex-wrap gap-1.5">
                         <h1 onclick="goToTripsHub()" class="font-serif text-base sm:text-lg font-bold text-indigoJp tracking-wide cursor-pointer hover:text-vermilion transition-colors">旅遊拼圖 Travel Puzzle</h1>
-                        <span id="app-version-badge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-indigoJp/10 text-indigoJp">v2.14</span>
+                        <span id="app-version-badge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-indigoJp/10 text-indigoJp">v2.16</span>
                         <span id="cloud-db-version-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EFE9DC] text-stone-600">🌐 讀取 db.json 中</span>
                         <span id="auto-save-status" class="text-[11px] text-stone-500 font-medium">☁️ 已自動儲存</span>
                     </div>
@@ -471,16 +471,21 @@
                 <div class="bg-indigoJp/5 p-3.5 rounded-xl border border-indigoJp/15 space-y-2.5">
                     <span class="block text-xs font-bold text-indigoJp">✈️🏨 機票與住宿獨立記帳（不計入單日零用開銷）</span>
                     <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
-                        <div class="sm:col-span-3">
-                            <select id="fixed-expense-type" aria-label="機酒費用類型" class="w-full bg-white border border-stone-300 rounded-xl px-2.5 py-2 text-xs font-bold text-indigoJp">
+                        <div class="sm:col-span-2">
+                            <select id="fixed-expense-type" aria-label="機酒費用類型" class="w-full bg-white border border-stone-300 rounded-xl px-2 py-2 text-xs font-bold text-indigoJp">
                                 <option value="機票費用">✈️ 機票費用</option>
                                 <option value="住宿費用">🏨 住宿費用</option>
                                 <option value="📱 eSIM">📱 eSIM / 網卡</option>
                                 <option value="🛡️ 旅遊保險">🛡️ 旅遊保險</option>
                             </select>
                         </div>
-                        <div class="sm:col-span-4">
+                        <div class="sm:col-span-3">
                             <input type="text" id="fixed-expense-item" placeholder="說明（如：來回機票2張、東橫INN 3晚）" aria-label="機酒費用說明" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <select id="fixed-expense-payer" aria-label="機酒付款人" class="w-full bg-white border border-stone-300 rounded-xl px-2 py-2 text-xs font-bold text-indigoJp">
+                                <option value="旅伴 1">👤 旅伴 1</option>
+                            </select>
                         </div>
                         <div class="sm:col-span-2">
                             <select id="fixed-expense-currency" aria-label="機酒幣別" class="w-full bg-white border border-stone-300 rounded-xl px-2 py-2 text-xs font-bold">
@@ -505,8 +510,8 @@
                             <option value="1">Day 1 開銷</option>
                         </select>
                     </div>
-                    <div class="sm:col-span-3">
-                        <select id="expense-category" aria-label="消費分類" class="w-full bg-white border border-stone-300 rounded-xl px-2.5 py-2 text-xs font-bold text-sumi">
+                    <div class="sm:col-span-2">
+                        <select id="expense-category" aria-label="消費分類" class="w-full bg-white border border-stone-300 rounded-xl px-2 py-2 text-xs font-bold text-sumi">
                             <option value="🍜 美食餐飲">🍜 美食餐飲</option>
                             <option value="🎟️ 門票">🎟️ 門票</option>
                             <option value="🛍️ 購物伴手禮">🛍️ 購物伴手禮</option>
@@ -515,8 +520,13 @@
                             <option value="📦 其他開銷">📦 其他開銷</option>
                         </select>
                     </div>
-                    <div class="sm:col-span-4">
-                        <input type="text" id="expense-item-name" placeholder="消費項目（如：一蘭拉麵、清水寺門票）" aria-label="消費項目名稱" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs">
+                    <div class="sm:col-span-2">
+                        <select id="expense-payer" aria-label="消費付款人" class="w-full bg-white border border-stone-300 rounded-xl px-2 py-2 text-xs font-bold text-indigoJp">
+                            <option value="旅伴 1">👤 旅伴 1</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-3">
+                        <input type="text" id="expense-item-name" placeholder="消費項目（如：藥妝店、一蘭拉麵）" aria-label="消費項目名稱" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs">
                     </div>
                     <div class="sm:col-span-2">
                         <input type="number" id="expense-amount-jpy" placeholder="日圓 ¥" min="1" aria-label="日圓金額" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs font-mono font-bold">
@@ -533,7 +543,7 @@
                             <span id="expense-day-list-title" class="text-xs font-bold text-indigoJp">Day 1 消費明細</span>
                             <span id="expense-day-subtotal" class="text-xs font-mono font-bold text-vermilion">¥0 (約 NT$0)</span>
                         </div>
-                        <div id="expense-day-records-list" class="space-y-1.5 max-h-48 overflow-y-auto"></div>
+                        <div id="expense-day-records-list" class="space-y-1.5 max-h-56 overflow-y-auto"></div>
                     </div>
                     <div class="lg:col-span-5 bg-indigoJp text-white p-4 rounded-xl space-y-2.5 shadow-xs">
                         <div class="flex items-center justify-between border-b border-white/15 pb-2">
@@ -541,6 +551,7 @@
                             <span id="expense-per-person-badge" class="text-[11px] bg-white/15 px-2 py-0.5 rounded-full">每人均攤約 NT$0</span>
                         </div>
                         <div id="expense-trip-breakdown" class="space-y-1 text-xs text-slate-200"></div>
+                        <div id="expense-payer-breakdown" class="pt-2 border-t border-white/15 space-y-1 text-[11px] text-slate-200"></div>
                         <div class="pt-2 border-t border-white/15 flex items-baseline justify-between">
                             <span class="text-xs font-bold">總計預估</span>
                             <div class="text-right">
@@ -711,6 +722,70 @@
             <div class="flex justify-end gap-2">
                 <button type="button" onclick="closeExportModal()" class="px-4 py-2 rounded-xl border border-stone-300 text-xs font-bold text-stone-600 cursor-pointer">關閉</button>
                 <button type="button" onclick="copyExportText()" class="px-4 py-2 rounded-xl bg-indigoJp hover:bg-vermilion text-white text-xs font-bold cursor-pointer">📋 一鍵複製全部手札</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 收據照片與 AI 消費明細彈窗 -->
+    <div id="receipt-detail-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-[#FCF9F2] rounded-2xl max-w-2xl w-full p-5 space-y-4 shadow-xl border border-[#DFD7C5] max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-[#EAE3D2] pb-2.5">
+                <div>
+                    <h3 class="font-serif font-bold text-base text-indigoJp">🧾 收據照片與消費明細</h3>
+                    <p id="receipt-modal-subtitle" class="text-[11px] text-stone-500 mt-0.5"></p>
+                </div>
+                <button type="button" onclick="closeReceiptModal()" class="text-stone-400 hover:text-sumi text-lg font-bold cursor-pointer">✕</button>
+            </div>
+
+            <!-- 拍照與上傳控制列 -->
+            <div class="bg-washi p-3.5 rounded-xl border border-[#E5DEC9] space-y-3 text-xs">
+                <div class="flex flex-wrap items-center gap-2">
+                    <input type="file" id="receipt-camera-input" accept="image/*" capture="environment" onchange="handleReceiptFileSelected(this)" class="hidden">
+                    <input type="file" id="receipt-upload-input" accept="image/*" onchange="handleReceiptFileSelected(this)" class="hidden">
+                    <button type="button" onclick="document.getElementById('receipt-camera-input').click()" class="px-3 py-1.5 rounded-xl bg-vermilion hover:bg-vermilion/90 text-white font-bold cursor-pointer">📷 立即拍照</button>
+                    <button type="button" onclick="document.getElementById('receipt-upload-input').click()" class="px-3 py-1.5 rounded-xl bg-indigoJp hover:bg-indigoJp/90 text-white font-bold cursor-pointer">🖼️ 上傳收據照片</button>
+                    <button type="button" id="receipt-ai-parse-btn" onclick="analyzeReceiptWithGemini()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold cursor-pointer">✨ AI 辨識收據明細</button>
+                    <button type="button" id="receipt-github-text-upload-btn" onclick="uploadReceiptTextToGitHub()" class="px-3 py-1.5 rounded-xl bg-matcha hover:bg-matcha/90 text-white font-bold cursor-pointer">☁️ 上傳明細文字檔至 GitHub</button>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                    <span id="receipt-ai-status" class="text-stone-500 font-medium">尚未拍攝或上傳收據照片</span>
+                    <span id="receipt-upload-status" class="text-stone-500 font-medium"></span>
+                </div>
+
+                <div id="receipt-photo-preview-box" class="hidden rounded-xl overflow-hidden border border-[#DFD7C5] bg-white p-2 flex flex-col items-center gap-2">
+                    <img id="receipt-photo-preview" src="" alt="收據照片預覽（僅供本機預覽與 AI 辨識）" class="max-h-64 w-auto rounded-lg object-contain">
+                </div>
+                <a id="receipt-github-text-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-block text-[11px] text-indigoJp underline font-mono">🔗 在新分頁檢視 GitHub 明細文字檔</a>
+            </div>
+
+            <!-- 收據品項＋日圓金額明細 -->
+            <div class="space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-indigoJp">🛍️ 品項與日圓金額清單</span>
+                    <div class="flex items-center gap-2">
+                        <span id="receipt-items-total-badge" class="text-xs font-mono font-bold text-vermilion">明細合計 ¥0</span>
+                        <button type="button" id="receipt-apply-total-btn" onclick="applyReceiptItemsTotalToExpense()" class="px-2.5 py-1 rounded-lg bg-indigoJp/10 hover:bg-indigoJp text-indigoJp hover:text-white text-[11px] font-bold transition-colors cursor-pointer">🔄 套用明細合計為總金額</button>
+                    </div>
+                </div>
+
+                <div id="receipt-items-list" class="space-y-1.5 max-h-52 overflow-y-auto"></div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center bg-washi p-2.5 rounded-xl border border-[#E5DEC9]">
+                    <div class="sm:col-span-7">
+                        <input type="text" id="receipt-new-item-name" placeholder="手動補登品項（如：合利他命、休足時間）" class="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs">
+                    </div>
+                    <div class="sm:col-span-3">
+                        <input type="number" id="receipt-new-item-jpy" placeholder="日圓 ¥" min="0" class="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs font-mono font-bold">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <button type="button" onclick="addManualReceiptItem()" class="w-full bg-indigoJp hover:bg-vermilion text-white text-xs font-bold py-1.5 px-2 rounded-lg cursor-pointer">＋ 新增</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-1 border-t border-[#EAE3D2]">
+                <button type="button" onclick="closeReceiptModal()" class="px-4 py-2 rounded-xl bg-indigoJp hover:bg-indigoJp/90 text-white text-xs font-bold cursor-pointer">完成並關閉</button>
             </div>
         </div>
     </div>

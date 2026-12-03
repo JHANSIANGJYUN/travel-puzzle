@@ -1,7 +1,7 @@
-// 旅遊拼圖 Travel Puzzle 主程式 (v2.14)
+// 旅遊拼圖 Travel Puzzle 主程式 (v2.16)
 // 支援「手札拍立得旅程大廳」、「完整規劃模式」、「隨身行程檢視＋記帳模式」與「三層快取省流量架構」
 
-const APP_VERSION = 'v2.14';
+const APP_VERSION = 'v2.16';
 const STORAGE_KEY = 'travel_puzzle_jp_state_v1';
 const SAVED_TRIPS_KEY = 'travel_puzzle_saved_trips_v2';
 const GMAPS_TTL_CACHE_KEY = 'travel_puzzle_gmaps_ttl_cache_v1';
@@ -2592,6 +2592,7 @@ async function fetchGoogleTopRatedSpots(forceRefresh = false, targetRegionId = n
 let editingFixedExpenseId = null;
 let editingJrPassCost = false;
 let editingDayExpenseKey = null;
+let activeReceiptTarget = null; // { day, id }
 
 function escapeExpenseHtml(str) {
     return String(str ?? '')
@@ -2601,13 +2602,37 @@ function escapeExpenseHtml(str) {
         .replace(/>/g, '&gt;');
 }
 
+function getPayerOptionsList() {
+    const travelers = Math.max(1, Number(appState.travelers || 2));
+    const list = [];
+    for (let i = 1; i <= travelers; i++) {
+        list.push(`旅伴 ${i}`);
+    }
+    list.push('共同分攤');
+    return list;
+}
+
+function renderPayerSelectOptions() {
+    const options = getPayerOptionsList();
+    const html = options.map(p => `<option value="${p}">👤 ${p}</option>`).join('');
+    ['fixed-expense-payer', 'expense-payer'].forEach(selId => {
+        const el = document.getElementById(selId);
+        if (!el) return;
+        const prev = el.value;
+        el.innerHTML = html;
+        if (options.includes(prev)) el.value = prev;
+        else el.value = options[0];
+    });
+}
+
 function addFixedExpenseRecord() {
     const type = document.getElementById('fixed-expense-type')?.value || '機票費用';
     const item = (document.getElementById('fixed-expense-item')?.value || '').trim();
+    const payer = document.getElementById('fixed-expense-payer')?.value || getPayerOptionsList()[0];
     const currency = document.getElementById('fixed-expense-currency')?.value || 'TWD';
     const amount = Number(document.getElementById('fixed-expense-amount')?.value || 0);
     if (!item || amount <= 0) return;
-    appState.fixedExpenses.push({ id: 'fx-' + Date.now(), type, item, currency, amount });
+    appState.fixedExpenses.push({ id: 'fx-' + Date.now(), type, item, payer, currency, amount });
     document.getElementById('fixed-expense-item').value = '';
     document.getElementById('fixed-expense-amount').value = '';
     saveState();
@@ -2637,11 +2662,13 @@ function saveEditFixedExpense(id) {
     if (!target) return;
     const type = document.getElementById(`edit-fixed-type-${id}`)?.value || target.type;
     const item = (document.getElementById(`edit-fixed-item-${id}`)?.value || '').trim();
+    const payer = document.getElementById(`edit-fixed-payer-${id}`)?.value || target.payer || getPayerOptionsList()[0];
     const currency = document.getElementById(`edit-fixed-currency-${id}`)?.value || target.currency;
     const amount = Number(document.getElementById(`edit-fixed-amount-${id}`)?.value || 0);
     if (!item || amount <= 0) return;
     target.type = type;
     target.item = item;
+    target.payer = payer;
     target.currency = currency;
     target.amount = amount;
     editingFixedExpenseId = null;
@@ -2681,11 +2708,12 @@ function addExpenseRecord() {
     const day = selDay || appState.expenseSelectedDay || appState.activeDay || 1;
     appState.expenseSelectedDay = day;
     const category = document.getElementById('expense-category')?.value || '🍜 美食餐飲';
+    const payer = document.getElementById('expense-payer')?.value || getPayerOptionsList()[0];
     const item = (document.getElementById('expense-item-name')?.value || '').trim();
     const amountJpy = Number(document.getElementById('expense-amount-jpy')?.value || 0);
     if (!item || amountJpy <= 0) return;
     if (!appState.expensesByDay[day]) appState.expensesByDay[day] = [];
-    appState.expensesByDay[day].push({ id: 'ex-' + Date.now(), category, item, amountJpy });
+    appState.expensesByDay[day].push({ id: 'ex-' + Date.now(), category, payer, item, amountJpy });
     document.getElementById('expense-item-name').value = '';
     document.getElementById('expense-amount-jpy').value = '';
     saveState();
@@ -2720,10 +2748,12 @@ function saveEditDayExpense(day, id) {
     const rec = (appState.expensesByDay[day] || []).find(e => e.id === id);
     if (!rec) return;
     const category = document.getElementById(`edit-day-cat-${id}`)?.value || rec.category;
+    const payer = document.getElementById(`edit-day-payer-${id}`)?.value || rec.payer || getPayerOptionsList()[0];
     const item = (document.getElementById(`edit-day-item-${id}`)?.value || '').trim();
     const amountJpy = Number(document.getElementById(`edit-day-amount-${id}`)?.value || 0);
     if (!item || amountJpy <= 0) return;
     rec.category = category;
+    rec.payer = payer;
     rec.item = item;
     rec.amountJpy = amountJpy;
     editingDayExpenseKey = null;
@@ -2738,6 +2768,8 @@ function renderExpenseSummary() {
     appState.expenseSelectedDay = day;
     const rate = Number(appState.jpyRate || 0.215);
     const travelers = Number(appState.travelers || 2);
+    const payerOptions = getPayerOptionsList();
+    renderPayerSelectOptions();
 
     const daySelectEl = document.getElementById('expense-day-select');
     const dayTitle = document.getElementById('expense-day-list-title');
@@ -2763,6 +2795,12 @@ function renderExpenseSummary() {
     const fixedListEl = document.getElementById('fixed-expense-list');
     let fixedTwdTotal = 0;
     let fixedJpyTotal = 0;
+    const payerTwdMap = {};
+    const addPayerTwd = (payerName, twdVal) => {
+        const key = payerName || payerOptions[0];
+        payerTwdMap[key] = (payerTwdMap[key] || 0) + twdVal;
+    };
+
     if (fixedListEl) {
         const fixedTypeOptions = ['機票費用', '住宿費用', '📱 eSIM', '🛡️ 旅遊保險'];
         let jrPassRowHtml = '';
@@ -2795,19 +2833,25 @@ function renderExpenseSummary() {
         }
 
         const fixedRowsHtml = (appState.fixedExpenses || []).map(f => {
+            const payerLabel = f.payer || payerOptions[0];
             const twd = f.currency === 'TWD' ? f.amount : Math.round(f.amount * rate);
             fixedTwdTotal += twd;
             if (f.currency === 'JPY') fixedJpyTotal += f.amount;
+            addPayerTwd(payerLabel, twd);
 
             if (editingFixedExpenseId === f.id) {
                 const typeOpts = fixedTypeOptions.map(t => `<option value="${t}" ${f.type === t ? 'selected' : ''}>${t}</option>`).join('');
+                const payerOpts = payerOptions.map(p => `<option value="${p}" ${payerLabel === p ? 'selected' : ''}>👤 ${p}</option>`).join('');
                 return `
                     <div class="grid grid-cols-1 sm:grid-cols-12 gap-1.5 items-center bg-amber-50/70 px-3 py-2 rounded-lg border border-amber-300 text-xs">
-                        <div class="sm:col-span-3">
+                        <div class="sm:col-span-2">
                             <select id="edit-fixed-type-${f.id}" class="w-full bg-white border border-stone-300 rounded-lg px-2 py-1 text-xs font-bold text-indigoJp">${typeOpts}</select>
                         </div>
-                        <div class="sm:col-span-4">
+                        <div class="sm:col-span-3">
                             <input type="text" id="edit-fixed-item-${f.id}" value="${escapeExpenseHtml(f.item)}" class="w-full bg-white border border-stone-300 rounded-lg px-2 py-1 text-xs">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <select id="edit-fixed-payer-${f.id}" class="w-full bg-white border border-stone-300 rounded-lg px-1.5 py-1 text-xs font-bold text-indigoJp">${payerOpts}</select>
                         </div>
                         <div class="sm:col-span-2">
                             <select id="edit-fixed-currency-${f.id}" class="w-full bg-white border border-stone-300 rounded-lg px-1.5 py-1 text-xs font-bold">
@@ -2827,8 +2871,11 @@ function renderExpenseSummary() {
             }
 
             return `
-                <div class="flex items-center justify-between bg-white px-3 py-1.5 rounded-lg border border-stone-200 text-xs">
-                    <span><strong>${escapeExpenseHtml(f.type)}</strong>・${escapeExpenseHtml(f.item)}</span>
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-white px-3 py-1.5 rounded-lg border border-stone-200 text-xs">
+                    <div class="flex items-center flex-wrap gap-1.5">
+                        <span><strong>${escapeExpenseHtml(f.type)}</strong>・${escapeExpenseHtml(f.item)}</span>
+                        <span class="px-1.5 py-0.5 rounded bg-indigoJp/10 text-indigoJp text-[10px] font-bold">👤 ${escapeExpenseHtml(payerLabel)}</span>
+                    </div>
                     <div class="flex items-center gap-2">
                         <span class="font-mono font-bold text-indigoJp">${f.currency === 'TWD' ? 'NT$' : '¥'}${f.amount.toLocaleString()}</span>
                         <button type="button" onclick="startEditFixedExpense('${f.id}')" class="text-indigoJp hover:text-vermilion font-bold cursor-pointer">✏️ 修改</button>
@@ -2850,14 +2897,19 @@ function renderExpenseSummary() {
     if (recListEl) {
         const dayCategoryOptions = ['🍜 美食餐飲', '🎟️ 門票', '🛍️ 購物伴手禮', '🚇 交通IC卡/計程車', '🎮 休閒娛樂', '📦 其他開銷'];
         recListEl.innerHTML = dayRecords.length ? dayRecords.map(r => {
+            const payerLabel = r.payer || payerOptions[0];
             if (editingDayExpenseKey === `${day}:${r.id}`) {
                 const catOpts = dayCategoryOptions.map(c => `<option value="${c}" ${r.category === c ? 'selected' : ''}>${c}</option>`).join('');
+                const payerOpts = payerOptions.map(p => `<option value="${p}" ${payerLabel === p ? 'selected' : ''}>👤 ${p}</option>`).join('');
                 return `
                     <div class="grid grid-cols-1 sm:grid-cols-12 gap-1.5 items-center bg-amber-50/70 px-2.5 py-2 rounded-lg border border-amber-300 text-xs">
-                        <div class="sm:col-span-4">
+                        <div class="sm:col-span-3">
                             <select id="edit-day-cat-${r.id}" class="w-full bg-white border border-stone-300 rounded-lg px-2 py-1 text-xs font-bold">${catOpts}</select>
                         </div>
-                        <div class="sm:col-span-4">
+                        <div class="sm:col-span-2">
+                            <select id="edit-day-payer-${r.id}" class="w-full bg-white border border-stone-300 rounded-lg px-1.5 py-1 text-xs font-bold text-indigoJp">${payerOpts}</select>
+                        </div>
+                        <div class="sm:col-span-3">
                             <input type="text" id="edit-day-item-${r.id}" value="${escapeExpenseHtml(r.item)}" class="w-full bg-white border border-stone-300 rounded-lg px-2 py-1 text-xs">
                         </div>
                         <div class="sm:col-span-2">
@@ -2870,11 +2922,22 @@ function renderExpenseSummary() {
                     </div>
                 `;
             }
+            const receiptCount = Array.isArray(r.receiptItems) ? r.receiptItems.length : 0;
+            const hasPhotoOrText = Boolean(r.receiptTextUrl || getLocalReceiptPhoto(r.id));
+            const receiptBadgeText = receiptCount > 0
+                ? `🧾 ${receiptCount}項明細`
+                : (hasPhotoOrText ? '📷 附收據' : '📷 拍收據');
             return `
-                <div class="flex items-center justify-between bg-white px-2.5 py-1.5 rounded-lg border border-stone-200 text-xs">
-                    <span>${escapeExpenseHtml(r.category)} ${escapeExpenseHtml(r.item)}</span>
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-white px-2.5 py-1.5 rounded-lg border border-stone-200 text-xs">
+                    <div class="flex items-center flex-wrap gap-1.5">
+                        <button type="button" onclick="openReceiptModal(${day}, '${r.id}')" class="text-left hover:text-indigoJp hover:underline font-medium cursor-pointer" title="點擊拍攝/上傳收據並檢視品項明細">
+                            ${escapeExpenseHtml(r.category)} ${escapeExpenseHtml(r.item)}
+                        </button>
+                        <span class="px-1.5 py-0.5 rounded bg-indigoJp/10 text-indigoJp text-[10px] font-bold">👤 ${escapeExpenseHtml(payerLabel)}</span>
+                    </div>
                     <div class="flex items-center gap-2">
                         <span class="font-mono font-bold text-vermilion">¥${r.amountJpy.toLocaleString()}</span>
+                        <button type="button" onclick="openReceiptModal(${day}, '${r.id}')" class="px-1.5 py-0.5 rounded bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-[10px] font-bold cursor-pointer">${receiptBadgeText}</button>
                         <button type="button" onclick="startEditDayExpense(${day}, '${r.id}')" class="text-indigoJp hover:text-vermilion font-bold cursor-pointer">✏️ 修改</button>
                         <button type="button" onclick="removeDayExpense(${day}, '${r.id}')" class="text-stone-400 hover:text-vermilion font-bold cursor-pointer">✕</button>
                     </div>
@@ -2885,7 +2948,11 @@ function renderExpenseSummary() {
 
     let allDaysJpy = 0;
     Object.values(appState.expensesByDay || {}).forEach(arr => {
-        (arr || []).forEach(r => { allDaysJpy += Number(r.amountJpy || 0); });
+        (arr || []).forEach(r => {
+            const amt = Number(r.amountJpy || 0);
+            allDaysJpy += amt;
+            addPayerTwd(r.payer || payerOptions[0], Math.round(amt * rate));
+        });
     });
 
     const transportJpy = appState.drivingMode
@@ -2903,6 +2970,16 @@ function renderExpenseSummary() {
             <div class="flex justify-between"><span>🍜🛍️ 每日當地開銷：</span><span>¥${allDaysJpy.toLocaleString()}</span></div>
         `;
     }
+
+    const payerBdEl = document.getElementById('expense-payer-breakdown');
+    if (payerBdEl) {
+        const entries = Object.entries(payerTwdMap);
+        payerBdEl.innerHTML = entries.length
+            ? `<div class="text-[10px] text-amber-200 font-bold mb-0.5">👥 各人墊付統計（機酒＋每日開銷）</div>` +
+              entries.map(([p, twd]) => `<div class="flex justify-between"><span>👤 ${escapeExpenseHtml(p)}：</span><span class="font-mono font-bold">NT$${twd.toLocaleString()}</span></div>`).join('')
+            : `<div class="text-[10px] text-slate-300">👥 尚無墊付紀錄</div>`;
+    }
+
     const gtTwdEl = document.getElementById('expense-grand-total-twd');
     const gtJpyEl = document.getElementById('expense-grand-total-jpy');
     const ppEl = document.getElementById('expense-per-person-badge');
@@ -2911,6 +2988,391 @@ function renderExpenseSummary() {
     if (gtJpyEl) gtJpyEl.textContent = `含當地日圓 ¥${totalJpy.toLocaleString()}`;
     if (ppEl) ppEl.textContent = `每人均攤約 NT$${Math.round(grandTwd / travelers).toLocaleString()}`;
     if (rateDisplayEl) rateDisplayEl.textContent = `目前套用匯率：1 JPY = ${rate} TWD`;
+}
+
+// =========================================================
+// 收據拍照/上傳、Gemini 多模態視覺辨識與 GitHub 照片上傳
+// =========================================================
+const RECEIPT_PHOTO_CACHE_KEY = 'travel_puzzle_receipt_photos_v1';
+
+function getLocalReceiptPhoto(recordId) {
+    try {
+        const map = JSON.parse(localStorage.getItem(RECEIPT_PHOTO_CACHE_KEY) || '{}');
+        return map[recordId] || '';
+    } catch (e) {
+        return '';
+    }
+}
+
+function saveLocalReceiptPhoto(recordId, dataUrl) {
+    try {
+        const map = JSON.parse(localStorage.getItem(RECEIPT_PHOTO_CACHE_KEY) || '{}');
+        map[recordId] = dataUrl;
+        localStorage.setItem(RECEIPT_PHOTO_CACHE_KEY, JSON.stringify(map));
+    } catch (e) {
+        // 若超出 localStorage 配額則忽略本機縮圖快取，不影響雲端上傳與明細儲存
+    }
+}
+
+function getActiveReceiptRecord() {
+    if (!activeReceiptTarget) return null;
+    const list = appState.expensesByDay?.[activeReceiptTarget.day] || [];
+    return list.find(e => e.id === activeReceiptTarget.id) || null;
+}
+
+function openReceiptModal(day, id) {
+    activeReceiptTarget = { day, id };
+    const modal = document.getElementById('receipt-detail-modal');
+    if (!modal) return;
+    modal.classList.remove('hidden');
+    renderReceiptModalContent();
+}
+
+function closeReceiptModal() {
+    document.getElementById('receipt-detail-modal')?.classList.add('hidden');
+    activeReceiptTarget = null;
+}
+
+function renderReceiptModalContent() {
+    const rec = getActiveReceiptRecord();
+    if (!rec) return;
+
+    const subEl = document.getElementById('receipt-modal-subtitle');
+    if (subEl) {
+        subEl.textContent = `Day ${activeReceiptTarget.day}・${rec.category} ${rec.item}（總額 ¥${Number(rec.amountJpy || 0).toLocaleString()}・👤 ${rec.payer || getPayerOptionsList()[0]}）`;
+    }
+
+    const previewBox = document.getElementById('receipt-photo-preview-box');
+    const previewImg = document.getElementById('receipt-photo-preview');
+    const ghLink = document.getElementById('receipt-github-text-link');
+    const aiStatus = document.getElementById('receipt-ai-status');
+    const upStatus = document.getElementById('receipt-upload-status');
+
+    const localDataUrl = getLocalReceiptPhoto(rec.id);
+    if (previewBox && previewImg) {
+        if (localDataUrl) {
+            previewImg.src = localDataUrl;
+            previewBox.classList.remove('hidden');
+        } else {
+            previewImg.src = '';
+            previewBox.classList.add('hidden');
+        }
+    }
+    if (ghLink) {
+        if (rec.receiptTextUrl) {
+            ghLink.href = rec.receiptTextUrl;
+            ghLink.classList.remove('hidden');
+        } else {
+            ghLink.classList.add('hidden');
+        }
+    }
+
+    const items = Array.isArray(rec.receiptItems) ? rec.receiptItems : [];
+    if (aiStatus) {
+        if (items.length > 0) aiStatus.textContent = `✅ 已儲存 ${items.length} 筆收據明細`;
+        else if (localDataUrl) aiStatus.textContent = '📷 已載入收據照片，可點擊「✨ AI 辨識收據明細」';
+        else aiStatus.textContent = '尚未拍攝或上傳收據照片';
+    }
+    if (upStatus) {
+        upStatus.textContent = rec.receiptTextUrl ? '☁️ 明細文字檔已上傳至 GitHub' : '';
+    }
+
+    const listEl = document.getElementById('receipt-items-list');
+    const totalBadge = document.getElementById('receipt-items-total-badge');
+    const totalItemsJpy = items.reduce((sum, it) => sum + Number(it.amountJpy || 0), 0);
+    if (totalBadge) totalBadge.textContent = `明細合計 ¥${totalItemsJpy.toLocaleString()}`;
+
+    if (listEl) {
+        listEl.innerHTML = items.length ? items.map((it, idx) => `
+            <div class="grid grid-cols-12 gap-1.5 items-center bg-white px-2.5 py-1.5 rounded-lg border border-stone-200 text-xs">
+                <div class="col-span-7">
+                    <input type="text" value="${escapeExpenseHtml(it.name)}" onchange="updateReceiptItemField(${idx}, 'name', this.value)" class="w-full bg-transparent border-b border-transparent focus:border-indigoJp focus:outline-none py-0.5">
+                </div>
+                <div class="col-span-4 flex items-center gap-1">
+                    <span class="text-stone-400 font-mono">¥</span>
+                    <input type="number" value="${Number(it.amountJpy || 0)}" min="0" onchange="updateReceiptItemField(${idx}, 'amountJpy', this.value)" class="w-full bg-transparent border-b border-transparent focus:border-indigoJp focus:outline-none py-0.5 font-mono font-bold text-vermilion text-right">
+                </div>
+                <div class="col-span-1 text-right">
+                    <button type="button" onclick="removeReceiptItem(${idx})" class="text-stone-400 hover:text-vermilion font-bold cursor-pointer">✕</button>
+                </div>
+            </div>
+        `).join('') : '<div class="text-xs text-stone-400 py-4 text-center bg-washi rounded-xl border border-[#E5DEC9]">尚無收據品項明細，請拍照／上傳收據並使用 AI 辨識，或於下方手動補登。</div>';
+    }
+}
+
+function compressReceiptImageToJpeg(file, maxEdge = 1280, quality = 0.82) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('讀取圖片失敗'));
+        reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error('無法解析圖片格式'));
+            img.onload = () => {
+                let w = img.naturalWidth || img.width;
+                let h = img.naturalHeight || img.height;
+                if (w > maxEdge || h > maxEdge) {
+                    if (w >= h) {
+                        h = Math.round((h * maxEdge) / w);
+                        w = maxEdge;
+                    } else {
+                        w = Math.round((w * maxEdge) / h);
+                        h = maxEdge;
+                    }
+                }
+                const canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, w, h);
+                const dataUrl = canvas.toDataURL('image/jpeg', quality);
+                const base64 = dataUrl.split(',')[1] || '';
+                resolve({ dataUrl, base64, mimeType: 'image/jpeg' });
+            };
+            img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+    });
+}
+
+async function handleReceiptFileSelected(inputEl) {
+    const file = inputEl?.files?.[0];
+    if (!file) return;
+    const rec = getActiveReceiptRecord();
+    if (!rec) return;
+
+    const aiStatus = document.getElementById('receipt-ai-status');
+    if (aiStatus) aiStatus.textContent = '⏳ 正在壓縮並載入收據照片...';
+
+    try {
+        const { dataUrl } = await compressReceiptImageToJpeg(file);
+        saveLocalReceiptPhoto(rec.id, dataUrl);
+        renderReceiptModalContent();
+        renderExpenseSummary();
+
+        if (userConfig.geminiKey) {
+            await analyzeReceiptWithGemini();
+        }
+    } catch (err) {
+        if (aiStatus) aiStatus.textContent = `⚠️ 圖片處理失敗：${err.message}`;
+    } finally {
+        inputEl.value = '';
+    }
+}
+
+function buildReceiptPlainTextContent(day, rec) {
+    const items = Array.isArray(rec.receiptItems) ? rec.receiptItems : [];
+    const itemsSum = items.reduce((acc, it) => acc + Number(it.amountJpy || 0), 0);
+    const lines = [
+        `旅遊拼圖 Travel Puzzle - 消費明細紀錄`,
+        `========================================`,
+        `行程代碼：${(appState.tripCode || userConfig.syncCode || DEFAULT_SYNC_CODE).trim().toUpperCase()}`,
+        `消費天數：Day ${day} (${getDateLabelForDay(day)})`,
+        `消費分類：${rec.category || ''}`,
+        `消費項目：${rec.item || ''}`,
+        `付款人：${rec.payer || getPayerOptionsList()[0]}`,
+        `帳面總額：¥${Number(rec.amountJpy || 0).toLocaleString()}`,
+        `更新時間：${new Date().toISOString()}`,
+        ``,
+        `【品項與日圓金額清單】`,
+        ...(items.length
+            ? items.map((it, idx) => `${idx + 1}. ${it.name}：¥${Number(it.amountJpy || 0).toLocaleString()}`)
+            : ['（尚無細項清單）']),
+        `----------------------------------------`,
+        `明細合計：¥${itemsSum.toLocaleString()}`
+    ];
+    return lines.join('\n');
+}
+
+async function uploadReceiptTextToGitHub() {
+    const rec = getActiveReceiptRecord();
+    if (!rec || !activeReceiptTarget) return false;
+    const upStatus = document.getElementById('receipt-upload-status');
+    const btn = document.getElementById('receipt-github-text-upload-btn');
+    const token = (userConfig.githubToken || '').trim();
+    if (!token) {
+        if (upStatus) upStatus.textContent = '⚠️ 請先於「🔑 API 設定」填入 GitHub Token 再上傳明細文字檔';
+        return false;
+    }
+
+    const items = Array.isArray(rec.receiptItems) ? rec.receiptItems : [];
+    if (items.length === 0) {
+        if (upStatus) upStatus.textContent = '⚠️ 尚無辨識或建立的品項明細可上傳';
+        return false;
+    }
+
+    const owner = (userConfig.githubUser || 'JHANSIANGJYUN').trim();
+    const repo = (userConfig.githubRepo || 'travel-puzzle').trim();
+    const code = (appState.tripCode || userConfig.syncCode || DEFAULT_SYNC_CODE).trim().toUpperCase();
+    const filePath = `receipts/${code}/${rec.id}.txt`;
+    const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${filePath}`;
+
+    if (btn) btn.disabled = true;
+    if (upStatus) upStatus.textContent = '⏳ 正在上傳明細文字檔至 GitHub...';
+
+    try {
+        let sha = undefined;
+        const getResp = await fetch(apiUrl, { headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' } });
+        if (getResp.ok) {
+            const existing = await getResp.json();
+            sha = existing.sha;
+        }
+        const textContent = buildReceiptPlainTextContent(activeReceiptTarget.day, rec);
+        const base64Content = btoa(unescape(encodeURIComponent(textContent)));
+        const putResp = await fetch(apiUrl, {
+            method: 'PUT',
+            headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                message: `Upload receipt text summary for ${code}/${rec.id}`,
+                content: base64Content,
+                ...(sha ? { sha } : {})
+            })
+        });
+        if (!putResp.ok) throw new Error(`HTTP ${putResp.status}`);
+        rec.receiptTextUrl = `https://raw.githubusercontent.com/${owner}/${repo}/main/${filePath}`;
+        saveState();
+        renderReceiptModalContent();
+        renderExpenseSummary();
+        if (upStatus) upStatus.textContent = '☁️ 明細文字檔已上傳至 GitHub';
+        return true;
+    } catch (err) {
+        if (upStatus) upStatus.textContent = `❌ 明細文字檔上傳失敗：${err.message}`;
+        return false;
+    } finally {
+        if (btn) btn.disabled = false;
+    }
+}
+
+async function analyzeReceiptWithGemini() {
+    const rec = getActiveReceiptRecord();
+    if (!rec) return;
+    const aiStatus = document.getElementById('receipt-ai-status');
+    const btn = document.getElementById('receipt-ai-parse-btn');
+    const key = (userConfig.geminiKey || '').trim();
+    if (!key) {
+        if (aiStatus) aiStatus.textContent = '⚠️ 請先於「🔑 API 設定」綁定 Gemini API Key';
+        return;
+    }
+
+    const dataUrl = getLocalReceiptPhoto(rec.id);
+    const base64Data = dataUrl.includes(',') ? dataUrl.split(',')[1] : '';
+    if (!base64Data) {
+        if (aiStatus) aiStatus.textContent = '⚠️ 請先拍攝或上傳收據照片再辨識';
+        return;
+    }
+
+    if (btn) {
+        btn.disabled = true;
+        btn.textContent = '⏳ AI 辨識中...';
+    }
+    if (aiStatus) aiStatus.textContent = '✨ 正在呼叫 Gemini 視覺辨識收據品項...';
+
+    try {
+        const prompt = '請辨識這張日本收據圖片中的所有購買品項與日圓金額。請只回傳純 JSON 陣列（不要包含 markdown 標記或額外文字），格式為 [{"name":"品項名稱（可附簡短中文翻譯）","amountJpy":整數日圓金額}]。';
+        const candidateModels = ['gemini-2.5-flash', 'gemini-3-flash-preview'];
+        let parsedItems = null;
+        let lastErr = 'Gemini 回傳格式異常';
+
+        for (const model of candidateModels) {
+            const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    contents: [{
+                        parts: [
+                            { text: prompt },
+                            { inlineData: { mimeType: 'image/jpeg', data: base64Data } }
+                        ]
+                    }]
+                })
+            });
+            const data = await resp.json();
+            if (!resp.ok) {
+                lastErr = data?.error?.message || `HTTP ${resp.status}`;
+                if (resp.status === 400 || resp.status === 401 || resp.status === 403) break;
+                continue;
+            }
+            const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+            const jsonMatch = rawText.match(/\[[\s\S]*\]/);
+            if (jsonMatch) {
+                const arr = JSON.parse(jsonMatch[0]);
+                if (Array.isArray(arr)) {
+                    parsedItems = arr
+                        .map(x => ({
+                            name: String(x?.name || '').trim(),
+                            amountJpy: Math.max(0, Math.round(Number(x?.amountJpy || 0)))
+                        }))
+                        .filter(x => x.name && x.amountJpy >= 0);
+                    break;
+                }
+            }
+        }
+
+        if (!parsedItems) throw new Error(lastErr);
+        rec.receiptItems = parsedItems;
+        saveState();
+        renderReceiptModalContent();
+        renderExpenseSummary();
+        if (aiStatus) aiStatus.textContent = `✅ AI 已辨識 ${parsedItems.length} 筆品項明細！`;
+
+        if (userConfig.githubToken && parsedItems.length > 0) {
+            await uploadReceiptTextToGitHub();
+        }
+    } catch (err) {
+        if (aiStatus) aiStatus.textContent = `❌ AI 辨識失敗：${err.message}`;
+    } finally {
+        if (btn) {
+            btn.disabled = false;
+            btn.textContent = '✨ AI 辨識收據明細';
+        }
+    }
+}
+
+function addManualReceiptItem() {
+    const rec = getActiveReceiptRecord();
+    if (!rec) return;
+    const nameIn = document.getElementById('receipt-new-item-name');
+    const jpyIn = document.getElementById('receipt-new-item-jpy');
+    const name = (nameIn?.value || '').trim();
+    const amountJpy = Math.max(0, Math.round(Number(jpyIn?.value || 0)));
+    if (!name) return;
+    if (!Array.isArray(rec.receiptItems)) rec.receiptItems = [];
+    rec.receiptItems.push({ name, amountJpy });
+    if (nameIn) nameIn.value = '';
+    if (jpyIn) jpyIn.value = '';
+    saveState();
+    renderReceiptModalContent();
+    renderExpenseSummary();
+}
+
+function updateReceiptItemField(idx, field, val) {
+    const rec = getActiveReceiptRecord();
+    if (!rec || !Array.isArray(rec.receiptItems) || !rec.receiptItems[idx]) return;
+    if (field === 'name') rec.receiptItems[idx].name = String(val || '').trim();
+    else if (field === 'amountJpy') rec.receiptItems[idx].amountJpy = Math.max(0, Math.round(Number(val || 0)));
+    saveState();
+    renderReceiptModalContent();
+    renderExpenseSummary();
+}
+
+function removeReceiptItem(idx) {
+    const rec = getActiveReceiptRecord();
+    if (!rec || !Array.isArray(rec.receiptItems)) return;
+    rec.receiptItems.splice(idx, 1);
+    saveState();
+    renderReceiptModalContent();
+    renderExpenseSummary();
+}
+
+function applyReceiptItemsTotalToExpense() {
+    const rec = getActiveReceiptRecord();
+    if (!rec || !Array.isArray(rec.receiptItems)) return;
+    const sum = rec.receiptItems.reduce((acc, it) => acc + Number(it.amountJpy || 0), 0);
+    if (sum > 0) {
+        rec.amountJpy = sum;
+        saveState();
+        renderReceiptModalContent();
+        renderExpenseSummary();
+    }
 }
 
 async function searchCustomPlaceOrQuickAdd() {
