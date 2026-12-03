@@ -55,7 +55,7 @@
                 <div>
                     <div class="flex items-center flex-wrap gap-1.5">
                         <h1 onclick="goToTripsHub()" class="font-serif text-base sm:text-lg font-bold text-indigoJp tracking-wide cursor-pointer hover:text-vermilion transition-colors">旅遊拼圖 Travel Puzzle</h1>
-                        <span id="app-version-badge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-indigoJp/10 text-indigoJp">v2.00</span>
+                        <span id="app-version-badge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-indigoJp/10 text-indigoJp">v2.12</span>
                         <span id="cloud-db-version-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EFE9DC] text-stone-600">🌐 讀取 db.json 中</span>
                         <span id="auto-save-status" class="text-[11px] text-stone-500 font-medium">☁️ 已自動儲存</span>
                     </div>
@@ -446,10 +446,12 @@
                             <p class="text-[11px] text-stone-500">機票與住宿獨立計算，JR PASS 與租車費自動連動併入整趟總花費</p>
                         </div>
                     </div>
-                    <div class="flex items-center gap-2 bg-washi px-3 py-1.5 rounded-xl border border-[#DFD7C5] text-xs">
+                    <div class="flex flex-wrap items-center gap-2 bg-washi px-3 py-1.5 rounded-xl border border-[#DFD7C5] text-xs">
                         <label for="jpy-rate-input" class="text-stone-500">匯率 1 JPY =</label>
-                        <input type="number" id="jpy-rate-input" value="0.215" step="0.001" min="0.01" onchange="updateJpyRate(this.value)" class="w-16 bg-white border border-stone-300 rounded-lg px-1.5 py-0.5 font-mono font-bold text-indigoJp text-center focus:outline-none">
+                        <input type="number" id="jpy-rate-input" value="0.215" step="0.0001" min="0.01" onchange="updateJpyRate(this.value)" class="w-18 bg-white border border-stone-300 rounded-lg px-1.5 py-0.5 font-mono font-bold text-indigoJp text-center focus:outline-none">
                         <span class="text-stone-500">TWD</span>
+                        <button type="button" id="refresh-jpy-rate-btn" onclick="fetchLatestJpyRate()" class="bg-indigoJp hover:bg-indigoJp/90 text-white font-bold px-2.5 py-1 rounded-lg transition-colors cursor-pointer">🔄 更新日圓匯率</button>
+                        <span id="jpy-rate-status" class="text-[11px] text-stone-500"></span>
                     </div>
                 </div>
 
@@ -532,6 +534,7 @@
                             <div class="text-right">
                                 <div id="expense-grand-total-twd" class="text-lg font-mono font-bold text-amber-300">NT$0</div>
                                 <div id="expense-grand-total-jpy" class="text-[11px] font-mono text-slate-300">含當地日圓 ¥0</div>
+                                <div id="expense-current-rate-display" class="text-[10px] font-mono text-slate-300/90 mt-0.5">目前套用匯率：1 JPY = 0.215 TWD</div>
                             </div>
                         </div>
                     </div>

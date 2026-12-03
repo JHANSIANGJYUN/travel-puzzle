@@ -1,11 +1,12 @@
-// 旅遊拼圖 Travel Puzzle 主程式 (v2.11)
+// 旅遊拼圖 Travel Puzzle 主程式 (v2.12)
 // 支援「手札拍立得旅程大廳」、「完整規劃模式」、「隨身行程檢視＋記帳模式」與「三層快取省流量架構」
 
-const APP_VERSION = 'v2.11';
+const APP_VERSION = 'v2.12';
 const STORAGE_KEY = 'travel_puzzle_jp_state_v1';
 const SAVED_TRIPS_KEY = 'travel_puzzle_saved_trips_v2';
 const GMAPS_TTL_CACHE_KEY = 'travel_puzzle_gmaps_ttl_cache_v1';
 const GMAPS_CACHE_TTL_MS = 30 * 24 * 60 * 60 * 1000; // 本機快取效期 30 天
+const JPY_RATE_CACHE_KEY = 'travel_puzzle_jpy_rate_cache_v1';
 const CONFIG_KEY = 'travel_puzzle_jp_config_v1';
 const LEGACY_CONFIG_KEYS = ['travel_puzzle_config', 'jp_travel_config_v1', 'travelPuzzleConfig', 'travel_puzzle_api_keys', 'travel_puzzle_settings', 'tp_config_v1'];
 const DEFAULT_SYNC_CODE = 'JP-GPVMP6';
@@ -962,12 +963,107 @@ function handleManualDaySwap() {
     renderAll();
 }
 
+function getLocalTodayKey() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    const d = String(now.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+}
+
+function getCachedJpyRate() {
+    try {
+        const raw = localStorage.getItem(JPY_RATE_CACHE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && Number(parsed.rate) > 0 && parsed.dateKey) {
+            return parsed;
+        }
+    } catch (e) {
+        // 忽略損壞的快取資料
+    }
+    return null;
+}
+
+function formatRateTime(isoStr) {
+    if (!isoStr) return '';
+    const dt = new Date(isoStr);
+    if (Number.isNaN(dt.getTime())) return '';
+    return dt.toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit', hour12: false });
+}
+
+function renderJpyRateStatus(customMsg = '') {
+    const statusEl = document.getElementById('jpy-rate-status');
+    if (!statusEl) return;
+    if (customMsg) {
+        statusEl.textContent = customMsg;
+        return;
+    }
+    const cached = getCachedJpyRate();
+    if (cached) {
+        const timeStr = formatRateTime(cached.updatedAt);
+        statusEl.textContent = `快取：${cached.dateKey}${timeStr ? ` ${timeStr}` : ''}`;
+    } else {
+        statusEl.textContent = '預設匯率';
+    }
+}
+
 function updateJpyRate(val) {
     const num = Number(val);
     if (num > 0) {
         appState.jpyRate = num;
+        const rInput = document.getElementById('jpy-rate-input');
+        if (rInput) rInput.value = String(num);
         saveState();
         renderExpenseSummary();
+    }
+}
+
+async function fetchLatestJpyRate() {
+    const btn = document.getElementById('refresh-jpy-rate-btn');
+    const todayKey = getLocalTodayKey();
+    const cached = getCachedJpyRate();
+
+    // 同一天內已快取則不重複打 API
+    if (cached && cached.dateKey === todayKey && Number(cached.rate) > 0) {
+        updateJpyRate(cached.rate);
+        const timeStr = formatRateTime(cached.updatedAt);
+        renderJpyRateStatus(`✅ 今日已快取 (${timeStr || todayKey})`);
+        return;
+    }
+
+    if (btn) {
+        btn.disabled = true;
+        btn.textContent = '⏳ 更新中...';
+    }
+    renderJpyRateStatus('正在取得最新匯率...');
+
+    try {
+        const resp = await fetch('https://open.er-api.com/v6/latest/JPY');
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const data = await resp.json();
+        const rawRate = Number(data?.rates?.TWD || 0);
+        if (!(rawRate > 0)) throw new Error('無效的 TWD 匯率資料');
+
+        const latestRate = Number(rawRate.toFixed(4));
+        const nowIso = new Date().toISOString();
+        localStorage.setItem(JPY_RATE_CACHE_KEY, JSON.stringify({
+            rate: latestRate,
+            dateKey: todayKey,
+            updatedAt: nowIso
+        }));
+
+        updateJpyRate(latestRate);
+        const timeStr = formatRateTime(nowIso);
+        renderJpyRateStatus(`✅ 已更新 (${timeStr || todayKey})`);
+    } catch (err) {
+        console.warn('更新日圓匯率失敗:', err);
+        renderJpyRateStatus('⚠️ 更新失敗，維持目前匯率');
+    } finally {
+        if (btn) {
+            btn.disabled = false;
+            btn.textContent = '🔄 更新日圓匯率';
+        }
     }
 }
 
@@ -2559,9 +2655,11 @@ function renderExpenseSummary() {
     const gtTwdEl = document.getElementById('expense-grand-total-twd');
     const gtJpyEl = document.getElementById('expense-grand-total-jpy');
     const ppEl = document.getElementById('expense-per-person-badge');
+    const rateDisplayEl = document.getElementById('expense-current-rate-display');
     if (gtTwdEl) gtTwdEl.textContent = `NT$${grandTwd.toLocaleString()}`;
     if (gtJpyEl) gtJpyEl.textContent = `含當地日圓 ¥${totalJpy.toLocaleString()}`;
     if (ppEl) ppEl.textContent = `每人均攤約 NT$${Math.round(grandTwd / travelers).toLocaleString()}`;
+    if (rateDisplayEl) rateDisplayEl.textContent = `目前套用匯率：1 JPY = ${rate} TWD`;
 }
 
 async function searchCustomPlaceOrQuickAdd() {
@@ -2940,6 +3038,7 @@ function renderAll() {
     renderOverviewPuzzleBoard();
     renderTrashBinUI();
     renderExpenseSummary();
+    renderJpyRateStatus();
     loadBuiltinRecommendations();
 }
 
