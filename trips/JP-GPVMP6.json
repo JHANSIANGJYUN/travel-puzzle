@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T13:18:37.115Z",
+  "updatedAt": "2026-12-03T13:24:48.378Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -41,7 +41,7 @@
     "activeDay": 4,
     "timelineViewMode": "single",
     "sectionTwoTab": "expense",
-    "jrPassCostOverrideJpy": null,
+    "jrPassCostOverrideJpy": 5089,
     "dayStartTimes": {
       "1": "20:15",
       "2": "08:30",
@@ -1055,6 +1055,14 @@
           "item": "Rapit",
           "amountJpy": 2800
         }
+      ],
+      "2": [
+        {
+          "id": "ex-1796304132591",
+          "category": "🚇 交通IC卡/計程車",
+          "item": "osaka metro",
+          "amountJpy": 1260
+        }
       ]
     },
     "recFilter": "all",
@@ -1116,7 +1124,7 @@
         "photoUrl": "https://places.googleapis.com/v1/places/ChIJ49PvUVQHAWARTAF7WU_Wqqs/photos/AV-0GLcOs_8m7Th8aDK068TGo5CZdthxRmhWk5RrvwnJR4EWaJpLre3ppm1vKAXikPSDG5DlbAXDqp5pGXGNMutVHEzcqlRo9xFI4q-0ii6TR4IP0Tblahif5Kw-InnS_tgg7tb5Ef0npd88oLPei_fW-g8MkAX9oycqvtouXLhPPBtcE4FmzvnkFTNCxSGSs6v8M4OYrkgouZ2CmSWrrSXdEFVQEhFsJLT_MdTdpP_oN4fDGBOC_sbaZrTWSYo3BImPuOhWkUZUf1Yg9mtsjv6YQA_IyerKCJrWSH1SWfvQVORdQVlqWg2mrEv1g2C-vUie5Cn9oqnh5YMckLWDBdHfmrmP5BHQmL3i_P5OJZHuiBFdtezp5_hhq_gm3kipkZObLmYTi-3XZ4NzfwMA9fgqyE_6pSk502k/media?maxWidthPx=600&key=AIzaSyByB_1EwCQhqq2TY-8uK0Qy6wiF-b1goL0"
       }
     ],
-    "expenseSelectedDay": 1,
+    "expenseSelectedDay": 2,
     "travelerCount": 2,
     "regionId": "kansai",
     "rentalCarCostJpy": 32000,
