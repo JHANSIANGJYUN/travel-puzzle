@@ -55,7 +55,7 @@
                 <div>
                     <div class="flex items-center flex-wrap gap-1.5">
                         <h1 onclick="goToTripsHub()" class="font-serif text-base sm:text-lg font-bold text-indigoJp tracking-wide cursor-pointer hover:text-vermilion transition-colors">旅遊拼圖 Travel Puzzle</h1>
-                        <span id="app-version-badge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-indigoJp/10 text-indigoJp">v2.12</span>
+                        <span id="app-version-badge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-indigoJp/10 text-indigoJp">v2.13</span>
                         <span id="cloud-db-version-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EFE9DC] text-stone-600">🌐 讀取 db.json 中</span>
                         <span id="auto-save-status" class="text-[11px] text-stone-500 font-medium">☁️ 已自動儲存</span>
                     </div>
@@ -344,11 +344,15 @@
         <!-- 區塊二：每日行程拼圖時間軸 & 旅遊記帳本（檢視與編輯模式皆保留） -->
         <section id="section-two-timeline" class="bg-[#FCF9F2] rounded-2xl border border-[#DFD7C5] shadow-xs p-5 space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#EAE3D2] pb-3">
-                <div class="flex items-center gap-2">
+                <div class="flex items-center flex-wrap gap-2.5">
                     <span class="w-6 h-6 rounded-full bg-indigoJp text-white text-xs font-bold flex items-center justify-center">2</span>
                     <h2 class="font-serif text-lg font-bold text-indigoJp">每日行程拼圖時間軸與記帳本</h2>
+                    <div class="inline-flex bg-washi p-1 rounded-xl border border-[#DFD7C5] text-xs font-bold">
+                        <button type="button" id="section2-tab-itinerary-btn" onclick="setSectionTwoTab('itinerary')" class="px-3 py-1 rounded-lg bg-indigoJp text-white shadow-2xs transition-all cursor-pointer">🧩 每日行程拼圖</button>
+                        <button type="button" id="section2-tab-expense-btn" onclick="setSectionTwoTab('expense')" class="px-3 py-1 rounded-lg text-stone-600 hover:text-indigoJp transition-all cursor-pointer">💰 旅遊記帳本</button>
+                    </div>
                 </div>
-                <div class="flex items-center gap-2 flex-wrap">
+                <div id="section2-itinerary-toolbar" class="flex items-center gap-2 flex-wrap">
                     <button type="button" id="optimize-route-btn" onclick="optimizeActiveDayRoute()" class="px-2.5 py-1 rounded-xl bg-amber-50 hover:bg-amber-500 text-amber-900 hover:text-white border border-amber-300 text-xs font-bold transition-colors cursor-pointer" title="固定頭尾機場與飯店，自動計算移動時間最少且兼顧夜間點燈、用餐與營業時間的順序">✨ 智慧順排 Day 1</button>
                     <button type="button" id="undo-optimize-btn" onclick="undoLastRouteOptimization()" class="hidden px-2.5 py-1 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-300 text-xs font-bold transition-colors cursor-pointer">↩️ 還原排序</button>
                     <div class="inline-flex bg-washi p-1 rounded-xl border border-[#DFD7C5] text-xs font-bold">
@@ -358,6 +362,9 @@
                     <span id="active-day-pass-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-matcha/15 text-matcha">🚄 JR PASS 生效日</span>
                 </div>
             </div>
+
+            <!-- 分頁一：每日行程拼圖時間軸 -->
+            <div id="section2-itinerary-panel" class="space-y-5">
 
             <!-- 全行程拼圖總覽看板 -->
             <div id="overview-board-section" class="hidden space-y-3">
@@ -436,8 +443,10 @@
                 <div id="puzzle-trash-bin-list" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 pt-1 border-t border-[#E5DEC9]"></div>
             </div>
 
-            <!-- 旅遊記帳本面板 -->
-            <div class="mt-6 pt-5 border-t border-[#DFD7C5] space-y-4">
+            </div><!-- /#section2-itinerary-panel -->
+
+            <!-- 分頁二：旅遊記帳本面板 -->
+            <div id="section2-expense-panel" class="hidden space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
                         <span class="text-lg">💰</span>

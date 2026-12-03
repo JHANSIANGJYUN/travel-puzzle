@@ -1,7 +1,7 @@
-// 旅遊拼圖 Travel Puzzle 主程式 (v2.12)
+// 旅遊拼圖 Travel Puzzle 主程式 (v2.13)
 // 支援「手札拍立得旅程大廳」、「完整規劃模式」、「隨身行程檢視＋記帳模式」與「三層快取省流量架構」
 
-const APP_VERSION = 'v2.12';
+const APP_VERSION = 'v2.13';
 const STORAGE_KEY = 'travel_puzzle_jp_state_v1';
 const SAVED_TRIPS_KEY = 'travel_puzzle_saved_trips_v2';
 const GMAPS_TTL_CACHE_KEY = 'travel_puzzle_gmaps_ttl_cache_v1';
@@ -94,6 +94,8 @@ const DEFAULT_APP_STATE = {
     jrPassStartDay2: 1,
     activeDay: 1,
     timelineViewMode: 'single',
+    sectionTwoTab: 'itinerary',
+    jrPassCostOverrideJpy: null,
     dayStartTimes: { 1: '20:15', 2: '09:00', 3: '09:00', 4: '09:30' },
     dayHotels: { 1: '東橫INN 大阪難波西', 2: '東橫INN 新大阪東口', 3: '東橫INN 新大阪東口' },
     dropLuggageFirst: { 1: false, 2: true, 3: false },
@@ -891,6 +893,7 @@ function handleDateRangeChange(which) {
 
 function handleTravelerCountChange(val) {
     appState.travelers = Math.max(1, Number(val) || 2);
+    appState.jrPassCostOverrideJpy = null;
     if (appState.travelers < 3) appState.drivingMode = false;
     saveState();
     renderAll();
@@ -918,6 +921,7 @@ function toggleJrPass(checked) {
 
 function toggleSecondJrPass(checked) {
     appState.useSecondJrPass = Boolean(checked);
+    appState.jrPassCostOverrideJpy = null;
     saveState();
     renderAll();
 }
@@ -927,6 +931,7 @@ function handleJrPassConfigChange() {
     appState.jrPassStartDay = Number(document.getElementById('jr-pass-start-day')?.value || 1);
     appState.jrPassId2 = document.getElementById('jr-pass-select-2')?.value || appState.jrPassId2;
     appState.jrPassStartDay2 = Number(document.getElementById('jr-pass-start-day-2')?.value || 1);
+    appState.jrPassCostOverrideJpy = null;
     saveState();
     renderAll();
 }
@@ -1769,6 +1774,29 @@ function undoLastRouteOptimization() {
 // =========================================================
 // 時間軸渲染（大尺寸實景圖卡片 ＋ 三層詳細交通車資卡片）
 // =========================================================
+function setSectionTwoTab(tab, persist = true) {
+    const normalized = tab === 'expense' ? 'expense' : 'itinerary';
+    appState.sectionTwoTab = normalized;
+    const isItinerary = normalized === 'itinerary';
+
+    document.getElementById('section2-itinerary-panel')?.classList.toggle('hidden', !isItinerary);
+    document.getElementById('section2-expense-panel')?.classList.toggle('hidden', isItinerary);
+    document.getElementById('section2-itinerary-toolbar')?.classList.toggle('hidden', !isItinerary);
+
+    const itBtn = document.getElementById('section2-tab-itinerary-btn');
+    const exBtn = document.getElementById('section2-tab-expense-btn');
+    if (itBtn && exBtn) {
+        itBtn.className = isItinerary
+            ? 'px-3 py-1 rounded-lg bg-indigoJp text-white shadow-2xs transition-all cursor-pointer'
+            : 'px-3 py-1 rounded-lg text-stone-600 hover:text-indigoJp transition-all cursor-pointer';
+        exBtn.className = !isItinerary
+            ? 'px-3 py-1 rounded-lg bg-indigoJp text-white shadow-2xs transition-all cursor-pointer'
+            : 'px-3 py-1 rounded-lg text-stone-600 hover:text-indigoJp transition-all cursor-pointer';
+    }
+
+    if (persist) saveState();
+}
+
 function setTimelineViewMode(mode) {
     appState.timelineViewMode = mode;
     const isSingle = mode === 'single';
@@ -2528,6 +2556,18 @@ async function fetchGoogleTopRatedSpots(forceRefresh = false, targetRegionId = n
 // =========================================================
 // 記帳本、搜尋、彈窗與雲端同步
 // =========================================================
+let editingFixedExpenseId = null;
+let editingJrPassCost = false;
+let editingDayExpenseKey = null;
+
+function escapeExpenseHtml(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+}
+
 function addFixedExpenseRecord() {
     const type = document.getElementById('fixed-expense-type')?.value || '機票費用';
     const item = (document.getElementById('fixed-expense-item')?.value || '').trim();
@@ -2542,7 +2582,63 @@ function addFixedExpenseRecord() {
 }
 
 function removeFixedExpense(id) {
+    if (editingFixedExpenseId === id) editingFixedExpenseId = null;
     appState.fixedExpenses = (appState.fixedExpenses || []).filter(f => f.id !== id);
+    saveState();
+    renderExpenseSummary();
+}
+
+function startEditFixedExpense(id) {
+    editingFixedExpenseId = id;
+    editingJrPassCost = false;
+    renderExpenseSummary();
+}
+
+function cancelEditFixedExpense() {
+    editingFixedExpenseId = null;
+    renderExpenseSummary();
+}
+
+function saveEditFixedExpense(id) {
+    const target = (appState.fixedExpenses || []).find(f => f.id === id);
+    if (!target) return;
+    const type = document.getElementById(`edit-fixed-type-${id}`)?.value || target.type;
+    const item = (document.getElementById(`edit-fixed-item-${id}`)?.value || '').trim();
+    const currency = document.getElementById(`edit-fixed-currency-${id}`)?.value || target.currency;
+    const amount = Number(document.getElementById(`edit-fixed-amount-${id}`)?.value || 0);
+    if (!item || amount <= 0) return;
+    target.type = type;
+    target.item = item;
+    target.currency = currency;
+    target.amount = amount;
+    editingFixedExpenseId = null;
+    saveState();
+    renderExpenseSummary();
+}
+
+function startEditJrPassCost() {
+    editingJrPassCost = true;
+    editingFixedExpenseId = null;
+    renderExpenseSummary();
+}
+
+function cancelEditJrPassCost() {
+    editingJrPassCost = false;
+    renderExpenseSummary();
+}
+
+function saveEditJrPassCost() {
+    const amount = Number(document.getElementById('edit-jr-pass-amount-input')?.value);
+    if (!Number.isFinite(amount) || amount < 0) return;
+    appState.jrPassCostOverrideJpy = Math.round(amount);
+    editingJrPassCost = false;
+    saveState();
+    renderExpenseSummary();
+}
+
+function resetJrPassCostOverride() {
+    appState.jrPassCostOverrideJpy = null;
+    editingJrPassCost = false;
     saveState();
     renderExpenseSummary();
 }
@@ -2565,12 +2661,39 @@ function addExpenseRecord() {
 
 function handleExpenseDaySelectChange(val) {
     appState.expenseSelectedDay = Math.max(1, Number(val) || 1);
+    editingDayExpenseKey = null;
     saveState();
     renderExpenseSummary();
 }
 
 function removeDayExpense(day, id) {
+    if (editingDayExpenseKey === `${day}:${id}`) editingDayExpenseKey = null;
     appState.expensesByDay[day] = (appState.expensesByDay[day] || []).filter(e => e.id !== id);
+    saveState();
+    renderExpenseSummary();
+}
+
+function startEditDayExpense(day, id) {
+    editingDayExpenseKey = `${day}:${id}`;
+    renderExpenseSummary();
+}
+
+function cancelEditDayExpense() {
+    editingDayExpenseKey = null;
+    renderExpenseSummary();
+}
+
+function saveEditDayExpense(day, id) {
+    const rec = (appState.expensesByDay[day] || []).find(e => e.id === id);
+    if (!rec) return;
+    const category = document.getElementById(`edit-day-cat-${id}`)?.value || rec.category;
+    const item = (document.getElementById(`edit-day-item-${id}`)?.value || '').trim();
+    const amountJpy = Number(document.getElementById(`edit-day-amount-${id}`)?.value || 0);
+    if (!item || amountJpy <= 0) return;
+    rec.category = category;
+    rec.item = item;
+    rec.amountJpy = amountJpy;
+    editingDayExpenseKey = null;
     saveState();
     renderExpenseSummary();
 }
@@ -2591,24 +2714,98 @@ function renderExpenseSummary() {
     }
     if (dayTitle) dayTitle.textContent = `Day ${day}（${getDateLabelForDay(day)}）消費明細`;
 
+    const passes = cloudData.jrPasses || DEFAULT_JR_PASSES;
+    const p1 = passes.find(p => p.id === appState.jrPassId);
+    const p2 = appState.useSecondJrPass ? passes.find(p => p.id === appState.jrPassId2) : null;
+    const autoPassJpy = appState.useJrPass && !appState.drivingMode
+        ? ((p1?.priceJpy || 0) + (p2?.priceJpy || 0)) * travelers
+        : 0;
+    const hasJrPassOverride = appState.jrPassCostOverrideJpy !== null
+        && appState.jrPassCostOverrideJpy !== undefined
+        && Number(appState.jrPassCostOverrideJpy) >= 0;
+    const jrPassTotalJpy = appState.useJrPass && !appState.drivingMode
+        ? (hasJrPassOverride ? Number(appState.jrPassCostOverrideJpy) : autoPassJpy)
+        : 0;
+
     const fixedListEl = document.getElementById('fixed-expense-list');
     let fixedTwdTotal = 0;
     let fixedJpyTotal = 0;
     if (fixedListEl) {
-        fixedListEl.innerHTML = (appState.fixedExpenses || []).map(f => {
+        const fixedTypeOptions = ['機票費用', '住宿費用', '📱 eSIM', '🛡️ 旅遊保險'];
+        let jrPassRowHtml = '';
+        if (appState.useJrPass && !appState.drivingMode) {
+            const passTitle = [p1?.name, p2?.name].filter(Boolean).join(' ＋ ') || 'JR PASS';
+            if (editingJrPassCost) {
+                jrPassRowHtml = `
+                    <div id="fixed-jr-pass-row" class="flex flex-wrap items-center justify-between gap-2 bg-emerald-50/80 px-3 py-2 rounded-lg border border-emerald-300 text-xs">
+                        <span class="font-bold text-emerald-900">🚄 JR PASS・${escapeExpenseHtml(passTitle)}（${travelers} 人）</span>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-stone-500 font-mono">¥</span>
+                            <input type="number" id="edit-jr-pass-amount-input" value="${jrPassTotalJpy}" min="0" class="w-24 bg-white border border-emerald-400 rounded-lg px-2 py-1 text-xs font-mono font-bold text-indigoJp">
+                            <button type="button" onclick="saveEditJrPassCost()" class="bg-indigoJp text-white font-bold px-2.5 py-1 rounded-lg cursor-pointer">儲存</button>
+                            <button type="button" onclick="cancelEditJrPassCost()" class="bg-stone-200 text-stone-700 font-bold px-2 py-1 rounded-lg cursor-pointer">取消</button>
+                        </div>
+                    </div>
+                `;
+            } else {
+                jrPassRowHtml = `
+                    <div id="fixed-jr-pass-row" class="flex flex-wrap items-center justify-between gap-2 bg-emerald-50/70 px-3 py-1.5 rounded-lg border border-emerald-200 text-xs">
+                        <span><strong>🚄 JR PASS</strong>・${escapeExpenseHtml(passTitle)}（${travelers} 人${hasJrPassOverride ? '・已自訂金額' : '・自動套用'}）</span>
+                        <div class="flex items-center gap-2">
+                            <span id="fixed-jr-pass-amount-display" class="font-mono font-bold text-indigoJp">¥${jrPassTotalJpy.toLocaleString()} <span class="text-[10px] text-stone-500 font-normal">(約 NT$${Math.round(jrPassTotalJpy * rate).toLocaleString()})</span></span>
+                            <button type="button" id="edit-jr-pass-btn" onclick="startEditJrPassCost()" class="text-indigoJp hover:text-vermilion font-bold cursor-pointer">✏️ 修改</button>
+                            ${hasJrPassOverride ? `<button type="button" onclick="resetJrPassCostOverride()" class="text-stone-500 hover:text-indigoJp underline cursor-pointer">↺ 恢復預設</button>` : ''}
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        const fixedRowsHtml = (appState.fixedExpenses || []).map(f => {
             const twd = f.currency === 'TWD' ? f.amount : Math.round(f.amount * rate);
             fixedTwdTotal += twd;
             if (f.currency === 'JPY') fixedJpyTotal += f.amount;
+
+            if (editingFixedExpenseId === f.id) {
+                const typeOpts = fixedTypeOptions.map(t => `<option value="${t}" ${f.type === t ? 'selected' : ''}>${t}</option>`).join('');
+                return `
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-1.5 items-center bg-amber-50/70 px-3 py-2 rounded-lg border border-amber-300 text-xs">
+                        <div class="sm:col-span-3">
+                            <select id="edit-fixed-type-${f.id}" class="w-full bg-white border border-stone-300 rounded-lg px-2 py-1 text-xs font-bold text-indigoJp">${typeOpts}</select>
+                        </div>
+                        <div class="sm:col-span-4">
+                            <input type="text" id="edit-fixed-item-${f.id}" value="${escapeExpenseHtml(f.item)}" class="w-full bg-white border border-stone-300 rounded-lg px-2 py-1 text-xs">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <select id="edit-fixed-currency-${f.id}" class="w-full bg-white border border-stone-300 rounded-lg px-1.5 py-1 text-xs font-bold">
+                                <option value="TWD" ${f.currency === 'TWD' ? 'selected' : ''}>TWD</option>
+                                <option value="JPY" ${f.currency === 'JPY' ? 'selected' : ''}>JPY</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <input type="number" id="edit-fixed-amount-${f.id}" value="${f.amount}" min="1" class="w-full bg-white border border-stone-300 rounded-lg px-2 py-1 text-xs font-mono font-bold">
+                        </div>
+                        <div class="sm:col-span-1 flex items-center justify-end gap-1">
+                            <button type="button" onclick="saveEditFixedExpense('${f.id}')" class="bg-indigoJp text-white font-bold px-2 py-1 rounded-lg cursor-pointer">存</button>
+                            <button type="button" onclick="cancelEditFixedExpense()" class="bg-stone-200 text-stone-700 font-bold px-2 py-1 rounded-lg cursor-pointer">✕</button>
+                        </div>
+                    </div>
+                `;
+            }
+
             return `
                 <div class="flex items-center justify-between bg-white px-3 py-1.5 rounded-lg border border-stone-200 text-xs">
-                    <span><strong>${f.type}</strong>・${f.item}</span>
+                    <span><strong>${escapeExpenseHtml(f.type)}</strong>・${escapeExpenseHtml(f.item)}</span>
                     <div class="flex items-center gap-2">
                         <span class="font-mono font-bold text-indigoJp">${f.currency === 'TWD' ? 'NT$' : '¥'}${f.amount.toLocaleString()}</span>
+                        <button type="button" onclick="startEditFixedExpense('${f.id}')" class="text-indigoJp hover:text-vermilion font-bold cursor-pointer">✏️ 修改</button>
                         <button type="button" onclick="removeFixedExpense('${f.id}')" class="text-stone-400 hover:text-vermilion font-bold cursor-pointer">✕</button>
                     </div>
                 </div>
             `;
         }).join('');
+
+        fixedListEl.innerHTML = jrPassRowHtml + fixedRowsHtml;
     }
 
     const dayRecords = appState.expensesByDay[day] || [];
@@ -2618,15 +2815,39 @@ function renderExpenseSummary() {
 
     const recListEl = document.getElementById('expense-day-records-list');
     if (recListEl) {
-        recListEl.innerHTML = dayRecords.length ? dayRecords.map(r => `
-            <div class="flex items-center justify-between bg-white px-2.5 py-1.5 rounded-lg border border-stone-200 text-xs">
-                <span>${r.category} ${r.item}</span>
-                <div class="flex items-center gap-2">
-                    <span class="font-mono font-bold text-vermilion">¥${r.amountJpy.toLocaleString()}</span>
-                    <button type="button" onclick="removeDayExpense(${day}, '${r.id}')" class="text-stone-400 hover:text-vermilion font-bold cursor-pointer">✕</button>
+        const dayCategoryOptions = ['🍜 美食餐飲', '🎟️ 門票', '🛍️ 購物伴手禮', '🚇 交通IC卡/計程車', '🎮 休閒娛樂', '📦 其他開銷'];
+        recListEl.innerHTML = dayRecords.length ? dayRecords.map(r => {
+            if (editingDayExpenseKey === `${day}:${r.id}`) {
+                const catOpts = dayCategoryOptions.map(c => `<option value="${c}" ${r.category === c ? 'selected' : ''}>${c}</option>`).join('');
+                return `
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-1.5 items-center bg-amber-50/70 px-2.5 py-2 rounded-lg border border-amber-300 text-xs">
+                        <div class="sm:col-span-4">
+                            <select id="edit-day-cat-${r.id}" class="w-full bg-white border border-stone-300 rounded-lg px-2 py-1 text-xs font-bold">${catOpts}</select>
+                        </div>
+                        <div class="sm:col-span-4">
+                            <input type="text" id="edit-day-item-${r.id}" value="${escapeExpenseHtml(r.item)}" class="w-full bg-white border border-stone-300 rounded-lg px-2 py-1 text-xs">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <input type="number" id="edit-day-amount-${r.id}" value="${r.amountJpy}" min="1" class="w-full bg-white border border-stone-300 rounded-lg px-2 py-1 text-xs font-mono font-bold">
+                        </div>
+                        <div class="sm:col-span-2 flex items-center justify-end gap-1">
+                            <button type="button" onclick="saveEditDayExpense(${day}, '${r.id}')" class="bg-indigoJp text-white font-bold px-2 py-1 rounded-lg cursor-pointer">儲存</button>
+                            <button type="button" onclick="cancelEditDayExpense()" class="bg-stone-200 text-stone-700 font-bold px-2 py-1 rounded-lg cursor-pointer">取消</button>
+                        </div>
+                    </div>
+                `;
+            }
+            return `
+                <div class="flex items-center justify-between bg-white px-2.5 py-1.5 rounded-lg border border-stone-200 text-xs">
+                    <span>${escapeExpenseHtml(r.category)} ${escapeExpenseHtml(r.item)}</span>
+                    <div class="flex items-center gap-2">
+                        <span class="font-mono font-bold text-vermilion">¥${r.amountJpy.toLocaleString()}</span>
+                        <button type="button" onclick="startEditDayExpense(${day}, '${r.id}')" class="text-indigoJp hover:text-vermilion font-bold cursor-pointer">✏️ 修改</button>
+                        <button type="button" onclick="removeDayExpense(${day}, '${r.id}')" class="text-stone-400 hover:text-vermilion font-bold cursor-pointer">✕</button>
+                    </div>
                 </div>
-            </div>
-        `).join('') : '<div class="text-xs text-stone-400 py-3 text-center">尚無消費紀錄</div>';
+            `;
+        }).join('') : '<div class="text-xs text-stone-400 py-3 text-center">尚無消費紀錄</div>';
     }
 
     let allDaysJpy = 0;
@@ -2634,12 +2855,9 @@ function renderExpenseSummary() {
         (arr || []).forEach(r => { allDaysJpy += Number(r.amountJpy || 0); });
     });
 
-    const passes = cloudData.jrPasses || DEFAULT_JR_PASSES;
-    const p1 = passes.find(p => p.id === appState.jrPassId);
-    const p2 = appState.useSecondJrPass ? passes.find(p => p.id === appState.jrPassId2) : null;
     const transportJpy = appState.drivingMode
         ? (Number(appState.rentalCost || 0) + Number(appState.tollFuelCost || 0))
-        : (appState.useJrPass ? ((p1?.priceJpy || 0) + (p2?.priceJpy || 0)) * travelers : 0);
+        : jrPassTotalJpy;
 
     const totalJpy = allDaysJpy + transportJpy + fixedJpyTotal;
     const grandTwd = fixedTwdTotal + Math.round((allDaysJpy + transportJpy) * rate);
@@ -3039,6 +3257,7 @@ function renderAll() {
     renderTrashBinUI();
     renderExpenseSummary();
     renderJpyRateStatus();
+    setSectionTwoTab(appState.sectionTwoTab || 'itinerary', false);
     loadBuiltinRecommendations();
 }
 
