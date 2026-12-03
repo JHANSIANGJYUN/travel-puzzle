@@ -1,7 +1,7 @@
-// 旅遊拼圖 Travel Puzzle 主程式 (v2.13)
+// 旅遊拼圖 Travel Puzzle 主程式 (v2.14)
 // 支援「手札拍立得旅程大廳」、「完整規劃模式」、「隨身行程檢視＋記帳模式」與「三層快取省流量架構」
 
-const APP_VERSION = 'v2.13';
+const APP_VERSION = 'v2.14';
 const STORAGE_KEY = 'travel_puzzle_jp_state_v1';
 const SAVED_TRIPS_KEY = 'travel_puzzle_saved_trips_v2';
 const GMAPS_TTL_CACHE_KEY = 'travel_puzzle_gmaps_ttl_cache_v1';
@@ -296,6 +296,21 @@ function upsertCurrentTripIntoRegistry() {
     saveTripsRegistry();
 }
 
+let lastHubTripsSyncAt = 0;
+
+function setHubCloudSyncStatus(text, tone = 'neutral') {
+    const el = document.getElementById('hub-cloud-sync-status');
+    if (!el) return;
+    el.textContent = text;
+    if (tone === 'success') {
+        el.className = 'inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-full';
+    } else if (tone === 'warn') {
+        el.className = 'inline-flex items-center gap-1 text-[11px] font-bold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full';
+    } else {
+        el.className = 'inline-flex items-center gap-1 text-[11px] font-bold text-stone-500 bg-[#EFE9DC] px-2.5 py-1 rounded-full';
+    }
+}
+
 function switchWorkspaceMode(screenMode) {
     currentViewScreen = screenMode;
     const hubEl = document.getElementById('trips-hub-view');
@@ -309,6 +324,7 @@ function switchWorkspaceMode(screenMode) {
         backBtn?.classList.add('hidden');
         expBtn?.classList.add('hidden');
         renderTripsHub();
+        syncAllHubTripsFromGitHub(false);
         return;
     }
 
@@ -383,9 +399,26 @@ function createNewTripAndEdit() {
 async function saveCurrentTripToHub() {
     upsertCurrentTripIntoRegistry();
     saveState();
+    const code = (appState.tripCode || userConfig.syncCode || DEFAULT_SYNC_CODE).trim().toUpperCase();
+    const autoSaveEl = document.getElementById('auto-save-status');
+
     if (userConfig.githubToken) {
-        await pushTripToGitHub(true);
+        if (autoSaveEl) autoSaveEl.textContent = `⏳ 正在儲存並上傳 ${code} 至 GitHub...`;
+        setHubCloudSyncStatus(`⏳ 正在上傳 ${code} 至 GitHub...`);
+        const ok = await pushTripToGitHub(true);
+        lastHubTripsSyncAt = Date.now();
+        if (ok) {
+            if (autoSaveEl) autoSaveEl.textContent = `☁️ 已儲存並上傳至 GitHub (${code})`;
+            setHubCloudSyncStatus(`☁️ 已儲存並上傳至 GitHub (${code})`, 'success');
+        } else {
+            if (autoSaveEl) autoSaveEl.textContent = `⚠️ 已存本機，GitHub 上傳失敗 (${code})`;
+            setHubCloudSyncStatus(`⚠️ 已存本機，${code} 上傳 GitHub 失敗`, 'warn');
+        }
+    } else {
+        if (autoSaveEl) autoSaveEl.textContent = `💾 已存本機（未設定 GitHub Token，尚未上傳）`;
+        setHubCloudSyncStatus(`💾 已存本機（未設定 GitHub Token，未上傳雲端）`, 'warn');
     }
+
     switchWorkspaceMode('hub');
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -3125,6 +3158,11 @@ async function pushTripToGitHub(silent = false) {
             body: JSON.stringify({ message: `Sync travel puzzle trip ${code}`, content: base64Content, ...(sha ? { sha } : {}) })
         });
         if (!putResp.ok) throw new Error(`HTTP ${putResp.status}`);
+        const regIdx = savedTripsList.findIndex(t => t.code === code);
+        if (regIdx >= 0) {
+            savedTripsList[regIdx].updatedAt = payloadObj.updatedAt;
+            saveTripsRegistry();
+        }
         if (statusLine) statusLine.textContent = `✅ 已成功上傳至 GitHub (${code})！`;
         const hdrBadge = document.getElementById('cloud-sync-header-badge');
         if (hdrBadge) hdrBadge.textContent = `・☁️ ${code} 已同步`;
@@ -3132,6 +3170,111 @@ async function pushTripToGitHub(silent = false) {
     } catch (err) {
         if (statusLine) statusLine.textContent = `❌ 上傳失敗：${err.message}`;
         return false;
+    }
+}
+
+async function fetchTripJsonFromGitHub(code) {
+    const cleanCode = String(code || '').trim().toUpperCase();
+    if (!cleanCode) return null;
+    const owner = (userConfig.githubUser || 'JHANSIANGJYUN').trim();
+    const repo = (userConfig.githubRepo || 'travel-puzzle').trim();
+    const candidatePaths = [`trips/${cleanCode}.json`, `sync/${cleanCode}.json`, `data/${cleanCode}.json`, `${cleanCode}.json`];
+
+    for (const filePath of candidatePaths) {
+        try {
+            if (userConfig.githubToken) {
+                const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${filePath}`;
+                const resp = await fetch(apiUrl, {
+                    headers: { Authorization: `Bearer ${userConfig.githubToken}`, Accept: 'application/vnd.github+json' },
+                    cache: 'no-store'
+                });
+                if (resp.ok) {
+                    const fileMeta = await resp.json();
+                    return JSON.parse(decodeURIComponent(escape(atob(fileMeta.content.replace(/\n/g, '')))));
+                }
+            }
+            for (const branch of ['main', 'master']) {
+                const rawUrl = `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${filePath}?t=${Date.now()}`;
+                const resp = await fetch(rawUrl, { cache: 'no-store' });
+                if (resp.ok) return await resp.json();
+            }
+        } catch (e) {
+            // 單一路徑讀取失敗時繼續嘗試下一個候選路徑
+        }
+    }
+    return null;
+}
+
+let hubTripsSyncInFlight = false;
+async function syncAllHubTripsFromGitHub(force = false) {
+    if (hubTripsSyncInFlight) return;
+    const now = Date.now();
+    if (!force && lastHubTripsSyncAt > 0 && now - lastHubTripsSyncAt < 30000) return;
+    if (!Array.isArray(savedTripsList) || savedTripsList.length === 0) {
+        setHubCloudSyncStatus('☁️ 目前尚無行程可同步');
+        return;
+    }
+
+    hubTripsSyncInFlight = true;
+    lastHubTripsSyncAt = now;
+    setHubCloudSyncStatus(`🔄 正在同步首頁 ${savedTripsList.length} 筆行程最新資料...`);
+
+    try {
+        const results = await Promise.allSettled(
+            savedTripsList.map(async (trip) => {
+                const data = await fetchTripJsonFromGitHub(trip.code);
+                return { code: trip.code, data };
+            })
+        );
+
+        let updatedCount = 0;
+        let reachableCount = 0;
+
+        results.forEach((res) => {
+            if (res.status !== 'fulfilled' || !res.value?.data) return;
+            const { code, data } = res.value;
+            const loadedState = data.appState || data.state || data.trip || (data.activitiesByDay ? data : null);
+            if (!loadedState) return;
+            reachableCount++;
+
+            const idx = savedTripsList.findIndex(t => t.code === code);
+            if (idx < 0) return;
+
+            const remoteTs = Date.parse(data.updatedAt || '') || 0;
+            const localTs = Date.parse(savedTripsList[idx].updatedAt || '') || 0;
+            if (remoteTs > localTs || (!savedTripsList[idx].updatedAt && remoteTs > 0)) {
+                const mergedSnapshot = JSON.parse(JSON.stringify({ ...DEFAULT_APP_STATE, ...loadedState, tripCode: code }));
+                savedTripsList[idx] = {
+                    ...buildTripEntryFromState(mergedSnapshot),
+                    updatedAt: data.updatedAt || new Date().toISOString()
+                };
+                if ((appState.tripCode || '').toUpperCase() === code) {
+                    mergeAppStateSafely(mergedSnapshot);
+                    appState.tripCode = code;
+                    saveState();
+                }
+                updatedCount++;
+            }
+        });
+
+        if (updatedCount > 0) {
+            saveTripsRegistry();
+            if (currentViewScreen === 'hub') renderTripsHub();
+            else renderAll();
+        }
+
+        if (updatedCount > 0) {
+            setHubCloudSyncStatus(`☁️ 已自動更新 ${updatedCount} 筆首頁行程（共 ${savedTripsList.length} 筆）`, 'success');
+        } else if (reachableCount > 0) {
+            setHubCloudSyncStatus(`☁️ 首頁 ${savedTripsList.length} 筆行程皆為最新雲端資料`, 'success');
+        } else {
+            setHubCloudSyncStatus(`💾 首頁顯示本機行程（雲端尚無對應代碼檔）`);
+        }
+    } catch (err) {
+        console.warn('首頁自動同步失敗:', err);
+        setHubCloudSyncStatus('⚠️ 雲端同步暫時失敗，顯示本機快取資料', 'warn');
+    } finally {
+        hubTripsSyncInFlight = false;
     }
 }
 
