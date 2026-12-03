@@ -55,7 +55,7 @@
                 <div>
                     <div class="flex items-center flex-wrap gap-1.5">
                         <h1 onclick="goToTripsHub()" class="font-serif text-base sm:text-lg font-bold text-indigoJp tracking-wide cursor-pointer hover:text-vermilion transition-colors">旅遊拼圖 Travel Puzzle</h1>
-                        <span id="app-version-badge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-indigoJp/10 text-indigoJp">v2.13</span>
+                        <span id="app-version-badge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-indigoJp/10 text-indigoJp">v2.14</span>
                         <span id="cloud-db-version-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EFE9DC] text-stone-600">🌐 讀取 db.json 中</span>
                         <span id="auto-save-status" class="text-[11px] text-stone-500 font-medium">☁️ 已自動儲存</span>
                     </div>
@@ -86,8 +86,11 @@
     <section id="trips-hub-view" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#DFD7C5] pb-5">
             <div>
-                <div class="inline-flex items-center gap-1.5 text-xs font-bold text-vermilion bg-vermilion/10 px-3 py-1 rounded-full mb-2">
-                    <span>📔 我的日本旅行手札收藏庫</span>
+                <div class="flex flex-wrap items-center gap-2 mb-2">
+                    <div class="inline-flex items-center gap-1.5 text-xs font-bold text-vermilion bg-vermilion/10 px-3 py-1 rounded-full">
+                        <span>📔 我的日本旅行手札收藏庫</span>
+                    </div>
+                    <span id="hub-cloud-sync-status" class="inline-flex items-center gap-1 text-[11px] font-bold text-stone-500 bg-[#EFE9DC] px-2.5 py-1 rounded-full">☁️ 準備同步首頁行程...</span>
                 </div>
                 <h2 class="font-serif text-2xl sm:text-3xl font-bold text-indigoJp tracking-wide">挑選一趟旅程出發，或建立新拼圖</h2>
                 <p class="text-xs sm:text-sm text-stone-600 mt-1">點擊卡片即可進入隨身行程表與記帳本；每趟旅程皆擁有獨立分享代碼，可隨時傳給旅伴同步查看。</p>
