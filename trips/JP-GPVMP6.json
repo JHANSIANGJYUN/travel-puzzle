@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T13:53:08.602Z",
+  "updatedAt": "2026-12-03T13:02:21.165Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -38,8 +38,10 @@
     "useSecondJrPass": false,
     "jrPassId2": "jr-kansai-wide-5",
     "jrPassStartDay2": 4,
-    "activeDay": 3,
-    "timelineViewMode": "overview",
+    "activeDay": 4,
+    "timelineViewMode": "single",
+    "sectionTwoTab": "expense",
+    "jrPassCostOverrideJpy": null,
     "dayStartTimes": {
       "1": "20:15",
       "2": "08:30",
@@ -978,6 +980,13 @@
         "detailText": "沿途步行前往約 20 分（距離約 1.1 km）",
         "fareText": "步行免費 ¥0",
         "ts": 1796132712604
+      },
+      "TRANSIT|東橫INN 新大阪東口|通天閣": {
+        "minutes": 38,
+        "modeBadge": "🚃 JR 在來線／地鐵轉乘",
+        "detailText": "市區電車轉乘含兩端進出站步行約 38 分（約 11.0 km）",
+        "fareText": "原價車資 ¥340（JR 路段可用 PASS 折抵／私鐵地鐵需自付）",
+        "ts": 1796220274963
       }
     },
     "trashBin": [
@@ -1007,7 +1016,7 @@
       }
     ],
     "trashDrawerOpen": true,
-    "jpyRate": 0.215,
+    "jpyRate": 0.205,
     "fixedExpenses": [
       {
         "id": "fx-1795356811923",
@@ -1026,14 +1035,14 @@
       {
         "id": "fx-1795785126631",
         "type": "住宿費用",
-        "item": "day 1",
+        "item": "Day 1",
         "currency": "JPY",
         "amount": 7600
       },
       {
         "id": "fx-1795785153505",
         "type": "住宿費用",
-        "item": "DAY3",
+        "item": "Day 3",
         "currency": "JPY",
         "amount": 7372
       }
