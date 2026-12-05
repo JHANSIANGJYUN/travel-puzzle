@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T05:00:22+09:00",
+  "updatedAt": "2026-12-05T10:26:53+09:00",
   "jrPasses": [
     {
       "id": "jr-kansai-mini-3",
@@ -54,7 +54,7 @@
     {
       "id": "jr-haruka-oneway",
       "name": "JR 關西機場特快 HARUKA 車票 (單程)",
-      "priceJpy": 1800,
+      "priceJpy": 2200,
       "days": 1,
       "regions": [
         "kansai"
@@ -64,7 +64,7 @@
     {
       "id": "jr-haruka-roundtrip",
       "name": "JR 關西機場特快 HARUKA 車票 (來回)",
-      "priceJpy": 3600,
+      "priceJpy": 4400,
       "days": 14,
       "regions": [
         "kansai"
@@ -2025,7 +2025,7 @@
       "type": "event",
       "tag": "光影花火",
       "periodText": "12月冬季限定",
-      "note": "淀屋橋至中之島一帶，建議步行感受水都浪漫光影。"
+      "note": "地鐵淀屋橋站出站即達，建議傍晚前往觀賞牆面投影秀。"
     },
     {
       "id": "ev-kansai-2",
@@ -2478,11 +2478,11 @@
         12
       ],
       "tag": "光影花火",
-      "periodText": "11月下旬至12月下旬",
-      "location": "地下鐵「大通站」直結",
+      "periodText": "12月冬季限定",
+      "location": "札幌大通公園（地鐵大通站）",
       "title": "札幌白色燈樹節",
-      "duration": 60,
-      "note": "大通公園變身光之海洋，搭配慕尼黑聖誕市集氛圍極佳。"
+      "duration": 90,
+      "note": "結合慕尼黑聖誕市集，感受北國最濃厚的聖誕氣氛。"
     },
     {
       "id": "auto-kyushu-6-13163",
@@ -2597,10 +2597,10 @@
       ],
       "tag": "光影花火",
       "periodText": "12月冬季限定",
-      "location": "廣島市中心和平大通",
+      "location": "廣島市平和大通（路面電車袋町站）",
       "title": "廣島夢幻點燈",
       "duration": 90,
-      "note": "廣島市區大型燈飾，步行於和平大通非常浪漫。"
+      "note": "以童話為主題的燈飾裝置，適合親子漫步拍照。"
     },
     {
       "id": "auto-sanin-16-96394",
@@ -2812,11 +2812,11 @@
         12
       ],
       "tag": "光影花火",
-      "periodText": "12月中下旬",
-      "location": "JR「仙台站」徒步10分（定禪寺通）",
-      "title": "SENDAI 光之樂章",
+      "periodText": "12月限定",
+      "location": "仙台定禪寺通（地鐵勾當台公園站）",
+      "title": "SENDAI光之樂章",
       "duration": 60,
-      "note": "數百棵櫸樹裝飾數十萬盞燈泡，是東北冬季最浪漫的街道。"
+      "note": "數十萬顆燈泡裝飾櫸木大道，營造浪漫的黃金隧道。"
     },
     {
       "id": "auto-sanyo-14-72967",
@@ -2953,16 +2953,17 @@
       "region": "chubu",
       "type": "event",
       "months": [
+        1,
         10,
         11,
         12
       ],
-      "tag": "冬季點燈",
-      "periodText": "10月下旬至隔年5月",
-      "location": "近鐵「桑名站」轉乘直達巴士約20分",
+      "tag": "光影花火",
+      "periodText": "12月至1月冬季",
+      "location": "名花之里（從近鐵桑名站搭乘巴士）",
       "title": "名花之里冬季點燈",
-      "duration": 150,
-      "note": "日本最大級光之隧道，水上點燈與主題燈光秀極具震撼力。"
+      "duration": 180,
+      "note": "擁有壯觀的光之迴廊，是日本中部最具代表性的夜間景點。"
     },
     {
       "id": "auto-chubu-11-96384",
@@ -3601,12 +3602,12 @@
       "months": [
         6
       ],
-      "tag": "傳統祭典",
-      "periodText": "農曆5月4日（約國曆6月）",
-      "location": "糸漁港（那霸搭巴士約40分鐘）",
+      "tag": "季節祭典",
+      "periodText": "農曆5月4日",
+      "location": "糸滿漁港（從那霸搭乘巴士）",
       "title": "糸滿龍舟大賽",
-      "duration": 180,
-      "note": "沖繩最具代表性的龍舟賽，祈求航海安全，現場氣氛熱血沸騰。"
+      "duration": 150,
+      "note": "傳統琉球龍舟競賽，祈求海上安全與漁獲豐收。"
     },
     {
       "id": "auto-okinawa-11-36727",
@@ -4099,6 +4100,231 @@
       "title": "和靈大祭牛鬼祭",
       "duration": 120,
       "note": "巨大的牛鬼巡行，從JR宇和島站步行即可觀賞。"
+    },
+    {
+      "id": "auto-kansai-1-54789",
+      "region": "kansai",
+      "type": "event",
+      "months": [
+        1
+      ],
+      "tag": "季節祭典",
+      "periodText": "1月10日前後",
+      "location": "今宮戎神社（南海電鐵今宮戎站）",
+      "title": "十日戎祭",
+      "duration": 90,
+      "note": "祈求商業繁盛的盛大祭典，可向福娘求取吉祥物「福笹」。"
+    },
+    {
+      "id": "auto-kansai-2-17248",
+      "region": "kansai",
+      "type": "event",
+      "months": [
+        6
+      ],
+      "tag": "花季",
+      "periodText": "6月梅雨季",
+      "location": "宇治三室戶寺（京阪三室戶站）",
+      "title": "三室戶寺紫陽花園",
+      "duration": 100,
+      "note": "關西著名紫陽花名所，萬株繡球花盛開，週末有夜間點燈。"
+    },
+    {
+      "id": "auto-kanto-3-67490",
+      "region": "kanto",
+      "type": "event",
+      "months": [
+        1,
+        12
+      ],
+      "tag": "光影花火",
+      "periodText": "12月至1月冬季",
+      "location": "足利花卉公園（JR足利花卉公園站）",
+      "title": "光之花庭園點燈",
+      "duration": 150,
+      "note": "日本三大點燈之一，五百萬盞LED打造夢幻紫藤花光影。"
+    },
+    {
+      "id": "auto-kanto-4-93069",
+      "region": "kanto",
+      "type": "event",
+      "months": [
+        6
+      ],
+      "tag": "花季",
+      "periodText": "6月上旬至中旬",
+      "location": "明治神宮御苑（JR原宿站）",
+      "title": "明治神宮菖蒲園",
+      "duration": 60,
+      "note": "市中心難得的靜謐花園，150種菖蒲花競相綻放。"
+    },
+    {
+      "id": "auto-hokkaido-6-29446",
+      "region": "hokkaido",
+      "type": "event",
+      "months": [
+        1
+      ],
+      "tag": "季節祭典",
+      "periodText": "1月下旬起",
+      "location": "支笏湖溫泉（從千歲站搭乘巴士）",
+      "title": "支笏湖冰濤祭",
+      "duration": 120,
+      "note": "抽取湖水噴淋凍結的冰雕，夜晚彩色點燈極為壯觀。"
+    },
+    {
+      "id": "auto-kyushu-7-91058",
+      "region": "kyushu",
+      "type": "event",
+      "months": [
+        12
+      ],
+      "tag": "光影花火",
+      "periodText": "12月冬季限定",
+      "location": "長崎豪斯登堡（JR豪斯登堡站）",
+      "title": "光之王國點燈",
+      "duration": 180,
+      "note": "世界最大規模點燈，包含運河遊行與聖誕煙火秀。"
+    },
+    {
+      "id": "auto-kyushu-8-46199",
+      "region": "kyushu",
+      "type": "event",
+      "months": [
+        1
+      ],
+      "tag": "花季",
+      "periodText": "1月下旬至2月",
+      "location": "太宰府天滿宮（西鐵太宰府站）",
+      "title": "太宰府梅花季",
+      "duration": 90,
+      "note": "境內6000株梅花盛開，必吃季節限定的梅枝餅。"
+    },
+    {
+      "id": "auto-okinawa-9-48009",
+      "region": "okinawa",
+      "type": "event",
+      "months": [
+        1
+      ],
+      "tag": "花季",
+      "periodText": "1月下旬",
+      "location": "今歸仁城跡（從那霸搭乘急行巴士）",
+      "title": "今歸仁城櫻花祭",
+      "duration": 120,
+      "note": "日本最早盛開的寒緋櫻，古城牆與粉色櫻花交相輝映。"
+    },
+    {
+      "id": "auto-chubu-12-53410",
+      "region": "chubu",
+      "type": "event",
+      "months": [
+        1
+      ],
+      "tag": "季節祭典",
+      "periodText": "1月特定週末",
+      "location": "白川鄉合掌造聚落（從高山搭乘巴士）",
+      "title": "白川鄉冬季點燈",
+      "duration": 120,
+      "note": "需提前預約抽籤，雪地中的合掌屋點燈如童話世界。"
+    },
+    {
+      "id": "auto-tohoku-14-42954",
+      "region": "tohoku",
+      "type": "spot",
+      "months": [
+        1
+      ],
+      "tag": "常態經典",
+      "periodText": "1月雪季",
+      "location": "山形藏王溫泉（從JR山形站搭乘巴士）",
+      "title": "藏王樹冰點燈",
+      "duration": 120,
+      "note": "搭乘纜車俯瞰「雪怪」奇景，夜間點燈更顯神祕。"
+    },
+    {
+      "id": "auto-sanyo-16-22235",
+      "region": "sanyo",
+      "type": "spot",
+      "months": [
+        1
+      ],
+      "tag": "常態經典",
+      "periodText": "1月新春",
+      "location": "宮島嚴島神社（JR宮島口站轉渡輪）",
+      "title": "嚴島神社初詣",
+      "duration": 150,
+      "note": "海上大鳥居與雪景交織，是日本新年參拜的熱門地。"
+    },
+    {
+      "id": "auto-sanin-17-46027",
+      "region": "sanin",
+      "type": "event",
+      "months": [
+        12
+      ],
+      "tag": "光影花火",
+      "periodText": "12月冬季限定",
+      "location": "鳥取迴廊（從JR米子站搭乘接駁車）",
+      "title": "鳥取花迴廊點燈",
+      "duration": 120,
+      "note": "全日最大花卉公園，冬季結合煙火與百萬盞燈光。"
+    },
+    {
+      "id": "auto-sanin-18-59085",
+      "region": "sanin",
+      "type": "event",
+      "months": [
+        9
+      ],
+      "tag": "光影花火",
+      "periodText": "9月秋季限定",
+      "location": "松江城周邊（JR松江站搭乘巴士）",
+      "title": "松江水燈路",
+      "duration": 90,
+      "note": "手工燈籠裝飾國寶松江城，可搭乘夜間護城河遊船。"
+    },
+    {
+      "id": "auto-shikoku-19-55896",
+      "region": "shikoku",
+      "type": "spot",
+      "months": [
+        1
+      ],
+      "tag": "常態經典",
+      "periodText": "1月新春",
+      "location": "香川栗林公園（JR栗林公園北口站）",
+      "title": "栗林公園新春開園",
+      "duration": 120,
+      "note": "米其林三星名勝，新年期間有特別茶會與梅花初綻。"
+    },
+    {
+      "id": "auto-shikoku-20-26252",
+      "region": "shikoku",
+      "type": "event",
+      "months": [
+        6
+      ],
+      "tag": "花季",
+      "periodText": "6月梅雨季",
+      "location": "德島佐那河內村（從德島站搭乘巴士）",
+      "title": "大川原高原紫陽花",
+      "duration": 120,
+      "note": "高原上三萬株紫陽花與風車共舞，視野極佳。"
+    },
+    {
+      "id": "auto-shikoku-21-45335",
+      "region": "shikoku",
+      "type": "event",
+      "months": [
+        12
+      ],
+      "tag": "光影花火",
+      "periodText": "12月冬季限定",
+      "location": "愛媛松山城（路面電車大街道站）",
+      "title": "松山城冬之點燈",
+      "duration": 90,
+      "note": "古城牆在夜間燈光映襯下展現不同於白天的威嚴美感。"
     }
   ],
   "stations": [
