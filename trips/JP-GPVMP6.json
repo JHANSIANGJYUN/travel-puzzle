@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T15:09:28.755Z",
+  "updatedAt": "2026-12-07T15:21:23.578Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -97,7 +97,19 @@
           "title": "Bic Camera 難波店",
           "tag": "美食逛街",
           "duration": 60,
-          "note": ""
+          "note": "",
+          "foodNotes": "",
+          "noticeNotes": "",
+          "shoppingList": [
+            {
+              "text": "Sun-Star「秘密上鎖珠寶文具盒（ひみつのラブリーボックス）",
+              "done": false
+            },
+            {
+              "text": "塔麻可吉（Tamagotchi）",
+              "done": false
+            }
+          ]
         },
         {
           "id": "act-1796651449267",
@@ -112,7 +124,16 @@
           "type": "購物散策",
           "duration": 60,
           "isIndoor": false,
-          "note": ""
+          "note": "",
+          "tag": "經典景點",
+          "foodNotes": "",
+          "noticeNotes": "",
+          "shoppingList": [
+            {
+              "text": "MUJI 襪子",
+              "done": false
+            }
+          ]
         },
         {
           "id": "act-1795233992814-ra0v",
