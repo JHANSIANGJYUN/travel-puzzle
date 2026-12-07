@@ -1,7 +1,7 @@
-// 旅遊拼圖 Travel Puzzle 主程式 (v2.17)
+// 旅遊拼圖 Travel Puzzle 主程式 (v2.18)
 // 支援「手札拍立得旅程大廳」、「完整規劃模式」、「隨身行程檢視＋記帳模式」與「三層快取省流量架構」
 
-const APP_VERSION = 'v2.17';
+const APP_VERSION = 'v2.18';
 const STORAGE_KEY = 'travel_puzzle_jp_state_v1';
 const SAVED_TRIPS_KEY = 'travel_puzzle_saved_trips_v2';
 const GMAPS_TTL_CACHE_KEY = 'travel_puzzle_gmaps_ttl_cache_v1';
@@ -1419,7 +1419,26 @@ function buildSmartFareAndRouteInfo(fromPlace, toPlace, railKm, mins, passActive
     };
 }
 
-function estimateTransitSegment(fromPlace, toPlace, dayNum) {
+const REGION_CENTER_COORDS = {
+    kansai: { latitude: 34.6937, longitude: 135.5023 },
+    kanto: { latitude: 35.6762, longitude: 139.6503 },
+    hokkaido: { latitude: 43.0618, longitude: 141.3545 },
+    tohoku: { latitude: 38.2682, longitude: 140.8694 },
+    hokuriku: { latitude: 36.5613, longitude: 136.6562 },
+    chubu: { latitude: 35.1815, longitude: 136.9066 },
+    sanin: { latitude: 35.4681, longitude: 133.0484 },
+    sanyo: { latitude: 34.3853, longitude: 132.4553 },
+    shikoku: { latitude: 34.3428, longitude: 134.0466 },
+    kyushu: { latitude: 33.5902, longitude: 130.4017 },
+    okinawa: { latitude: 26.2124, longitude: 127.6809 }
+};
+
+function buildTransitCacheKey(fromPlace, toPlace, isDrive, passActive) {
+    const modeTag = isDrive ? 'DRIVE' : (passActive ? 'TRANSIT_JR' : 'TRANSIT_STD');
+    return `${modeTag}|${fromPlace}|${toPlace}`;
+}
+
+function estimateTransitSegment(fromPlace, toPlace, dayNum, cursorMins = 570) {
     const manualKey = `${dayNum}|${fromPlace}|${toPlace}`;
     const passActive = isPassActiveOnDay(dayNum);
     const isDrive = Boolean(appState.drivingMode);
@@ -1433,7 +1452,7 @@ function estimateTransitSegment(fromPlace, toPlace, dayNum) {
         };
     }
 
-    const cacheKey = `${isDrive ? 'DRIVE' : 'TRANSIT'}|${fromPlace}|${toPlace}`;
+    const cacheKey = buildTransitCacheKey(fromPlace, toPlace, isDrive, passActive);
     if (appState.routeCache && appState.routeCache[cacheKey]) {
         const cached = appState.routeCache[cacheKey];
         const finalMins = Number(appState.manualTransitMinutes[manualKey] || cached.minutes);
@@ -1448,7 +1467,7 @@ function estimateTransitSegment(fromPlace, toPlace, dayNum) {
     if (userConfig.gmapsKey && !window._pendingRoutes?.[cacheKey]) {
         window._pendingRoutes = window._pendingRoutes || {};
         window._pendingRoutes[cacheKey] = true;
-        fetchGoogleRouteEstimate(fromPlace, toPlace, cacheKey);
+        fetchGoogleRouteEstimate(fromPlace, toPlace, cacheKey, dayNum, cursorMins);
     }
 
     const s1 = findStationCoord(fromPlace);
@@ -1483,16 +1502,19 @@ function estimateTransitSegment(fromPlace, toPlace, dayNum) {
 
 async function resolvePlaceLocation(apiKey, placeQuery) {
     const cleanKey = String(placeQuery || '').trim();
-    const cached = persistentGmapsCache.places[cleanKey];
+    const regionKey = `${appState.region || 'kansai'}::${cleanKey}`;
+    const cached = persistentGmapsCache.places[regionKey] || persistentGmapsCache.places[cleanKey];
     if (cached && (Date.now() - cached.ts) < GMAPS_CACHE_TTL_MS && typeof cached.lat === 'number') {
         return { latLng: { latitude: cached.lat, longitude: cached.lng } };
     }
 
-    if (pendingLocationQueries[cleanKey]) {
-        return pendingLocationQueries[cleanKey];
+    if (pendingLocationQueries[regionKey]) {
+        return pendingLocationQueries[regionKey];
     }
 
-    pendingLocationQueries[cleanKey] = (async () => {
+    const center = REGION_CENTER_COORDS[appState.region || 'kansai'] || REGION_CENTER_COORDS.kansai;
+
+    pendingLocationQueries[regionKey] = (async () => {
         try {
             const resp = await fetch('https://places.googleapis.com/v1/places:searchText', {
                 method: 'POST',
@@ -1501,36 +1523,132 @@ async function resolvePlaceLocation(apiKey, placeQuery) {
                     'X-Goog-Api-Key': apiKey,
                     'X-Goog-FieldMask': 'places.location,places.displayName'
                 },
-                body: JSON.stringify({ textQuery: `${cleanKey} 日本`, maxResultCount: 1 })
+                body: JSON.stringify({
+                    textQuery: `${cleanKey} 日本`,
+                    languageCode: 'zh-TW',
+                    maxResultCount: 1,
+                    locationBias: {
+                        circle: {
+                            center,
+                            radius: 80000
+                        }
+                    }
+                })
             });
             const data = await resp.json();
             const loc = data?.places?.[0]?.location;
             if (loc && typeof loc.latitude === 'number' && typeof loc.longitude === 'number') {
-                persistentGmapsCache.places[cleanKey] = { lat: loc.latitude, lng: loc.longitude, ts: Date.now() };
+                persistentGmapsCache.places[regionKey] = { lat: loc.latitude, lng: loc.longitude, ts: Date.now() };
                 savePersistentGmapsCache();
                 updateGmapsCacheStatsBadge();
                 return { latLng: { latitude: loc.latitude, longitude: loc.longitude } };
             }
             return { address: `${cleanKey} 日本` };
         } finally {
-            delete pendingLocationQueries[cleanKey];
+            delete pendingLocationQueries[regionKey];
         }
     })();
 
-    return pendingLocationQueries[cleanKey];
+    return pendingLocationQueries[regionKey];
 }
 
-async function computeSmartGoogleRoute(apiKey, fromPlace, toPlace, isDrive) {
+function buildFutureTokyoDepartureIso(dayNum, cursorMins = 570) {
+    const baseStr = appState.startDate || '2026-12-18';
+    const baseDate = new Date(`${baseStr}T00:00:00+09:00`);
+    const safeDay = Math.max(1, Number(dayNum || 1));
+    const safeMins = Math.max(0, Math.min(23 * 60 + 50, Math.round(Number(cursorMins || 570))));
+    const targetMs = (Number.isNaN(baseDate.getTime()) ? Date.now() : baseDate.getTime())
+        + (safeDay - 1) * 86400000
+        + safeMins * 60000;
+
+    // Google Routes API departureTime 必須為未來時間；若出發日已過則順延整週保持相同星期幾與日本時段
+    let adjustedMs = targetMs;
+    const minFutureMs = Date.now() + 600000;
+    if (adjustedMs < minFutureMs) {
+        const weeks = Math.ceil((minFutureMs - adjustedMs) / (7 * 86400000));
+        adjustedMs += weeks * 7 * 86400000;
+    }
+    return new Date(adjustedMs).toISOString();
+}
+
+function analyzeTransitRoute(route) {
+    const mins = Math.max(4, Math.round(parseInt(route?.duration || '0s', 10) / 60));
+    const distMeters = Number(route?.distanceMeters || 0);
+    const railKm = distMeters > 0 ? distMeters / 1000 : 12;
+    const steps = route?.legs?.[0]?.steps || [];
+    const lines = [];
+    let jrSteps = 0;
+    let nonJrSteps = 0;
+
+    steps.forEach(s => {
+        const td = s.transitDetails;
+        if (td) {
+            const lineName = td.transitLine?.nameShort || td.transitLine?.name || '';
+            const agency = td.transitLine?.agencies?.[0]?.name || '';
+            const vehicleType = td.transitLine?.vehicle?.type || '';
+            const isJrLine = /JR|ＪＲ|新幹線|Shinkansen|Haruka|Thunderbird|Kuroshio|Narita Express/i.test(`${lineName} ${agency}`);
+            if (isJrLine) jrSteps++;
+            else if (lineName || vehicleType) nonJrSteps++;
+            if (lineName) lines.push(lineName);
+        }
+    });
+
+    const transitFareUnits = Number(route?.travelAdvisory?.transitFare?.units || 0);
+    const transitFareCurrency = route?.travelAdvisory?.transitFare?.currencyCode || '';
+    const realFareJpy = (transitFareCurrency === 'JPY' && transitFareUnits > 0) ? transitFareUnits : 0;
+
+    return {
+        route,
+        mins,
+        railKm,
+        lines: Array.from(new Set(lines)),
+        hasJr: jrSteps > 0,
+        onlyJr: jrSteps > 0 && nonJrSteps === 0,
+        hasSubwayOrPrivate: nonJrSteps > 0,
+        transfers: Math.max(0, jrSteps + nonJrSteps - 1),
+        realFareJpy
+    };
+}
+
+function selectBestTransitRoute(routes, passActive) {
+    const analyzed = (routes || []).filter(r => r && r.duration).map(analyzeTransitRoute);
+    if (!analyzed.length) return null;
+
+    const byFastest = [...analyzed].sort((a, b) => (a.mins - b.mins) || (a.transfers - b.transfers));
+    const fastest = byFastest[0];
+
+    if (!passActive) {
+        return { ...fastest, selectedReason: 'fastest' };
+    }
+
+    const jrCandidates = analyzed.filter(r => r.hasJr).sort((a, b) => {
+        // 若同為 JR 路線且時間相近（差 4 分內），優先純 JR 不需自付私鐵/地鐵段
+        if (Math.abs(a.mins - b.mins) <= 4 && a.onlyJr !== b.onlyJr) {
+            return a.onlyJr ? -1 : 1;
+        }
+        return (a.mins - b.mins) || (a.transfers - b.transfers);
+    });
+
+    if (jrCandidates.length > 0) {
+        const bestJr = jrCandidates[0];
+        const withinTolerance = bestJr.mins <= fastest.mins + 10 || bestJr.mins <= Math.round(fastest.mins * 1.25);
+        if (withinTolerance) {
+            return {
+                ...bestJr,
+                selectedReason: bestJr.mins <= fastest.mins ? 'jr_fastest' : 'jr_preferred'
+            };
+        }
+        return { ...fastest, selectedReason: 'jr_too_slow_fallback' };
+    }
+
+    return { ...fastest, selectedReason: 'no_jr_fallback' };
+}
+
+async function computeSmartGoogleRoute(apiKey, fromPlace, toPlace, isDrive, passActive, departureIso) {
     const [originLoc, destLoc] = await Promise.all([
         resolvePlaceLocation(apiKey, fromPlace),
         resolvePlaceLocation(apiKey, toPlace)
     ]);
-
-    const tomorrow = new Date(Date.now() + 86400000);
-    const yyyy = tomorrow.getUTCFullYear();
-    const mm = String(tomorrow.getUTCMonth() + 1).padStart(2, '0');
-    const dd = String(tomorrow.getUTCDate()).padStart(2, '0');
-    const daytimeDeparture = `${yyyy}-${mm}-${dd}T01:00:00Z`;
 
     const bodyPayload = {
         origin: { location: originLoc },
@@ -1538,20 +1656,32 @@ async function computeSmartGoogleRoute(apiKey, fromPlace, toPlace, isDrive) {
         travelMode: isDrive ? 'DRIVE' : 'TRANSIT',
         languageCode: 'zh-TW'
     };
-    if (!isDrive) bodyPayload.departureTime = daytimeDeparture;
+
+    if (!isDrive) {
+        bodyPayload.departureTime = departureIso || buildFutureTokyoDepartureIso(1, 570);
+        bodyPayload.computeAlternativeRoutes = true;
+        if (passActive) {
+            bodyPayload.transitPreferences = {
+                allowedTravelModes: ['TRAIN', 'SUBWAY', 'LIGHT_RAIL', 'BUS'],
+                routingPreference: 'FEWER_TRANSFERS'
+            };
+        }
+    }
 
     const resp = await fetch('https://routes.googleapis.com/directions/v2:computeRoutes', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
             'X-Goog-Api-Key': apiKey,
-            'X-Goog-FieldMask': 'routes.duration,routes.distanceMeters,routes.legs.steps.travelMode,routes.legs.steps.staticDuration,routes.legs.steps.transitDetails'
+            'X-Goog-FieldMask': 'routes.duration,routes.distanceMeters,routes.travelAdvisory.transitFare,routes.legs.steps.travelMode,routes.legs.steps.staticDuration,routes.legs.steps.transitDetails'
         },
         body: JSON.stringify(bodyPayload)
     });
     const data = await resp.json();
     if (!resp.ok && data?.error?.message) throw new Error(data.error.message);
-    if (data?.routes?.[0]?.duration) return { route: data.routes[0], fallbackFromDrive: false };
+    if (Array.isArray(data?.routes) && data.routes.length > 0 && data.routes[0]?.duration) {
+        return { routes: data.routes, fallbackFromDrive: false };
+    }
 
     if (!isDrive) {
         const driveResp = await fetch('https://routes.googleapis.com/directions/v2:computeRoutes', {
@@ -1569,57 +1699,60 @@ async function computeSmartGoogleRoute(apiKey, fromPlace, toPlace, isDrive) {
             })
         });
         const driveData = await driveResp.json();
-        if (driveData?.routes?.[0]?.duration) return { route: driveData.routes[0], fallbackFromDrive: true };
+        if (driveData?.routes?.[0]?.duration) {
+            return { routes: [driveData.routes[0]], fallbackFromDrive: true };
+        }
     }
     return null;
 }
 
-async function fetchGoogleRouteEstimate(fromPlace, toPlace, cacheKey) {
+async function fetchGoogleRouteEstimate(fromPlace, toPlace, cacheKey, dayNum = null, cursorMins = 570) {
     try {
         const isDrive = Boolean(appState.drivingMode);
-        const passActive = isPassActiveOnDay(appState.activeDay || 1);
-        const result = await computeSmartGoogleRoute(userConfig.gmapsKey, fromPlace, toPlace, isDrive);
-        if (!result || !result.route?.duration) return;
+        const targetDay = Number(dayNum || appState.activeDay || 1);
+        const passActive = isPassActiveOnDay(targetDay);
+        const departureIso = buildFutureTokyoDepartureIso(targetDay, cursorMins);
+        const result = await computeSmartGoogleRoute(userConfig.gmapsKey, fromPlace, toPlace, isDrive, passActive, departureIso);
+        if (!result || !result.routes?.length) return;
 
-        let mins = Math.max(4, Math.round(parseInt(result.route.duration, 10) / 60));
-        const distMeters = Number(result.route.distanceMeters || 0);
-        const railKm = distMeters > 0 ? distMeters / 1000 : 12;
+        const chosen = selectBestTransitRoute(result.routes, passActive);
+        if (!chosen) return;
+
+        let mins = chosen.mins;
+        const railKm = chosen.railKm;
         if (result.fallbackFromDrive) mins = Math.max(15, Math.round(mins * 1.15 + 14));
 
         const baseInfo = buildSmartFareAndRouteInfo(fromPlace, toPlace, railKm, mins, passActive, isDrive);
-        const steps = result.route.legs?.[0]?.steps || [];
-        const lines = [];
-        let hasJr = false;
-        let hasSubwayOrPrivate = false;
-
-        steps.forEach(s => {
-            const td = s.transitDetails;
-            if (td) {
-                const lineName = td.transitLine?.nameShort || td.transitLine?.name || '';
-                const agency = td.transitLine?.agencies?.[0]?.name || '';
-                if (/JR|ＪＲ/.test(`${lineName} ${agency}`)) hasJr = true;
-                else if (lineName) hasSubwayOrPrivate = true;
-                if (lineName) lines.push(lineName);
-            }
-        });
-
         let modeBadge = baseInfo.modeBadge;
         let detailText = baseInfo.detailText;
         let fareText = baseInfo.fareText;
 
-        if (!isDrive && lines.length > 0) {
-            const uniqueLines = Array.from(new Set(lines)).join(' ➔ ');
-            modeBadge = `${hasJr ? '🚄' : '🚇'} 搭乘 ${uniqueLines} 最快`;
-            detailText = `Google Maps 實測轉乘加兩端步行約 ${mins} 分（距離 ${railKm.toFixed(1)} km）`;
-            const estFare = Math.max(210, Math.round((190 + railKm * 15) / 10) * 10);
-            if (passActive && hasJr && !hasSubwayOrPrivate) {
-                fareText = `原價車資約 ¥${estFare.toLocaleString()}（持 JR PASS 可全額折抵）`;
-            } else if (passActive && hasJr && hasSubwayOrPrivate) {
-                fareText = `原價車資約 ¥${estFare.toLocaleString()}（JR 段可用 PASS／地鐵私鐵段需自付）`;
-            } else if (passActive && !hasJr) {
-                fareText = `原價車資約 ¥${estFare.toLocaleString()}（地鐵／私鐵需自付／若改搭 JR 轉乘可用 PASS）`;
+        if (!isDrive && chosen.lines.length > 0) {
+            const uniqueLines = chosen.lines.join(' ➔ ');
+            if (chosen.selectedReason === 'jr_preferred' || chosen.selectedReason === 'jr_fastest') {
+                modeBadge = `🚄 優先搭乘 ${uniqueLines}（JR PASS 適用）`;
+            } else if (chosen.selectedReason === 'no_jr_fallback') {
+                modeBadge = `🚇 改搭 ${uniqueLines}（無直達 JR・私鐵/地鐵）`;
+            } else if (chosen.selectedReason === 'jr_too_slow_fallback') {
+                modeBadge = `🚇 改搭 ${uniqueLines}（私鐵/地鐵明顯較快）`;
             } else {
-                fareText = `原價車資約 ¥${estFare.toLocaleString()}（IC 卡／單買車票）`;
+                modeBadge = `${chosen.hasJr ? '🚄' : '🚇'} 搭乘 ${uniqueLines} 最快`;
+            }
+
+            detailText = `Google Maps 依時段精算轉乘加步行約 ${mins} 分（距離 ${railKm.toFixed(1)} km）`;
+            const estFare = chosen.realFareJpy > 0
+                ? chosen.realFareJpy
+                : Math.max(210, Math.round((190 + railKm * 15) / 10) * 10);
+            const farePrefix = chosen.realFareJpy > 0 ? '實查車資' : '預估車資';
+
+            if (passActive && chosen.onlyJr) {
+                fareText = `${farePrefix} ¥${estFare.toLocaleString()}（持 JR PASS 可全額折抵）`;
+            } else if (passActive && chosen.hasJr && chosen.hasSubwayOrPrivate) {
+                fareText = `${farePrefix} ¥${estFare.toLocaleString()}（JR 段可用 PASS／地鐵私鐵段需自付）`;
+            } else if (passActive && !chosen.hasJr) {
+                fareText = `${farePrefix} ¥${estFare.toLocaleString()}（此區間無直達 JR，改搭私鐵／地鐵自付）`;
+            } else {
+                fareText = `${farePrefix} ¥${estFare.toLocaleString()}（IC 卡／單買車票）`;
             }
         }
 
@@ -1628,7 +1761,30 @@ async function fetchGoogleRouteEstimate(fromPlace, toPlace, cacheKey) {
         saveState();
         updateGmapsCacheStatsBadge();
         renderTimeline();
-    } catch (e) {}
+    } catch (e) {
+    } finally {
+        if (window._pendingRoutes) delete window._pendingRoutes[cacheKey];
+    }
+}
+
+function recalculateActiveDayRoutes() {
+    const d = appState.activeDay || 1;
+    const segments = buildDaySegments(d);
+    const isDrive = Boolean(appState.drivingMode);
+    const passActive = isPassActiveOnDay(d);
+    if (appState.routeCache) {
+        segments.forEach(seg => {
+            if (seg.transit?.from && seg.transit?.to) {
+                const k1 = buildTransitCacheKey(seg.transit.from, seg.transit.to, isDrive, passActive);
+                const k2 = `${isDrive ? 'DRIVE' : 'TRANSIT'}|${seg.transit.from}|${seg.transit.to}`;
+                delete appState.routeCache[k1];
+                delete appState.routeCache[k2];
+            }
+        });
+    }
+    window._pendingRoutes = {};
+    saveState();
+    renderTimeline();
 }
 
 function buildDaySegments(dayNum) {
@@ -1653,7 +1809,7 @@ function buildDaySegments(dayNum) {
     let currentLoc = startOrigin;
     const todayHotel = appState.dayHotels[dayNum] || '';
     if (dayNum < totalDays && appState.dropLuggageFirst[dayNum] && todayHotel && todayHotel !== currentLoc) {
-        const tr = estimateTransitSegment(currentLoc, todayHotel, dayNum);
+        const tr = estimateTransitSegment(currentLoc, todayHotel, dayNum, cursorMins);
         cursorMins += tr.minutes;
         segments.push({
             type: 'luggage',
@@ -1669,7 +1825,7 @@ function buildDaySegments(dayNum) {
 
     const acts = appState.activitiesByDay[dayNum] || [];
     acts.forEach((act, idx) => {
-        const tr = estimateTransitSegment(currentLoc, act.title, dayNum);
+        const tr = estimateTransitSegment(currentLoc, act.title, dayNum, cursorMins);
         cursorMins += tr.minutes;
         segments.push({
             type: 'activity',
@@ -1689,7 +1845,7 @@ function buildDaySegments(dayNum) {
 
     if (dayNum === totalDays) {
         const depAirport = appState.inboundFlight?.airport || '關西國際機場 (KIX)';
-        const tr = estimateTransitSegment(currentLoc, depAirport, dayNum);
+        const tr = estimateTransitSegment(currentLoc, depAirport, dayNum, cursorMins);
         cursorMins += tr.minutes;
         segments.push({
             type: 'anchor',
@@ -1700,7 +1856,7 @@ function buildDaySegments(dayNum) {
             transit: { ...tr, from: currentLoc, to: depAirport }
         });
     } else if (todayHotel) {
-        const tr = estimateTransitSegment(currentLoc, todayHotel, dayNum);
+        const tr = estimateTransitSegment(currentLoc, todayHotel, dayNum, cursorMins);
         cursorMins += tr.minutes;
         segments.push({
             type: 'anchor',
