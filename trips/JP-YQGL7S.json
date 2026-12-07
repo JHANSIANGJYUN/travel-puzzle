@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T13:59:41.802Z",
+  "updatedAt": "2026-12-07T12:40:01.506Z",
   "syncCode": "JP-YQGL7S",
   "appState": {
     "tripCode": "JP-YQGL7S",
@@ -41,8 +41,10 @@
     "useSecondJrPass": true,
     "jrPassId2": "jr-haruka-oneway",
     "jrPassStartDay2": 1,
-    "activeDay": 3,
+    "activeDay": 2,
     "timelineViewMode": "single",
+    "sectionTwoTab": "expense",
+    "jrPassCostOverrideJpy": null,
     "dayStartTimes": {
       "1": "20:15",
       "2": "09:00",
@@ -117,13 +119,6 @@
     "jpyRate": 0.215,
     "fixedExpenses": [
       {
-        "id": "fx-1795965591458",
-        "type": "住宿費用",
-        "item": "Day1-2",
-        "currency": "JPY",
-        "amount": 11010
-      },
-      {
         "id": "fx-1795965704428",
         "type": "機票費用",
         "item": "去程",
@@ -136,6 +131,51 @@
         "item": "回程",
         "currency": "TWD",
         "amount": 3148
+      },
+      {
+        "id": "fx-hotel-day-1",
+        "type": "住宿費用",
+        "item": "Via Inn Shin Osaka West",
+        "hotelDay": 1,
+        "payer": "旅伴 1",
+        "currency": "JPY",
+        "amount": 11010
+      },
+      {
+        "id": "fx-hotel-day-2",
+        "type": "住宿費用",
+        "item": "Via Inn Shin Osaka West",
+        "hotelDay": 2,
+        "payer": "旅伴 1",
+        "currency": "TWD",
+        "amount": 0
+      },
+      {
+        "id": "fx-hotel-day-3",
+        "type": "住宿費用",
+        "item": "東橫INN 鳥取南口",
+        "hotelDay": 3,
+        "payer": "旅伴 1",
+        "currency": "TWD",
+        "amount": 0
+      },
+      {
+        "id": "fx-hotel-day-4",
+        "type": "住宿費用",
+        "item": "東橫INN 鳥取南口",
+        "hotelDay": 4,
+        "payer": "旅伴 1",
+        "currency": "TWD",
+        "amount": 0
+      },
+      {
+        "id": "fx-hotel-day-5",
+        "type": "住宿費用",
+        "item": "東橫INN 鳥取北口",
+        "hotelDay": 5,
+        "payer": "旅伴 1",
+        "currency": "TWD",
+        "amount": 0
       }
     ],
     "expensesByDay": {
@@ -143,6 +183,7 @@
     },
     "recFilter": "all",
     "customRecItems": [],
-    "expenseSelectedDay": 1
+    "expenseSelectedDay": 1,
+    "dismissedHotelExpenseDays": []
   }
 }
