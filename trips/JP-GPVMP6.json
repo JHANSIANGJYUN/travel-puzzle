@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T12:30:12.251Z",
+  "updatedAt": "2026-12-07T12:34:32.599Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -1016,7 +1016,7 @@
       }
     ],
     "trashDrawerOpen": true,
-    "jpyRate": 0.205,
+    "jpyRate": 0.2055,
     "fixedExpenses": [
       {
         "id": "fx-1795356811923",
@@ -1033,16 +1033,29 @@
         "amount": 2575
       },
       {
-        "id": "fx-1795785126631",
+        "id": "fx-hotel-day-1",
         "type": "住宿費用",
-        "item": "Day 1",
-        "currency": "JPY",
-        "amount": 7600
+        "item": "遠東悅樂大阪難波南酒店",
+        "hotelDay": 1,
+        "payer": "旅伴 1",
+        "currency": "TWD",
+        "amount": 485
       },
       {
-        "id": "fx-1795785153505",
+        "id": "fx-hotel-day-2",
         "type": "住宿費用",
-        "item": "Day 3",
+        "item": "VIA INN飯店 京都站八條口",
+        "hotelDay": 2,
+        "payer": "旅伴 1",
+        "currency": "JPY",
+        "amount": 11610
+      },
+      {
+        "id": "fx-hotel-day-3",
+        "type": "住宿費用",
+        "item": "東橫INN 新大阪東口",
+        "hotelDay": 3,
+        "payer": "旅伴 1",
         "currency": "JPY",
         "amount": 7372
       }
@@ -1125,6 +1138,7 @@
       }
     ],
     "expenseSelectedDay": 1,
+    "dismissedHotelExpenseDays": [],
     "travelerCount": 2,
     "regionId": "kansai",
     "rentalCarCostJpy": 32000,
