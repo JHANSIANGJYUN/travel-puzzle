@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T15:10:13.902Z",
+  "updatedAt": "2026-12-07T12:30:12.251Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -1054,72 +1054,6 @@
           "category": "🚇 交通IC卡/計程車",
           "item": "Rapit",
           "amountJpy": 2800
-        },
-        {
-          "id": "ex-1796310418973",
-          "category": "🛍️ 購物伴手禮",
-          "payer": "旅伴 1",
-          "item": "藥妝",
-          "amountJpy": 6000,
-          "receiptItems": [
-            {
-              "name": "ゼブラサラクリ０．４（斑馬牌 Sarasa Clip 0.4 鋼珠筆）",
-              "amountJpy": 100
-            },
-            {
-              "name": "サラサナノ　スヌーピ（Sarasa Nano 史努比聯名款）",
-              "amountJpy": 300
-            },
-            {
-              "name": "ゼブラサラクリ０．４（斑馬牌 Sarasa Clip 0.4 鋼珠筆）",
-              "amountJpy": 100
-            },
-            {
-              "name": "フリクションスタンプ（百樂 Frixion 可擦拭印章）",
-              "amountJpy": 120
-            },
-            {
-              "name": "サラサクリップ０．５（斑馬牌 Sarasa Clip 0.5 鋼珠筆）",
-              "amountJpy": 200
-            },
-            {
-              "name": "サラサナノ　スヌーピ（Sarasa Nano 史努比聯名款）",
-              "amountJpy": 300
-            },
-            {
-              "name": "サラサナノ　スヌーピ（Sarasa Nano 史努比聯名款）",
-              "amountJpy": 300
-            },
-            {
-              "name": "サラサナノ　スヌーピ（Sarasa Nano 史努比聯名款）",
-              "amountJpy": 300
-            },
-            {
-              "name": "サラサクリップセット（Sarasa Clip 鋼珠筆套裝）",
-              "amountJpy": 1000
-            },
-            {
-              "name": "マイルドライナーマイ（Mildliner 螢光筆組）",
-              "amountJpy": 1000
-            },
-            {
-              "name": "2Way 携帯ハサミ（2Way 攜帶型剪刀）",
-              "amountJpy": 980
-            },
-            {
-              "name": "メタシルスクール（Metacil School 金屬鉛筆）",
-              "amountJpy": 400
-            },
-            {
-              "name": "アニモ　ペンケース（Animo 筆袋）",
-              "amountJpy": 1200
-            },
-            {
-              "name": "免税手数料（免稅手續費）",
-              "amountJpy": 88
-            }
-          ],
-          "receiptTextUrl": "https://raw.githubusercontent.com/JHANSIANGJYUN/travel-puzzle/main/receipts/JP-GPVMP6/ex-1796310418973.txt"
         }
       ],
       "2": [
