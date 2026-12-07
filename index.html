@@ -55,7 +55,7 @@
                 <div>
                     <div class="flex items-center flex-wrap gap-1.5">
                         <h1 onclick="goToTripsHub()" class="font-serif text-base sm:text-lg font-bold text-indigoJp tracking-wide cursor-pointer hover:text-vermilion transition-colors">旅遊拼圖 Travel Puzzle</h1>
-                        <span id="app-version-badge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-indigoJp/10 text-indigoJp">v2.17</span>
+                        <span id="app-version-badge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-indigoJp/10 text-indigoJp">v2.18</span>
                         <span id="cloud-db-version-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EFE9DC] text-stone-600">🌐 讀取 db.json 中</span>
                         <span id="auto-save-status" class="text-[11px] text-stone-500 font-medium">☁️ 已自動儲存</span>
                     </div>
@@ -357,6 +357,7 @@
                 </div>
                 <div id="section2-itinerary-toolbar" class="flex items-center gap-2 flex-wrap">
                     <button type="button" id="optimize-route-btn" onclick="optimizeActiveDayRoute()" class="px-2.5 py-1 rounded-xl bg-amber-50 hover:bg-amber-500 text-amber-900 hover:text-white border border-amber-300 text-xs font-bold transition-colors cursor-pointer" title="固定頭尾機場與飯店，自動計算移動時間最少且兼顧夜間點燈、用餐與營業時間的順序">✨ 智慧順排 Day 1</button>
+                    <button type="button" id="recalc-day-routes-btn" onclick="recalculateActiveDayRoutes()" class="px-2.5 py-1 rounded-xl bg-white hover:bg-indigoJp text-indigoJp hover:text-white border border-indigoJp/30 text-xs font-bold transition-colors cursor-pointer" title="清除當日路線快取並重新依時間軸時段與 JR PASS 優先策略向 Google Maps 精算路線">🔄 重算當日路線</button>
                     <button type="button" id="undo-optimize-btn" onclick="undoLastRouteOptimization()" class="hidden px-2.5 py-1 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-300 text-xs font-bold transition-colors cursor-pointer">↩️ 還原排序</button>
                     <div class="inline-flex bg-washi p-1 rounded-xl border border-[#DFD7C5] text-xs font-bold">
                         <button type="button" id="view-mode-single-btn" onclick="setTimelineViewMode('single')" class="px-3 py-1 rounded-lg bg-indigoJp text-white shadow-2xs transition-all cursor-pointer">📋 單日精算詳情</button>
