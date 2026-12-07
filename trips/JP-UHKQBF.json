@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T13:41:28.560Z",
+  "updatedAt": "2026-12-07T12:39:21.651Z",
   "syncCode": "JP-UHKQBF",
   "appState": {
     "tripCode": "JP-UHKQBF",
@@ -38,8 +38,10 @@
     "useSecondJrPass": false,
     "jrPassId2": "jr-haruka-oneway",
     "jrPassStartDay2": 1,
-    "activeDay": 3,
+    "activeDay": 5,
     "timelineViewMode": "single",
+    "sectionTwoTab": "expense",
+    "jrPassCostOverrideJpy": null,
     "dayStartTimes": {
       "1": "16:20",
       "2": "09:00",
@@ -47,9 +49,9 @@
       "4": "09:30"
     },
     "dayHotels": {
-      "1": "金澤西口站前微笑飯店",
-      "2": "金澤西口站前微笑飯店",
-      "3": "皇冠山飯店 金澤",
+      "1": "金澤東口站前微笑尊貴飯店",
+      "2": "金澤東口站前微笑尊貴飯店",
+      "3": "金澤東口站前微笑尊貴飯店",
       "4": "SMART PLACE INN Kyoto Nijojo-mae Station",
       "5": "東橫INN 新大阪東口",
       "6": "東橫INN 新大阪東口"
@@ -274,19 +276,54 @@
         "detailText": "市區電車轉乘含兩端進出站步行約 30 分（約 3.5 km）",
         "fareText": "原價車資 ¥240（JR 路段可用 PASS 折抵／私鐵地鐵需自付）",
         "ts": 1796131415724
+      },
+      "TRANSIT|麵屋大河|金澤東口站前微笑尊貴飯店": {
+        "minutes": 19,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 19 分（距離約 0.3 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796646905432
+      },
+      "TRANSIT|金澤東口站前微笑尊貴飯店|近江町市場": {
+        "minutes": 20,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 20 分（距離約 1.1 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796646905831
+      },
+      "TRANSIT|兼六園|金澤東口站前微笑尊貴飯店": {
+        "minutes": 29,
+        "modeBadge": "🚃 JR 在來線／地鐵轉乘",
+        "detailText": "市區電車轉乘含兩端進出站步行約 29 分（約 3.2 km）",
+        "fareText": "原價車資 ¥240（JR 路段可用 PASS 折抵／私鐵地鐵需自付）",
+        "ts": 1796646907081
+      },
+      "TRANSIT|金澤東口站前微笑尊貴飯店|皇冠山飯店 金澤": {
+        "minutes": 27,
+        "modeBadge": "🚃 JR 在來線／地鐵轉乘",
+        "detailText": "市區電車轉乘含兩端進出站步行約 27 分（約 2.7 km）",
+        "fareText": "原價車資 ¥230（JR 路段可用 PASS 折抵／私鐵地鐵需自付）",
+        "ts": 1796646907639
+      },
+      "TRANSIT|金澤東口站前微笑尊貴飯店|SMART PLACE INN Kyoto Nijojo-mae Station": {
+        "minutes": 258,
+        "modeBadge": "🚄 JR 新快速／特急直達（約 263 km）",
+        "detailText": "搭乘 JR 幹線列車含兩端步行轉乘約 258 分",
+        "fareText": "原價車資 ¥4,580（持 JR PASS 可全額折抵）",
+        "ts": 1796646910326
+      },
+      "TRANSIT|東橫INN 新大阪東口|關西國際機場 (KIX)": {
+        "minutes": 75,
+        "modeBadge": "🚄 JR 特急 HARUKA 直達最快",
+        "detailText": "JR 關西機場特快 HARUKA 直達加兩端步行約 75 分",
+        "fareText": "原價車資 ¥2,200（持 JR PASS 可全額折抵）",
+        "ts": 1796646912123
       }
     },
     "trashBin": [],
     "trashDrawerOpen": false,
     "jpyRate": 0.215,
     "fixedExpenses": [
-      {
-        "id": "fx-1795434972763",
-        "type": "住宿費用",
-        "item": "Day4",
-        "currency": "TWD",
-        "amount": 843
-      },
       {
         "id": "fx-1795435016703",
         "type": "機票費用",
@@ -302,18 +339,58 @@
         "amount": 15487
       },
       {
-        "id": "fx-1795435094358",
+        "id": "fx-hotel-day-1",
         "type": "住宿費用",
-        "item": "Day4-5",
+        "item": "金澤東口站前微笑尊貴飯店",
+        "hotelDay": 1,
+        "payer": "旅伴 1",
+        "currency": "JPY",
+        "amount": 36000
+      },
+      {
+        "id": "fx-hotel-day-2",
+        "type": "住宿費用",
+        "item": "金澤東口站前微笑尊貴飯店",
+        "hotelDay": 2,
+        "payer": "旅伴 1",
+        "currency": "JPY",
+        "amount": 0
+      },
+      {
+        "id": "fx-hotel-day-3",
+        "type": "住宿費用",
+        "item": "金澤東口站前微笑尊貴飯店",
+        "hotelDay": 3,
+        "payer": "旅伴 1",
+        "currency": "TWD",
+        "amount": 0
+      },
+      {
+        "id": "fx-hotel-day-4",
+        "type": "住宿費用",
+        "item": "SMART PLACE INN Kyoto Nijojo-mae Station",
+        "hotelDay": 4,
+        "payer": "旅伴 1",
+        "currency": "TWD",
+        "amount": 843
+      },
+      {
+        "id": "fx-hotel-day-5",
+        "type": "住宿費用",
+        "item": "東橫INN 新大阪東口",
+        "hotelDay": 5,
+        "payer": "旅伴 1",
         "currency": "JPY",
         "amount": 23864
       },
       {
-        "id": "fx-1795963046966",
+        "id": "fx-hotel-day-6",
         "type": "住宿費用",
-        "item": "Day1-3",
-        "currency": "JPY",
-        "amount": 33284
+        "item": "東橫INN 新大阪東口",
+        "hotelDay": 6,
+        "payer": "旅伴 1",
+        "currency": "TWD",
+        "amount": 0
       }
     ],
     "expensesByDay": {},
@@ -348,6 +425,7 @@
         "photoUrl": "https://places.googleapis.com/v1/places/ChIJw2aFRlU2-F8RFWLeb8RV8Y0/photos/AV-0GLe_40o329b_d_XDpj5PgNoWT_T936oA7f-dQsuR0_SDX4jFbr6h4Ym0BYNmkJ9jHVh-fib5rGv6QziXE-PHmwoalwY6i0z9v6L_n7knKn7ohioFCj4PdX1T6a9x9y-W78qdY-eNw_ReSOt5fy6IRiTXdLMr_cK9uu7_mCS3eDTpTnuEo6_7klGZGgrRyD4W7XuKR8K7GHFwpu_BbA3UXFxxeuR6R8rpddMfNxuxXAx9FmEpMN73SeW8tiwBwAI8sH9f2MOB5NaZsWgsb6gDPCIueFFHMCLl27xL6yzpg7AWqBQnZJO2Whv4x7vOubsldf2Py-As1WonEKUdO-5KhQcarRkGpOtWBELtW_dTMZv21h5Xl1S87Vg44ol-DPyj3xpwjKP7ldaBrLJcDCxpNsFm4w/media?maxWidthPx=600&key=AIzaSyD8rHbYZwY0ovF7mWP0r-9xWnBIY7HAGt0"
       }
     ],
-    "expenseSelectedDay": 1
+    "expenseSelectedDay": 1,
+    "dismissedHotelExpenseDays": []
   }
 }
