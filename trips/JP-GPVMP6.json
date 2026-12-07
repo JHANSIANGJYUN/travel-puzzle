@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T14:32:04.870Z",
+  "updatedAt": "2026-12-07T15:09:28.755Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -38,7 +38,7 @@
     "useSecondJrPass": false,
     "jrPassId2": "jr-kansai-wide-5",
     "jrPassStartDay2": 4,
-    "activeDay": 4,
+    "activeDay": 2,
     "timelineViewMode": "overview",
     "sectionTwoTab": "itinerary",
     "jrPassCostOverrideJpy": 5089,
@@ -67,7 +67,7 @@
     },
     "dayHotels": {
       "1": "遠東悅樂大阪難波南酒店",
-      "2": "VIA INN飯店 京都站八條口",
+      "2": "東橫INN 大阪難波西",
       "3": "東橫INN 新大阪東口"
     },
     "dropLuggageFirst": {
@@ -92,6 +92,61 @@
         }
       ],
       "2": [
+        {
+          "id": "act-1796655528633",
+          "title": "Bic Camera 難波店",
+          "tag": "美食逛街",
+          "duration": 60,
+          "note": ""
+        },
+        {
+          "id": "act-1796651449267",
+          "title": "LUCUA1100",
+          "tag": "美食逛街",
+          "duration": 60,
+          "note": ""
+        },
+        {
+          "id": "act-1795095463998-2cik",
+          "title": "天王寺MIO",
+          "type": "購物散策",
+          "duration": 60,
+          "isIndoor": false,
+          "note": ""
+        },
+        {
+          "id": "act-1795233992814-ra0v",
+          "title": "Kinton Kōbe",
+          "type": "季節美食",
+          "duration": 60,
+          "isIndoor": false,
+          "note": ""
+        },
+        {
+          "id": "act-1795231455992-12om",
+          "title": "遊びトレジャー本店",
+          "type": "經典景點",
+          "duration": 45,
+          "isIndoor": false,
+          "note": ""
+        },
+        {
+          "id": "act-1796654389007",
+          "title": "藍瓶咖啡 神戶阪急店",
+          "tag": "美食逛街",
+          "duration": 30,
+          "note": ""
+        },
+        {
+          "id": "act-init-2",
+          "title": "神戶布引香草園",
+          "type": "經典景點",
+          "duration": 120,
+          "isIndoor": false,
+          "note": "搭乘空中纜車俯瞰神戶港景與溫室花房"
+        }
+      ],
+      "3": [
         {
           "id": "act-1795442346157",
           "title": "% ARABICA 京都嵐山店",
@@ -144,44 +199,13 @@
           "note": ""
         }
       ],
-      "3": [
+      "4": [
         {
           "id": "act-1795440812039",
           "title": "大鳥大社",
           "tag": "4★+ 搜尋",
           "duration": 90,
           "note": "坐落在靜謐森林裡的宏偉神道教神社，內有大型木造鳥居和銅像。"
-        },
-        {
-          "id": "act-1796651449267",
-          "title": "LUCUA1100",
-          "tag": "美食逛街",
-          "duration": 90,
-          "note": ""
-        },
-        {
-          "id": "act-1795094560212-k57r",
-          "title": "阿倍野 Q's Mall",
-          "type": "購物散策",
-          "duration": 180,
-          "isIndoor": true,
-          "note": ""
-        },
-        {
-          "id": "act-1795095428598-8j0o",
-          "title": "通天閣",
-          "type": "經典景點",
-          "duration": 60,
-          "isIndoor": false,
-          "note": ""
-        },
-        {
-          "id": "act-1795095463998-2cik",
-          "title": "天王寺MIO",
-          "type": "購物散策",
-          "duration": 60,
-          "isIndoor": false,
-          "note": ""
         },
         {
           "id": "act-1795446538178",
@@ -191,52 +215,41 @@
           "note": ""
         },
         {
+          "id": "act-1796654672501",
+          "title": "天王寺MIO",
+          "tag": "美食逛街",
+          "duration": 30,
+          "note": ""
+        },
+        {
           "id": "act-1795095375473-xybj",
           "title": "Harukas300展望台",
           "type": "經典景點",
           "duration": 60,
           "isIndoor": false,
           "note": ""
-        }
-      ],
-      "4": [
+        },
         {
-          "id": "act-init-2",
-          "title": "神戶布引香草園",
-          "type": "經典景點",
+          "id": "act-1795094560212-k57r",
+          "title": "阿倍野 Q's Mall",
+          "type": "購物散策",
           "duration": 120,
-          "isIndoor": false,
-          "note": "搭乘空中纜車俯瞰神戶港景與溫室花房"
-        },
-        {
-          "id": "act-1795229839376-i54o",
-          "title": "Blue Bottle Coffee - Kobe Cafe",
-          "type": "季節美食",
-          "duration": 45,
-          "isIndoor": false,
+          "isIndoor": true,
           "note": ""
         },
         {
-          "id": "act-1795233992814-ra0v",
-          "title": "Kinton Kōbe",
-          "type": "季節美食",
-          "duration": 60,
-          "isIndoor": false,
+          "id": "act-1796654822614",
+          "title": "東橫INN 新大阪東口",
+          "tag": "美食逛街",
+          "duration": 30,
           "note": ""
         },
         {
-          "id": "act-1795231455992-12om",
-          "title": "遊びトレジャー本店",
+          "id": "act-1795095428598-8j0o",
+          "title": "通天閣",
           "type": "經典景點",
-          "duration": 45,
+          "duration": 30,
           "isIndoor": false,
-          "note": ""
-        },
-        {
-          "id": "act-1795262805916",
-          "title": "神戶港塔＆美利堅公園海濱夜景",
-          "tag": "景點",
-          "duration": 90,
           "note": ""
         }
       ],
@@ -265,7 +278,8 @@
       "2|VIA INN飯店 京都站八條口|% ARABICA 京都嵐山店": 37,
       "2|清修庵 嵐山店|Takara Sushi": 5,
       "2|Takara Sushi|立誠ひろば": 30,
-      "2|清修庵 嵐山店|立誠ひろば": 41
+      "2|清修庵 嵐山店|立誠ひろば": 41,
+      "2|Bic Camera 難波店|東橫INN 大阪難波西": 13
     },
     "routeCache": {
       "TRANSIT|道頓堀一蘭拉麵|道頓堀＆心齋橋晚餐逛街（固力果跑跑人）": {
@@ -1184,9 +1198,600 @@
         "detailText": "沿途步行前往約 20 分（距離約 1.4 km）",
         "fareText": "步行免費 ¥0",
         "ts": 1796653903636
+      },
+      "TRANSIT_JR|Blue Bottle Coffee - Kobe Cafe|Kinton Kōbe": {
+        "minutes": 11,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 11 分（距離約 0.7 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796654013605
+      },
+      "TRANSIT_JR|遊びトレジャー本店|神戶港塔＆美利堅公園海濱夜景": {
+        "minutes": 20,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 20 分（距離約 1.4 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796654013612
+      },
+      "TRANSIT_JR|神戶布引香草園|Blue Bottle Coffee - Kobe Cafe": {
+        "minutes": 33,
+        "modeBadge": "🚃 JR 在來線／地鐵轉乘",
+        "detailText": "市區電車轉乘含兩端進出站步行約 33 分（約 2.4 km）",
+        "fareText": "原價車資 ¥220（JR 路段可用 PASS 折抵／私鐵地鐵需自付）",
+        "ts": 1796654013629
+      },
+      "TRANSIT_JR|神戶港塔＆美利堅公園海濱夜景|關西國際機場 (KIX)": {
+        "minutes": 84,
+        "modeBadge": "🚄 JR 新快速／特急直達（約 71 km）",
+        "detailText": "搭乘 JR 幹線列車含兩端步行轉乘約 84 分",
+        "fareText": "原價車資 ¥1,420（持 JR PASS 可全額折抵）",
+        "ts": 1796654013643
+      },
+      "TRANSIT_JR|Kinton Kōbe|遊びトレジャー本店": {
+        "minutes": 4,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 4 分（距離約 0.1 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796654013657
+      },
+      "TRANSIT_JR|東橫INN 新大阪東口|神戶布引香草園": {
+        "minutes": 74,
+        "modeBadge": "🚄 JR 神戶線新快速直達",
+        "detailText": "JR 新快速直達神戶三宮/元町，含兩端步行約 74 分",
+        "fareText": "原價車資 ¥420（持 JR PASS 可全額折抵）",
+        "ts": 1796654013675
+      },
+      "TRANSIT_JR|東橫INN 新大阪東口|大鳥大社": {
+        "minutes": 54,
+        "modeBadge": "🚄 JR 新快速／特急直達（約 28 km）",
+        "detailText": "搭乘 JR 幹線列車含兩端步行轉乘約 54 分",
+        "fareText": "原價車資 ¥700（持 JR PASS 可全額折抵）",
+        "ts": 1796654222915
+      },
+      "TRANSIT_JR|阿倍野 Q's Mall|通天閣": {
+        "minutes": 19,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 19 分（距離約 1.4 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796654222932
+      },
+      "TRANSIT_JR|大鳥大社|LUCUA1100": {
+        "minutes": 47,
+        "modeBadge": "🚄 JR 新快速／特急直達（約 22 km）",
+        "detailText": "搭乘 JR 幹線列車含兩端步行轉乘約 47 分",
+        "fareText": "原價車資 ¥610（持 JR PASS 可全額折抵）",
+        "ts": 1796654222958
+      },
+      "TRANSIT_JR|Aburiya Abeno LUCIAS|Harukas300展望台": {
+        "minutes": 6,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 6 分（距離約 0.4 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796654222966
+      },
+      "TRANSIT_JR|通天閣|天王寺MIO": {
+        "minutes": 19,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 19 分（距離約 1.3 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796654222972
+      },
+      "TRANSIT_JR|Harukas300展望台|東橫INN 新大阪東口": {
+        "minutes": 39,
+        "modeBadge": "🚃 JR 在來線／地鐵轉乘",
+        "detailText": "市區電車轉乘含兩端進出站步行約 39 分（約 13.2 km）",
+        "fareText": "原價車資 ¥370（JR 路段可用 PASS 折抵／私鐵地鐵需自付）",
+        "ts": 1796654222980
+      },
+      "TRANSIT_JR|VIA INN飯店 京都站八條口|東橫INN 新大阪東口": {
+        "minutes": 73,
+        "modeBadge": "🚄 JR 京都線新快速直達最快",
+        "detailText": "JR 新快速直達京都車站（轉乘奈良線/嵯峨野線），含兩端步行約 73 分",
+        "fareText": "原價車資 ¥580（持 JR PASS 可全額折抵）",
+        "ts": 1796654222986
+      },
+      "TRANSIT_JR|天王寺MIO|Aburiya Abeno LUCIAS": {
+        "minutes": 7,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 7 分（距離約 0.4 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796654223002
+      },
+      "TRANSIT_JR|LUCUA1100|阿倍野 Q's Mall": {
+        "minutes": 34,
+        "modeBadge": "🚃 JR 在來線／地鐵轉乘",
+        "detailText": "市區電車轉乘含兩端進出站步行約 34 分（約 9.4 km）",
+        "fareText": "原價車資 ¥320（JR 路段可用 PASS 折抵／私鐵地鐵需自付）",
+        "ts": 1796654223250
+      },
+      "TRANSIT_JR|% ARABICA 京都嵐山店|嵐山": {
+        "minutes": 19,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 19 分（距離約 0.3 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796654226782
+      },
+      "TRANSIT_JR|清修庵 嵐山店|立誠ひろば": {
+        "minutes": 51,
+        "modeBadge": "🚃 JR 在來線／地鐵轉乘",
+        "detailText": "市區電車轉乘含兩端進出站步行約 51 分（約 9.3 km）",
+        "fareText": "原價車資 ¥320（JR 路段可用 PASS 折抵／私鐵地鐵需自付）",
+        "ts": 1796654226788
+      },
+      "TRANSIT_JR|京都AEON|VIA INN飯店 京都站八條口": {
+        "minutes": 20,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 20 分（距離約 1.1 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796654226809
+      },
+      "TRANSIT_JR|立誠ひろば|Grill Capital 東洋亭 JR京都伊勢丹店": {
+        "minutes": 29,
+        "modeBadge": "🚃 JR 在來線／地鐵轉乘",
+        "detailText": "市區電車轉乘含兩端進出站步行約 29 分（約 3.4 km）",
+        "fareText": "原價車資 ¥240（JR 路段可用 PASS 折抵／私鐵地鐵需自付）",
+        "ts": 1796654226827
+      },
+      "TRANSIT_JR|VIA INN飯店 京都站八條口|% ARABICA 京都嵐山店": {
+        "minutes": 47,
+        "modeBadge": "🚃 JR 在來線／地鐵轉乘",
+        "detailText": "市區電車轉乘含兩端進出站步行約 47 分（約 10.1 km）",
+        "fareText": "原價車資 ¥330（JR 路段可用 PASS 折抵／私鐵地鐵需自付）",
+        "ts": 1796654226833
+      },
+      "TRANSIT_JR|京都車站大樓冬季點燈・大階段光之階梯|京都AEON": {
+        "minutes": 21,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 21 分（距離約 1.3 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796654226838
+      },
+      "TRANSIT_JR|Grill Capital 東洋亭 JR京都伊勢丹店|京都車站大樓冬季點燈・大階段光之階梯": {
+        "minutes": 19,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 19 分（距離約 0.0 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796654226843
+      },
+      "TRANSIT_JR|遠東悅樂大阪難波南酒店|VIA INN飯店 京都站八條口": {
+        "minutes": 76,
+        "modeBadge": "🚇 地鐵御堂筋線直達最快（亦可搭 JR 轉乘）",
+        "detailText": "地鐵一班車直達加兩端步行約 76 分（若改搭 JR 轉乘約需 84 分）",
+        "fareText": "原價車資 ¥290（地鐵需自付／若改搭 JR 轉乘可用 PASS）",
+        "ts": 1796654226848
+      },
+      "TRANSIT_JR|嵐山|清修庵 嵐山店": {
+        "minutes": 19,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 19 分（距離約 0.5 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796654226867
+      },
+      "TRANSIT_JR|神戶港塔＆美利堅公園海濱夜景|東橫INN 新大阪東口": {
+        "minutes": 68,
+        "modeBadge": "🚄 JR 神戶線新快速直達",
+        "detailText": "JR 新快速直達神戶三宮/元町，含兩端步行約 68 分",
+        "fareText": "原價車資 ¥420（持 JR PASS 可全額折抵）",
+        "ts": 1796654234232
+      },
+      "TRANSIT_JR|神戶布引香草園|遊びトレジャー本店": {
+        "minutes": 26,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 26 分（距離約 1.8 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796654245484
+      },
+      "TRANSIT_JR|東橫INN 新大阪東口|Blue Bottle Coffee - Kobe Cafe": {
+        "minutes": 65,
+        "modeBadge": "🚄 JR 新快速／特急直達（約 35 km）",
+        "detailText": "搭乘 JR 幹線列車含兩端步行轉乘約 65 分",
+        "fareText": "原價車資 ¥820（持 JR PASS 可全額折抵）",
+        "ts": 1796654245509
+      },
+      "TRANSIT_JR|Kinton Kōbe|神戶布引香草園": {
+        "minutes": 27,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 27 分（距離約 1.8 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796654245520
+      },
+      "TRANSIT_JR|Blue Bottle Coffee - Kobe Cafe|神戶布引香草園": {
+        "minutes": 36,
+        "modeBadge": "🚃 JR 在來線／地鐵轉乘",
+        "detailText": "市區電車轉乘含兩端進出站步行約 36 分（約 2.4 km）",
+        "fareText": "原價車資 ¥220（JR 路段可用 PASS 折抵／私鐵地鐵需自付）",
+        "ts": 1796654247936
+      },
+      "TRANSIT_JR|神戶布引香草園|Kinton Kōbe": {
+        "minutes": 24,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 24 分（距離約 1.8 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796654248014
+      },
+      "TRANSIT_JR|Blue Bottle Coffee - Kobe Cafe|神戶港塔＆美利堅公園海濱夜景": {
+        "minutes": 13,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 13 分（距離約 0.9 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796654252432
+      },
+      "TRANSIT_JR|神戶港塔＆美利堅公園海濱夜景|Kinton Kōbe": {
+        "minutes": 23,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 23 分（距離約 1.6 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796654252444
+      },
+      "TRANSIT_JR|遊びトレジャー本店|東橫INN 新大阪東口": {
+        "minutes": 69,
+        "modeBadge": "🚄 JR 新快速／特急直達（約 36 km）",
+        "detailText": "搭乘 JR 幹線列車含兩端步行轉乘約 69 分",
+        "fareText": "原價車資 ¥830（持 JR PASS 可全額折抵）",
+        "ts": 1796654252459
+      },
+      "TRANSIT_JR|天王寺MIO|神戶港塔＆美利堅公園海濱夜景": {
+        "minutes": 63,
+        "modeBadge": "🚄 JR 新快速／特急直達（約 40 km）",
+        "detailText": "搭乘 JR 幹線列車含兩端步行轉乘約 63 分",
+        "fareText": "原價車資 ¥890（持 JR PASS 可全額折抵）",
+        "ts": 1796654303010
+      },
+      "TRANSIT_JR|Blue Bottle Coffee - Kobe Cafe|天王寺MIO": {
+        "minutes": 58,
+        "modeBadge": "🚄 JR 新快速／特急直達（約 38 km）",
+        "detailText": "搭乘 JR 幹線列車含兩端步行轉乘約 58 分",
+        "fareText": "原價車資 ¥870（持 JR PASS 可全額折抵）",
+        "ts": 1796654303035
+      },
+      "TRANSIT_JR|東橫INN 新大阪東口|神戶港塔＆美利堅公園海濱夜景": {
+        "minutes": 67,
+        "modeBadge": "🚄 JR 神戶線新快速直達",
+        "detailText": "JR 新快速直達神戶三宮/元町，含兩端步行約 67 分",
+        "fareText": "原價車資 ¥420（持 JR PASS 可全額折抵）",
+        "ts": 1796654380679
+      },
+      "TRANSIT_JR|東橫INN 新大阪東口|天王寺MIO": {
+        "minutes": 37,
+        "modeBadge": "🚃 JR 在來線／地鐵轉乘",
+        "detailText": "市區電車轉乘含兩端進出站步行約 37 分（約 11.9 km）",
+        "fareText": "原價車資 ¥360（JR 路段可用 PASS 折抵／私鐵地鐵需自付）",
+        "ts": 1796654453408
+      },
+      "TRANSIT_JR|LUCUA1100|神戶港塔＆美利堅公園海濱夜景": {
+        "minutes": 62,
+        "modeBadge": "🚄 JR 新快速／特急直達（約 39 km）",
+        "detailText": "搭乘 JR 幹線列車含兩端步行轉乘約 62 分",
+        "fareText": "原價車資 ¥880（持 JR PASS 可全額折抵）",
+        "ts": 1796654462161
+      },
+      "TRANSIT_JR|天王寺MIO|LUCUA1100": {
+        "minutes": 35,
+        "modeBadge": "🚃 JR 在來線／地鐵轉乘",
+        "detailText": "市區電車轉乘含兩端進出站步行約 35 分（約 9.6 km）",
+        "fareText": "原價車資 ¥320（JR 路段可用 PASS 折抵／私鐵地鐵需自付）",
+        "ts": 1796654462439
+      },
+      "TRANSIT_JR|東橫INN 新大阪東口|LUCUA1100": {
+        "minutes": 28,
+        "modeBadge": "🚃 JR 在來線／地鐵轉乘",
+        "detailText": "市區電車轉乘含兩端進出站步行約 28 分（約 4.7 km）",
+        "fareText": "原價車資 ¥260（JR 路段可用 PASS 折抵／私鐵地鐵需自付）",
+        "ts": 1796654478223
+      },
+      "TRANSIT_JR|LUCUA1100|天王寺MIO": {
+        "minutes": 30,
+        "modeBadge": "🚃 JR 在來線／地鐵轉乘",
+        "detailText": "市區電車轉乘含兩端進出站步行約 30 分（約 9.0 km）",
+        "fareText": "原價車資 ¥320（JR 路段可用 PASS 折抵／私鐵地鐵需自付）",
+        "ts": 1796654478431
+      },
+      "TRANSIT_JR|神戶港塔＆美利堅公園海濱夜景|神戶布引香草園": {
+        "minutes": 49,
+        "modeBadge": "🚃 JR 在來線／地鐵轉乘",
+        "detailText": "市區電車轉乘含兩端進出站步行約 49 分（約 3.2 km）",
+        "fareText": "原價車資 ¥240（JR 路段可用 PASS 折抵／私鐵地鐵需自付）",
+        "ts": 1796654519861
+      },
+      "TRANSIT_JR|神戶布引香草園|神戶港塔＆美利堅公園海濱夜景": {
+        "minutes": 46,
+        "modeBadge": "🚃 JR 在來線／地鐵轉乘",
+        "detailText": "市區電車轉乘含兩端進出站步行約 46 分（約 3.2 km）",
+        "fareText": "原價車資 ¥240（JR 路段可用 PASS 折抵／私鐵地鐵需自付）",
+        "ts": 1796654522229
+      },
+      "TRANSIT_JR|神戶港塔＆美利堅公園海濱夜景|遊びトレジャー本店": {
+        "minutes": 21,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 21 分（距離約 1.4 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796654541970
+      },
+      "TRANSIT_JR|Kinton Kōbe|神戶港塔＆美利堅公園海濱夜景": {
+        "minutes": 22,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 22 分（距離約 1.6 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796654541985
+      },
+      "TRANSIT_JR|遊びトレジャー本店|神戶布引香草園": {
+        "minutes": 28,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 28 分（距離約 1.8 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796654546274
+      },
+      "TRANSIT_JR|天王寺MIO|Kinton Kōbe": {
+        "minutes": 62,
+        "modeBadge": "🚄 JR 新快速／特急直達（約 38 km）",
+        "detailText": "搭乘 JR 幹線列車含兩端步行轉乘約 62 分",
+        "fareText": "原價車資 ¥860（持 JR PASS 可全額折抵）",
+        "ts": 1796654605865
+      },
+      "TRANSIT_JR|通天閣|Aburiya Abeno LUCIAS": {
+        "minutes": 16,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 16 分（距離約 1.1 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796654656363
+      },
+      "TRANSIT_JR|大鳥大社|阿倍野 Q's Mall": {
+        "minutes": 47,
+        "modeBadge": "🚄 JR 新快速／特急直達（約 17 km）",
+        "detailText": "搭乘 JR 幹線列車含兩端步行轉乘約 47 分",
+        "fareText": "原價車資 ¥520（持 JR PASS 可全額折抵）",
+        "ts": 1796654656376
+      },
+      "TRANSIT_JR|Harukas300展望台|關西國際機場 (KIX)": {
+        "minutes": 67,
+        "modeBadge": "🚄 JR 新快速／特急直達（約 55 km）",
+        "detailText": "搭乘 JR 幹線列車含兩端步行轉乘約 67 分",
+        "fareText": "原價車資 ¥1,150（持 JR PASS 可全額折抵）",
+        "ts": 1796654656382
+      },
+      "TRANSIT_JR|天王寺MIO|關西國際機場 (KIX)": {
+        "minutes": 69,
+        "modeBadge": "🚄 JR 特急 HARUKA 直達最快",
+        "detailText": "JR 關西機場特快 HARUKA 直達加兩端步行約 69 分",
+        "fareText": "原價車資 ¥2,200（持 JR PASS 可全額折抵）",
+        "ts": 1796654672586
+      },
+      "TRANSIT_JR|Harukas300展望台|天王寺MIO": {
+        "minutes": 4,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 4 分（距離約 0.2 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796654672659
+      },
+      "TRANSIT_JR|Aburiya Abeno LUCIAS|天王寺MIO": {
+        "minutes": 7,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 7 分（距離約 0.4 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796654680539
+      },
+      "TRANSIT_JR|天王寺MIO|Harukas300展望台": {
+        "minutes": 4,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 4 分（距離約 0.2 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796654680554
+      },
+      "TRANSIT_STD|道頓堀一蘭拉麵|道頓堀＆心齋橋晚餐逛街（固力果跑跑人）": {
+        "minutes": 4,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 4 分（距離約 0.2 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796654746244
+      },
+      "TRANSIT_STD|道頓堀＆心齋橋晚餐逛街（固力果跑跑人）|遠東悅樂大阪難波南酒店": {
+        "minutes": 19,
+        "modeBadge": "🚇 地鐵御堂筋線直達最快（亦可搭 JR 轉乘）",
+        "detailText": "地鐵一班車直達加兩端步行約 19 分（若改搭 JR 轉乘約需 27 分）",
+        "fareText": "原價車資 ¥290（ICOCA / 地鐵單程票）",
+        "ts": 1796654746261
+      },
+      "TRANSIT_STD|遠東悅樂大阪難波南酒店|道頓堀一蘭拉麵": {
+        "minutes": 19,
+        "modeBadge": "🚇 地鐵御堂筋線直達最快（亦可搭 JR 轉乘）",
+        "detailText": "地鐵一班車直達加兩端步行約 19 分（若改搭 JR 轉乘約需 27 分）",
+        "fareText": "原價車資 ¥290（ICOCA / 地鐵單程票）",
+        "ts": 1796654746268
+      },
+      "TRANSIT_STD|關西國際機場 (KIX)|遠東悅樂大阪難波南酒店": {
+        "minutes": 73,
+        "modeBadge": "🚆 南海電鐵特急 Rapi:t / 空港急行直達最快",
+        "detailText": "南海空港線一班車直達難波加兩端步行約 73 分（若改搭 JR 需在天王寺/新今宮轉乘約 85 分）",
+        "fareText": "原價車資 ¥970（南海空港急行／特急 Rapi:t ¥1,490）",
+        "ts": 1796654746279
+      },
+      "TRANSIT_JR|Aburiya Abeno LUCIAS|通天閣": {
+        "minutes": 15,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 15 分（距離約 1.1 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796654787821
+      },
+      "TRANSIT_JR|阿倍野 Q's Mall|Aburiya Abeno LUCIAS": {
+        "minutes": 5,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 5 分（距離約 0.3 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796654787893
+      },
+      "TRANSIT_JR|大鳥大社|Aburiya Abeno LUCIAS": {
+        "minutes": 49,
+        "modeBadge": "🚄 JR 新快速／特急直達（約 18 km）",
+        "detailText": "搭乘 JR 幹線列車含兩端步行轉乘約 49 分",
+        "fareText": "原價車資 ¥530（持 JR PASS 可全額折抵）",
+        "ts": 1796654789636
+      },
+      "TRANSIT_JR|Aburiya Abeno LUCIAS|阿倍野 Q's Mall": {
+        "minutes": 5,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 5 分（距離約 0.3 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796654789690
+      },
+      "TRANSIT_JR|通天閣|Harukas300展望台": {
+        "minutes": 19,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 19 分（距離約 1.3 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796654796993
+      },
+      "TRANSIT_JR|天王寺MIO|通天閣": {
+        "minutes": 18,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 18 分（距離約 1.3 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796654797008
+      },
+      "TRANSIT_JR|阿倍野 Q's Mall|天王寺MIO": {
+        "minutes": 6,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 6 分（距離約 0.4 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796654797074
+      },
+      "TRANSIT_JR|天王寺MIO|阿倍野 Q's Mall": {
+        "minutes": 6,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 6 分（距離約 0.4 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796654798205
+      },
+      "TRANSIT_JR|通天閣|關西國際機場 (KIX)": {
+        "minutes": 66,
+        "modeBadge": "🚄 JR 新快速／特急直達（約 54 km）",
+        "detailText": "搭乘 JR 幹線列車含兩端步行轉乘約 66 分",
+        "fareText": "原價車資 ¥1,120（持 JR PASS 可全額折抵）",
+        "ts": 1796654805974
+      },
+      "TRANSIT_JR|Harukas300展望台|通天閣": {
+        "minutes": 18,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 18 分（距離約 1.3 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796654806015
+      },
+      "TRANSIT_JR|阿倍野 Q's Mall|Harukas300展望台": {
+        "minutes": 4,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 4 分（距離約 0.3 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796654806062
+      },
+      "TRANSIT_JR|Harukas300展望台|阿倍野 Q's Mall": {
+        "minutes": 4,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 4 分（距離約 0.3 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796654808788
+      },
+      "TRANSIT_JR|東橫INN 新大阪東口|關西國際機場 (KIX)": {
+        "minutes": 75,
+        "modeBadge": "🚄 JR 特急 HARUKA 直達最快",
+        "detailText": "JR 關西機場特快 HARUKA 直達加兩端步行約 75 分",
+        "fareText": "原價車資 ¥2,200（持 JR PASS 可全額折抵）",
+        "ts": 1796654822698
+      },
+      "TRANSIT_JR|通天閣|東橫INN 新大阪東口": {
+        "minutes": 38,
+        "modeBadge": "🚃 JR 在來線／地鐵轉乘",
+        "detailText": "市區電車轉乘含兩端進出站步行約 38 分（約 11.7 km）",
+        "fareText": "原價車資 ¥350（JR 路段可用 PASS 折抵／私鐵地鐵需自付）",
+        "ts": 1796654822751
+      },
+      "TRANSIT_JR|阿倍野 Q's Mall|東橫INN 新大阪東口": {
+        "minutes": 44,
+        "modeBadge": "🚃 JR 在來線／地鐵轉乘",
+        "detailText": "市區電車轉乘含兩端進出站步行約 44 分（約 14.0 km）",
+        "fareText": "原價車資 ¥390（JR 路段可用 PASS 折抵／私鐵地鐵需自付）",
+        "ts": 1796654824418
+      },
+      "TRANSIT_JR|東橫INN 新大阪東口|通天閣": {
+        "minutes": 38,
+        "modeBadge": "🚃 JR 在來線／地鐵轉乘",
+        "detailText": "市區電車轉乘含兩端進出站步行約 38 分（約 11.0 km）",
+        "fareText": "原價車資 ¥340（JR 路段可用 PASS 折抵／私鐵地鐵需自付）",
+        "ts": 1796654824466
+      },
+      "TRANSIT_JR|遠東悅樂大阪難波南酒店|東橫INN 大阪難波西": {
+        "minutes": 7,
+        "modeBadge": "🚇 地鐵御堂筋線直達最快（亦可搭 JR 轉乘）",
+        "detailText": "地鐵一班車直達加兩端步行約 7 分（若改搭 JR 轉乘約需 15 分）",
+        "fareText": "原價車資 ¥290（地鐵需自付／若改搭 JR 轉乘可用 PASS）",
+        "ts": 1796655523159
+      },
+      "TRANSIT_JR|京都AEON|東橫INN 大阪難波西": {
+        "minutes": 74,
+        "modeBadge": "🚇 地鐵御堂筋線直達最快（亦可搭 JR 轉乘）",
+        "detailText": "地鐵一班車直達加兩端步行約 74 分（若改搭 JR 轉乘約需 82 分）",
+        "fareText": "原價車資 ¥290（地鐵需自付／若改搭 JR 轉乘可用 PASS）",
+        "ts": 1796655523213
+      },
+      "TRANSIT_JR|東橫INN 大阪難波西|% ARABICA 京都嵐山店": {
+        "minutes": 93,
+        "modeBadge": "🚇 地鐵御堂筋線直達最快（亦可搭 JR 轉乘）",
+        "detailText": "地鐵一班車直達加兩端步行約 93 分（若改搭 JR 轉乘約需 101 分）",
+        "fareText": "原價車資 ¥290（地鐵需自付／若改搭 JR 轉乘可用 PASS）",
+        "ts": 1796655523235
+      },
+      "TRANSIT_JR|東橫INN 大阪難波西|東橫INN 新大阪東口": {
+        "minutes": 37,
+        "modeBadge": "🚇 地鐵御堂筋線直達最快（亦可搭 JR 轉乘）",
+        "detailText": "地鐵一班車直達加兩端步行約 37 分（若改搭 JR 轉乘約需 45 分）",
+        "fareText": "原價車資 ¥290（地鐵需自付／若改搭 JR 轉乘可用 PASS）",
+        "ts": 1796655670259
+      },
+      "TRANSIT_JR|東橫INN 新大阪東口|% ARABICA 京都嵐山店": {
+        "minutes": 91,
+        "modeBadge": "🚄 JR 京都線新快速直達最快",
+        "detailText": "JR 新快速直達京都車站（轉乘奈良線/嵯峨野線），含兩端步行約 91 分",
+        "fareText": "原價車資 ¥580（持 JR PASS 可全額折抵）",
+        "ts": 1796655684888
+      },
+      "TRANSIT_JR|神戶港塔＆美利堅公園海濱夜景|東橫INN 大阪難波西": {
+        "minutes": 61,
+        "modeBadge": "🚇 地鐵御堂筋線直達最快（亦可搭 JR 轉乘）",
+        "detailText": "地鐵一班車直達加兩端步行約 61 分（若改搭 JR 轉乘約需 69 分）",
+        "fareText": "原價車資 ¥290（地鐵需自付／若改搭 JR 轉乘可用 PASS）",
+        "ts": 1796655685809
+      },
+      "TRANSIT_JR|東橫INN 大阪難波西|LUCUA1100": {
+        "minutes": 29,
+        "modeBadge": "🚇 地鐵御堂筋線直達最快（亦可搭 JR 轉乘）",
+        "detailText": "地鐵一班車直達加兩端步行約 29 分（若改搭 JR 轉乘約需 37 分）",
+        "fareText": "原價車資 ¥290（地鐵需自付／若改搭 JR 轉乘可用 PASS）",
+        "ts": 1796655685912
+      },
+      "TRANSIT_JR|神戶布引香草園|東橫INN 大阪難波西": {
+        "minutes": 65,
+        "modeBadge": "🚇 地鐵御堂筋線直達最快（亦可搭 JR 轉乘）",
+        "detailText": "地鐵一班車直達加兩端步行約 65 分（若改搭 JR 轉乘約需 73 分）",
+        "fareText": "原價車資 ¥290（地鐵需自付／若改搭 JR 轉乘可用 PASS）",
+        "ts": 1796655728571
       }
     },
     "trashBin": [
+      {
+        "id": "act-1795262805916",
+        "title": "神戶港塔＆美利堅公園海濱夜景",
+        "tag": "景點",
+        "duration": 90,
+        "note": "",
+        "originalDay": 2
+      },
+      {
+        "id": "act-1795229839376-i54o",
+        "title": "Blue Bottle Coffee - Kobe Cafe",
+        "type": "季節美食",
+        "duration": 45,
+        "isIndoor": false,
+        "note": "",
+        "originalDay": 3
+      },
       {
         "id": "act-1795446452403",
         "title": "Takara Sushi",
@@ -1249,7 +1854,7 @@
       {
         "id": "fx-hotel-day-2",
         "type": "住宿費用",
-        "item": "VIA INN飯店 京都站八條口",
+        "item": "東橫INN 大阪難波西",
         "hotelDay": 2,
         "payer": "旅伴 1",
         "currency": "JPY",
