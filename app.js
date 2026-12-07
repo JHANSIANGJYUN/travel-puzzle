@@ -1,7 +1,7 @@
-// 旅遊拼圖 Travel Puzzle 主程式 (v2.16)
+// 旅遊拼圖 Travel Puzzle 主程式 (v2.17)
 // 支援「手札拍立得旅程大廳」、「完整規劃模式」、「隨身行程檢視＋記帳模式」與「三層快取省流量架構」
 
-const APP_VERSION = 'v2.16';
+const APP_VERSION = 'v2.17';
 const STORAGE_KEY = 'travel_puzzle_jp_state_v1';
 const SAVED_TRIPS_KEY = 'travel_puzzle_saved_trips_v2';
 const GMAPS_TTL_CACHE_KEY = 'travel_puzzle_gmaps_ttl_cache_v1';
@@ -117,7 +117,8 @@ const DEFAULT_APP_STATE = {
     expensesByDay: { 1: [{ id: 'ex-1', category: '🍜 美食餐飲', item: '道頓堀章魚燒＆拉麵', amountJpy: 3200 }] },
     recFilter: 'all',
     customRecItems: [],
-    expenseSelectedDay: 1
+    expenseSelectedDay: 1,
+    dismissedHotelExpenseDays: []
 };
 
 let appState = JSON.parse(JSON.stringify(DEFAULT_APP_STATE));
@@ -369,6 +370,7 @@ function openTripFromHub(code, targetMode = 'view') {
     mergeAppStateSafely(target.stateSnapshot);
     appState.tripCode = target.code;
     userConfig.syncCode = target.code;
+    syncAllDayHotelsToFixedExpenses();
     saveConfig();
     saveState();
     switchWorkspaceMode(targetMode);
@@ -978,7 +980,9 @@ function updateDayStartTime(val) {
 
 function saveDayHotel(val) {
     const d = appState.activeDay || 1;
-    appState.dayHotels[d] = String(val || '').trim();
+    const hotelName = String(val || '').trim();
+    appState.dayHotels[d] = hotelName;
+    syncHotelToFixedExpense(d, hotelName, true);
     saveState();
     renderAll();
 }
@@ -2639,11 +2643,152 @@ function addFixedExpenseRecord() {
     renderExpenseSummary();
 }
 
-function removeFixedExpense(id) {
+let pendingDeleteAction = null;
+
+function syncHotelToFixedExpense(day, hotelName, forceRestore = false) {
+    const d = Number(day || 0);
+    if (!d) return;
+    if (!Array.isArray(appState.fixedExpenses)) appState.fixedExpenses = [];
+    if (!Array.isArray(appState.dismissedHotelExpenseDays)) appState.dismissedHotelExpenseDays = [];
+
+    const cleanName = String(hotelName || '').trim();
+    const targetId = `fx-hotel-day-${d}`;
+    const existingIdx = appState.fixedExpenses.findIndex(f => f.id === targetId || Number(f.hotelDay) === d);
+
+    if (forceRestore) {
+        appState.dismissedHotelExpenseDays = appState.dismissedHotelExpenseDays.filter(x => Number(x) !== d);
+    }
+
+    if (!cleanName) {
+        if (existingIdx >= 0 && Number(appState.fixedExpenses[existingIdx].amount || 0) === 0) {
+            appState.fixedExpenses.splice(existingIdx, 1);
+        }
+        return;
+    }
+
+    if (appState.dismissedHotelExpenseDays.includes(d) && !forceRestore) return;
+
+    if (existingIdx >= 0) {
+        appState.fixedExpenses[existingIdx].type = '住宿費用';
+        appState.fixedExpenses[existingIdx].item = cleanName;
+        appState.fixedExpenses[existingIdx].hotelDay = d;
+    } else {
+        appState.fixedExpenses.push({
+            id: targetId,
+            type: '住宿費用',
+            item: cleanName,
+            hotelDay: d,
+            payer: getPayerOptionsList()[0],
+            currency: 'TWD',
+            amount: 0
+        });
+    }
+}
+
+function syncAllDayHotelsToFixedExpenses() {
+    const totalDays = getTotalDays();
+    const hotels = appState.dayHotels || {};
+    Object.entries(hotels).forEach(([dayStr, name]) => {
+        const d = Number(dayStr);
+        if (d >= 1 && d < totalDays && String(name || '').trim()) {
+            syncHotelToFixedExpense(d, name, false);
+        }
+    });
+}
+
+function removeLocalReceiptPhoto(recordId) {
+    try {
+        const map = JSON.parse(localStorage.getItem(RECEIPT_PHOTO_CACHE_KEY) || '{}');
+        if (map[recordId]) {
+            delete map[recordId];
+            localStorage.setItem(RECEIPT_PHOTO_CACHE_KEY, JSON.stringify(map));
+        }
+    } catch (e) {}
+}
+
+async function deleteReceiptTextFromGitHub(recordId) {
+    const token = (userConfig.githubToken || '').trim();
+    if (!token || !recordId) return false;
+    const owner = (userConfig.githubUser || 'JHANSIANGJYUN').trim();
+    const repo = (userConfig.githubRepo || 'travel-puzzle').trim();
+    const code = (appState.tripCode || userConfig.syncCode || DEFAULT_SYNC_CODE).trim().toUpperCase();
+    const filePath = `receipts/${code}/${recordId}.txt`;
+    const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${filePath}`;
+    const autoSaveEl = document.getElementById('auto-save-status');
+
+    try {
+        const getResp = await fetch(apiUrl, {
+            headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
+        });
+        if (!getResp.ok) return false;
+        const existing = await getResp.json();
+        if (!existing?.sha) return false;
+
+        const delResp = await fetch(apiUrl, {
+            method: 'DELETE',
+            headers: {
+                Authorization: `Bearer ${token}`,
+                Accept: 'application/vnd.github+json',
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                message: `Delete receipt text for ${code}/${recordId}`,
+                sha: existing.sha
+            })
+        });
+        if (!delResp.ok) throw new Error(`HTTP ${delResp.status}`);
+        if (autoSaveEl) autoSaveEl.textContent = `🗑️ 已同步刪除 GitHub 明細 (${recordId}.txt)`;
+        return true;
+    } catch (err) {
+        console.warn('刪除 GitHub 明細文字檔失敗:', err);
+        if (autoSaveEl) autoSaveEl.textContent = `⚠️ 本地已刪除，但 GitHub 刪除失敗`;
+        return false;
+    }
+}
+
+function openDeleteConfirmModal(message, actionObj) {
+    pendingDeleteAction = actionObj;
+    const msgEl = document.getElementById('confirm-delete-message');
+    if (msgEl) msgEl.textContent = message;
+    document.getElementById('confirm-delete-modal')?.classList.remove('hidden');
+}
+
+function closeDeleteConfirmModal() {
+    pendingDeleteAction = null;
+    document.getElementById('confirm-delete-modal')?.classList.add('hidden');
+}
+
+function confirmDeleteExpenseAction() {
+    const action = pendingDeleteAction;
+    closeDeleteConfirmModal();
+    if (!action) return;
+    if (action.kind === 'fixed') executeRemoveFixedExpense(action.id);
+    else if (action.kind === 'day') executeRemoveDayExpense(action.day, action.id);
+}
+
+function executeRemoveFixedExpense(id) {
     if (editingFixedExpenseId === id) editingFixedExpenseId = null;
+    const target = (appState.fixedExpenses || []).find(f => f.id === id);
+    if (target?.hotelDay) {
+        if (!Array.isArray(appState.dismissedHotelExpenseDays)) appState.dismissedHotelExpenseDays = [];
+        if (!appState.dismissedHotelExpenseDays.includes(Number(target.hotelDay))) {
+            appState.dismissedHotelExpenseDays.push(Number(target.hotelDay));
+        }
+    }
     appState.fixedExpenses = (appState.fixedExpenses || []).filter(f => f.id !== id);
     saveState();
     renderExpenseSummary();
+}
+
+function removeFixedExpense(id) {
+    const target = (appState.fixedExpenses || []).find(f => f.id === id);
+    if (!target) return;
+    const dayTag = target.hotelDay ? `Day ${target.hotelDay} 住宿・` : '';
+    const currPrefix = target.currency === 'TWD' ? 'NT$' : '¥';
+    openDeleteConfirmModal(
+        `確定要刪除「${target.type}（${dayTag}${target.item}・${currPrefix}${Number(target.amount || 0).toLocaleString()}）」嗎？`,
+        { kind: 'fixed', id }
+    );
 }
 
 function startEditFixedExpense(id) {
@@ -2664,8 +2809,8 @@ function saveEditFixedExpense(id) {
     const item = (document.getElementById(`edit-fixed-item-${id}`)?.value || '').trim();
     const payer = document.getElementById(`edit-fixed-payer-${id}`)?.value || target.payer || getPayerOptionsList()[0];
     const currency = document.getElementById(`edit-fixed-currency-${id}`)?.value || target.currency;
-    const amount = Number(document.getElementById(`edit-fixed-amount-${id}`)?.value || 0);
-    if (!item || amount <= 0) return;
+    const amount = Number(document.getElementById(`edit-fixed-amount-${id}`)?.value);
+    if (!item || !Number.isFinite(amount) || amount < 0) return;
     target.type = type;
     target.item = item;
     target.payer = payer;
@@ -2727,11 +2872,26 @@ function handleExpenseDaySelectChange(val) {
     renderExpenseSummary();
 }
 
-function removeDayExpense(day, id) {
+function executeRemoveDayExpense(day, id) {
     if (editingDayExpenseKey === `${day}:${id}`) editingDayExpenseKey = null;
+    const target = (appState.expensesByDay[day] || []).find(e => e.id === id);
     appState.expensesByDay[day] = (appState.expensesByDay[day] || []).filter(e => e.id !== id);
+    removeLocalReceiptPhoto(id);
     saveState();
     renderExpenseSummary();
+    if (target?.receiptTextUrl && userConfig.githubToken) {
+        deleteReceiptTextFromGitHub(id);
+    }
+}
+
+function removeDayExpense(day, id) {
+    const target = (appState.expensesByDay[day] || []).find(e => e.id === id);
+    if (!target) return;
+    const cloudHint = target.receiptTextUrl ? '（將同步刪除 GitHub 雲端明細文字檔）' : '';
+    openDeleteConfirmModal(
+        `確定要刪除「Day ${day}・${target.category} ${target.item}（¥${Number(target.amountJpy || 0).toLocaleString()}）」嗎？${cloudHint}`,
+        { kind: 'day', day, id }
+    );
 }
 
 function startEditDayExpense(day, id) {
@@ -2860,7 +3020,7 @@ function renderExpenseSummary() {
                             </select>
                         </div>
                         <div class="sm:col-span-2">
-                            <input type="number" id="edit-fixed-amount-${f.id}" value="${f.amount}" min="1" class="w-full bg-white border border-stone-300 rounded-lg px-2 py-1 text-xs font-mono font-bold">
+                            <input type="number" id="edit-fixed-amount-${f.id}" value="${f.amount}" min="0" class="w-full bg-white border border-stone-300 rounded-lg px-2 py-1 text-xs font-mono font-bold">
                         </div>
                         <div class="sm:col-span-1 flex items-center justify-end gap-1">
                             <button type="button" onclick="saveEditFixedExpense('${f.id}')" class="bg-indigoJp text-white font-bold px-2 py-1 rounded-lg cursor-pointer">存</button>
@@ -2870,14 +3030,23 @@ function renderExpenseSummary() {
                 `;
             }
 
+            const hotelDayBadge = f.hotelDay
+                ? `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold">🏨 Day ${Number(f.hotelDay)} 住宿</span>`
+                : '';
+            const amountLabel = Number(f.amount || 0) === 0 && f.hotelDay
+                ? `<span class="font-mono font-bold text-amber-700">待填金額 (${f.currency === 'TWD' ? 'NT$' : '¥'}0)</span>`
+                : `<span class="font-mono font-bold text-indigoJp">${f.currency === 'TWD' ? 'NT$' : '¥'}${Number(f.amount || 0).toLocaleString()}</span>`;
+
             return `
                 <div class="flex flex-wrap items-center justify-between gap-2 bg-white px-3 py-1.5 rounded-lg border border-stone-200 text-xs">
                     <div class="flex items-center flex-wrap gap-1.5">
-                        <span><strong>${escapeExpenseHtml(f.type)}</strong>・${escapeExpenseHtml(f.item)}</span>
+                        <span><strong>${escapeExpenseHtml(f.type)}</strong></span>
+                        ${hotelDayBadge}
+                        <span>・${escapeExpenseHtml(f.item)}</span>
                         <span class="px-1.5 py-0.5 rounded bg-indigoJp/10 text-indigoJp text-[10px] font-bold">👤 ${escapeExpenseHtml(payerLabel)}</span>
                     </div>
                     <div class="flex items-center gap-2">
-                        <span class="font-mono font-bold text-indigoJp">${f.currency === 'TWD' ? 'NT$' : '¥'}${f.amount.toLocaleString()}</span>
+                        ${amountLabel}
                         <button type="button" onclick="startEditFixedExpense('${f.id}')" class="text-indigoJp hover:text-vermilion font-bold cursor-pointer">✏️ 修改</button>
                         <button type="button" onclick="removeFixedExpense('${f.id}')" class="text-stone-400 hover:text-vermilion font-bold cursor-pointer">✕</button>
                     </div>
