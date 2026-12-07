@@ -55,7 +55,7 @@
                 <div>
                     <div class="flex items-center flex-wrap gap-1.5">
                         <h1 onclick="goToTripsHub()" class="font-serif text-base sm:text-lg font-bold text-indigoJp tracking-wide cursor-pointer hover:text-vermilion transition-colors">旅遊拼圖 Travel Puzzle</h1>
-                        <span id="app-version-badge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-indigoJp/10 text-indigoJp">v2.16</span>
+                        <span id="app-version-badge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-indigoJp/10 text-indigoJp">v2.17</span>
                         <span id="cloud-db-version-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EFE9DC] text-stone-600">🌐 讀取 db.json 中</span>
                         <span id="auto-save-status" class="text-[11px] text-stone-500 font-medium">☁️ 已自動儲存</span>
                     </div>
@@ -786,6 +786,21 @@
 
             <div class="flex justify-end gap-2 pt-1 border-t border-[#EAE3D2]">
                 <button type="button" onclick="closeReceiptModal()" class="px-4 py-2 rounded-xl bg-indigoJp hover:bg-indigoJp/90 text-white text-xs font-bold cursor-pointer">完成並關閉</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 刪除消費明細確認彈窗（防誤按） -->
+    <div id="confirm-delete-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-[#FCF9F2] rounded-2xl max-w-md w-full p-5 space-y-4 shadow-xl border border-[#DFD7C5]">
+            <div class="flex items-center justify-between border-b border-[#EAE3D2] pb-2.5">
+                <h3 class="font-serif font-bold text-base text-vermilion">⚠️ 確認刪除消費明細</h3>
+                <button type="button" onclick="closeDeleteConfirmModal()" class="text-stone-400 hover:text-sumi text-lg font-bold cursor-pointer">✕</button>
+            </div>
+            <p id="confirm-delete-message" class="text-xs text-stone-700 leading-relaxed"></p>
+            <div class="flex justify-end gap-2 pt-1">
+                <button type="button" id="confirm-delete-cancel-btn" onclick="closeDeleteConfirmModal()" class="px-4 py-2 rounded-xl border border-stone-300 text-xs font-bold text-stone-600 hover:bg-stone-100 cursor-pointer">取消</button>
+                <button type="button" id="confirm-delete-ok-btn" onclick="confirmDeleteExpenseAction()" class="px-4 py-2 rounded-xl bg-vermilion hover:bg-vermilion/90 text-white text-xs font-bold cursor-pointer">🗑️ 確定刪除</button>
             </div>
         </div>
     </div>
