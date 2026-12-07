@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T09:40:21+09:00",
+  "updatedAt": "2026-12-07T09:45:55+09:00",
   "jrPasses": [
     {
       "id": "jr-kansai-mini-3",
@@ -353,8 +353,8 @@
       "airline": "星宇航空 STARLUX",
       "airport": "關西國際機場 (KIX)",
       "terminal": "T1",
-      "time": "08:30",
-      "aircraft": "A350-900",
+      "time": "09:25",
+      "aircraft": "A330neo",
       "region": "kansai"
     },
     "JX821": {
@@ -386,7 +386,7 @@
       "airport": "關西國際機場 (KIX)",
       "terminal": "T1",
       "time": "08:10",
-      "aircraft": "A330-300",
+      "aircraft": "A350-900",
       "region": "kansai"
     },
     "CI157": {
@@ -464,7 +464,7 @@
     "IT240": {
       "airline": "台灣虎航 Tigerair Taiwan",
       "airport": "福岡機場 (FUK)",
-      "terminal": "International",
+      "terminal": "國際航廈",
       "time": "06:45",
       "aircraft": "A320",
       "region": "kyushu"
@@ -502,10 +502,10 @@
       "region": "kansai"
     },
     "D7379": {
-      "airline": "AirAsia X 亞航長程",
+      "airline": "亞航 X AirAsia X",
       "airport": "關西國際機場 (KIX)",
       "terminal": "T1",
-      "time": "23:25",
+      "time": "15:50",
       "aircraft": "A330-300",
       "region": "kansai"
     },
@@ -655,9 +655,9 @@
     },
     "BR192": {
       "airline": "長榮航空 EVA Air",
-      "airport": "東京羽田機場 (HND)",
+      "airport": "羽田機場 (HND)",
       "terminal": "T3",
-      "time": "07:20",
+      "time": "07:30",
       "aircraft": "A330-300",
       "region": "kanto"
     },
@@ -673,7 +673,7 @@
       "airline": "中華航空 China Airlines",
       "airport": "成田國際機場 (NRT)",
       "terminal": "T2",
-      "time": "08:50",
+      "time": "09:30",
       "aircraft": "A350-900",
       "region": "kanto"
     },
@@ -1105,8 +1105,8 @@
       "airline": "樂桃航空 Peach Aviation",
       "airport": "關西國際機場 (KIX)",
       "terminal": "T2",
-      "time": "10:15",
-      "aircraft": "A321LR",
+      "time": "09:15",
+      "aircraft": "A320neo",
       "region": "kansai"
     },
     "FD230": {
@@ -1121,7 +1121,7 @@
       "airline": "樂桃航空 Peach Aviation",
       "airport": "成田國際機場 (NRT)",
       "terminal": "T1",
-      "time": "09:35",
+      "time": "09:30",
       "aircraft": "A320neo",
       "region": "kanto"
     },
@@ -2225,18 +2225,18 @@
         12
       ],
       "category": "光影花火",
-      "title": "豪斯登堡 光之王國",
+      "title": "豪斯登堡光之王國",
       "wikiJa": "ハウステンボス",
-      "location": "JR豪斯登堡站步行5分",
+      "location": "JR豪斯登堡站直結",
       "dateLabel": "冬季點燈",
-      "duration": 180,
+      "duration": 240,
       "isIndoor": false,
       "desc": "1300萬盞燈飾打造世界最大規模燈節，3D投影與白銀世界極致華麗。",
       "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Huis_Ten_Bosch_-_01.jpg/330px-Huis_Ten_Bosch_-_01.jpg?utm_source=ja.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
       "type": "event",
-      "tag": "夜間點燈",
-      "periodText": "12月至1月限定",
-      "note": "全球最大規模夜間燈飾，建議午後入園兼賞日落運河風情。"
+      "tag": "光影花火",
+      "periodText": "12月冬季限定",
+      "note": "世界最大規模1300萬盞燈火，必看運河燈光秀與3D投影。"
     },
     {
       "id": "ev-chubu-1",
@@ -2304,16 +2304,16 @@
       "category": "周邊順遊",
       "title": "藏王樹冰",
       "wikiJa": "樹氷",
-      "location": "山形藏王溫泉滑雪場",
+      "location": "JR山形站轉乘巴士",
       "dateLabel": "2月最盛期",
-      "duration": 120,
+      "duration": 180,
       "isIndoor": false,
       "desc": "世界罕見的「雪怪」奇景，搭乘纜車俯瞰點燈，結束後可泡藏王溫泉。",
       "imageUrl": "",
       "type": "spot",
-      "tag": "冰雪祭典",
-      "periodText": "1月至2月",
-      "note": "震撼的樹冰奇景，從山形站搭巴士至藏王溫泉。"
+      "tag": "常態經典名勝",
+      "periodText": "1月冬季限定",
+      "note": "壯觀的「雪怪」奇景，建議搭乘纜車至山頂，夜間點燈更震撼。"
     },
     {
       "id": "ev-tohoku-2",
@@ -2488,10 +2488,10 @@
       ],
       "tag": "光影花火",
       "periodText": "12月冬季限定",
-      "location": "札幌大通公園（地鐵大通站）",
+      "location": "地鐵大通站直結",
       "title": "札幌白色燈樹節",
       "duration": 90,
-      "note": "結合慕尼黑聖誕市集，感受北國最濃厚的聖誕氣氛。"
+      "note": "大通公園經典燈飾，建議搭配慕尼黑聖誕市集品嚐熱紅酒。"
     },
     {
       "id": "auto-kyushu-6-13163",
@@ -2606,10 +2606,10 @@
       ],
       "tag": "光影花火",
       "periodText": "12月冬季限定",
-      "location": "廣島市平和大通（路面電車袋町站）",
+      "location": "廣島電鐵袋町站步行",
       "title": "廣島夢幻點燈",
       "duration": 90,
-      "note": "以童話為主題的燈飾裝置，適合親子漫步拍照。"
+      "note": "和平大通上的童話主題燈飾，將廣島市區裝點得如夢似幻。"
     },
     {
       "id": "auto-sanin-16-96394",
@@ -3132,12 +3132,12 @@
         5,
         6
       ],
-      "tag": "雪牆奇景",
-      "periodText": "4月中旬至6月中旬",
-      "location": "立山黑部阿爾卑斯路線「室堂站」",
+      "tag": "季節祭典",
+      "periodText": "4月春季限定",
+      "location": "立山站或扇澤站出發",
       "title": "立山黑部雪之大谷",
-      "duration": 180,
-      "note": "漫步在十幾公尺高的雪牆間，5-6月天氣較穩且雪牆仍壯觀。"
+      "duration": 300,
+      "note": "高達20公尺的巨型雪牆，開山初期最為壯觀，需準備防曬與墨鏡。"
     },
     {
       "id": "auto-tohoku-12-82342",
@@ -3991,12 +3991,12 @@
       "months": [
         1
       ],
-      "tag": "冰雪祭典",
-      "periodText": "1月至2月特定日",
-      "location": "岐阜縣白川村合掌造聚落",
+      "tag": "季節祭典",
+      "periodText": "1月冬季限定",
+      "location": "JR高山站轉乘濃飛巴士",
       "title": "白川鄉合掌村點燈",
       "duration": 150,
-      "note": "夢幻合掌造雪景，需提前預約接駁巴士或展望台。"
+      "note": "童話般的雪地薑餅屋，需提前預約點燈接駁車或住宿方可進入。"
     },
     {
       "id": "auto-chubu-16-3124",
@@ -4175,11 +4175,11 @@
         1
       ],
       "tag": "季節祭典",
-      "periodText": "1月下旬起",
-      "location": "支笏湖溫泉（從千歲站搭乘巴士）",
+      "periodText": "1月冬季限定",
+      "location": "JR千歲站轉乘巴士",
       "title": "支笏湖冰濤祭",
       "duration": 120,
-      "note": "抽取湖水噴淋凍結的冰雕，夜晚彩色點燈極為壯觀。"
+      "note": "湖水凍結的湛藍冰雕，夜間彩色點燈非常壯觀，務必加強保暖。"
     },
     {
       "id": "auto-kyushu-7-91058",
@@ -4703,6 +4703,188 @@
       "title": "金刀比羅宮 迎春開運初詣",
       "duration": 150,
       "note": "登本宮需爬785級石階，建議穿運動鞋並攜帶登山杖輕裝參拜。"
+    },
+    {
+      "id": "auto-kansai-0-33169",
+      "region": "kansai",
+      "type": "event",
+      "months": [
+        12
+      ],
+      "tag": "光影花火",
+      "periodText": "12月冬季限定",
+      "location": "地鐵淀屋橋站步行5分",
+      "title": "大阪光之饗宴",
+      "duration": 120,
+      "note": "中之島水岸燈光秀，建議搭配御堂筋大道漫步，感受百萬燈火。"
+    },
+    {
+      "id": "auto-kansai-1-13611",
+      "region": "kansai",
+      "type": "event",
+      "months": [
+        4
+      ],
+      "tag": "花季盛典",
+      "periodText": "4月春季限定",
+      "location": "近鐵吉野站轉乘巴士",
+      "title": "吉野山一目千本櫻",
+      "duration": 240,
+      "note": "日本第一賞櫻名所，三萬株櫻花由下而上盛開，建議清晨抵達。"
+    },
+    {
+      "id": "auto-kanto-2-95507",
+      "region": "kanto",
+      "type": "event",
+      "months": [
+        4
+      ],
+      "tag": "花季盛典",
+      "periodText": "4月春季限定",
+      "location": "JR足利花卉公園站直結",
+      "title": "足利花卉公園大藤花季",
+      "duration": 150,
+      "note": "世界最美紫藤花隧道，夜間點燈極具夢幻感，需注意花期預報。"
+    },
+    {
+      "id": "auto-kanto-3-13487",
+      "region": "kanto",
+      "type": "event",
+      "months": [
+        6
+      ],
+      "tag": "花季盛典",
+      "periodText": "6月夏季限定",
+      "location": "JR北鎌倉站步行10分",
+      "title": "鎌倉明月院紫陽花",
+      "duration": 90,
+      "note": "著名的「明月院藍」，雨天賞花更具禪意，週末人潮眾多。"
+    },
+    {
+      "id": "auto-kyushu-7-14579",
+      "region": "kyushu",
+      "type": "spot",
+      "months": [
+        1
+      ],
+      "tag": "常態經典名勝",
+      "periodText": "1月冬季限定",
+      "location": "西鐵太宰府站步行5分",
+      "title": "太宰府天滿宮初詣",
+      "duration": 120,
+      "note": "1月參拜祈求學業與消災，必吃現烤梅枝餅，感受濃厚新年氣氛。"
+    },
+    {
+      "id": "auto-okinawa-8-56874",
+      "region": "okinawa",
+      "type": "event",
+      "months": [
+        1
+      ],
+      "tag": "花季盛典",
+      "periodText": "1月冬季限定",
+      "location": "那霸機場開車約30分",
+      "title": "八重瀨公園寒緋櫻",
+      "duration": 90,
+      "note": "全日最早盛開的櫻花，深粉色花朵與夜櫻點燈是1月必訪美景。"
+    },
+    {
+      "id": "auto-okinawa-9-18808",
+      "region": "okinawa",
+      "type": "event",
+      "months": [
+        6
+      ],
+      "tag": "季節祭典",
+      "periodText": "6月夏季限定",
+      "location": "那霸巴士總站搭乘巴士",
+      "title": "糸滿龍舟競賽",
+      "duration": 180,
+      "note": "沖繩傳統祈求豐收祭典，感受熱血的海上競技與琉球文化。"
+    },
+    {
+      "id": "auto-tohoku-12-49287",
+      "region": "tohoku",
+      "type": "event",
+      "months": [
+        4
+      ],
+      "tag": "花季盛典",
+      "periodText": "4月春季限定",
+      "location": "JR弘前站轉乘巴士",
+      "title": "弘前櫻花祭",
+      "duration": 180,
+      "note": "必看花筏（櫻花地毯）與外濠的櫻花隧道，是東北賞櫻首選。"
+    },
+    {
+      "id": "auto-sanyo-14-37469",
+      "region": "sanyo",
+      "type": "event",
+      "months": [
+        4
+      ],
+      "tag": "花季盛典",
+      "periodText": "4月春季限定",
+      "location": "JR新岩國站轉乘巴士",
+      "title": "錦帶橋賞櫻",
+      "duration": 120,
+      "note": "五連木造拱橋與櫻花交織，日本三名橋之一，適合野餐散步。"
+    },
+    {
+      "id": "auto-sanin-16-61914",
+      "region": "sanin",
+      "type": "spot",
+      "months": [
+        1
+      ],
+      "tag": "常態經典名勝",
+      "periodText": "1月冬季限定",
+      "location": "一畑電車出雲大社前站",
+      "title": "出雲大社初詣",
+      "duration": 120,
+      "note": "日本最強結緣神社，1月參拜感受莊嚴氣氛，必看巨大注連繩。"
+    },
+    {
+      "id": "auto-sanin-17-38932",
+      "region": "sanin",
+      "type": "event",
+      "months": [
+        12
+      ],
+      "tag": "光影花火",
+      "periodText": "12月冬季限定",
+      "location": "JR鳥取站轉乘巴士",
+      "title": "鳥取沙丘光之聖典",
+      "duration": 90,
+      "note": "在廣大沙丘上呈現的燈光藝術，是山陰地區冬季限定的浪漫美景。"
+    },
+    {
+      "id": "auto-shikoku-18-25125",
+      "region": "shikoku",
+      "type": "event",
+      "months": [
+        4
+      ],
+      "tag": "花季盛典",
+      "periodText": "4月春季限定",
+      "location": "JR栗林公園北口站",
+      "title": "栗林公園春季點燈",
+      "duration": 120,
+      "note": "米其林三星名園，夜間櫻花倒映水面極美，建議搭乘南湖周遊船。"
+    },
+    {
+      "id": "auto-shikoku-19-56810",
+      "region": "shikoku",
+      "type": "event",
+      "months": [
+        6
+      ],
+      "tag": "花季盛典",
+      "periodText": "6月夏季限定",
+      "location": "JR琴平站轉乘巴士",
+      "title": "國營讚岐滿濃公園繡球花",
+      "duration": 150,
+      "note": "四國最大規模繡球花園，40種品種爭奇鬥豔，適合全家出遊。"
     }
   ],
   "stations": [
