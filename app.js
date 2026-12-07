@@ -1,7 +1,7 @@
-// 旅遊拼圖 Travel Puzzle 主程式 (v2.18)
+// 旅遊拼圖 Travel Puzzle 主程式 (v2.19)
 // 支援「手札拍立得旅程大廳」、「完整規劃模式」、「隨身行程檢視＋記帳模式」與「三層快取省流量架構」
 
-const APP_VERSION = 'v2.18';
+const APP_VERSION = 'v2.19';
 const STORAGE_KEY = 'travel_puzzle_jp_state_v1';
 const SAVED_TRIPS_KEY = 'travel_puzzle_saved_trips_v2';
 const GMAPS_TTL_CACHE_KEY = 'travel_puzzle_gmaps_ttl_cache_v1';
@@ -1835,6 +1835,9 @@ function buildDaySegments(dayNum) {
             title: act.title,
             tag: act.tag || '景點',
             note: act.note || '',
+            shoppingList: Array.isArray(act.shoppingList) ? act.shoppingList : [],
+            foodNotes: act.foodNotes || '',
+            noticeNotes: act.noticeNotes || '',
             arriveTime: formatMinutesToClock(cursorMins),
             duration: Number(act.duration || 90),
             transit: { ...tr, from: currentLoc, to: act.title }
@@ -2165,6 +2168,16 @@ function renderTimeline() {
             fetchPlacePhotoForCard(seg.title, tlBgId);
         }
 
+        const shopList = Array.isArray(seg.shoppingList) ? seg.shoppingList : [];
+        const shopDoneCount = shopList.filter(s => s && s.done).length;
+        const hasFood = Boolean(String(seg.foodNotes || '').trim());
+        const hasNotice = Boolean(String(seg.noticeNotes || '').trim());
+        const extraBadgesHtml = [
+            shopList.length > 0 ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">🛍️ 購買清單 ${shopDoneCount}/${shopList.length}</span>` : '',
+            hasFood ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">🍽️ 必點美食</span>` : '',
+            hasNotice ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-900">⚠️ 注意事項</span>` : ''
+        ].filter(Boolean).join('');
+
         return `
             ${transitHtml}
             <div data-act-id="${seg.id}" class="puzzle-card relative z-10 bg-white border-2 border-indigoJp/20 hover:border-vermilion/60 rounded-2xl ${initialBg ? 'min-h-[116px] p-5' : 'min-h-[84px] p-4'} shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 overflow-hidden">
@@ -2173,17 +2186,21 @@ function renderTimeline() {
                     <div class="absolute inset-0 bg-gradient-to-r from-white via-white/75 to-transparent"></div>
                 </div>
 
-                <div class="relative z-10 flex items-start gap-3.5">
+                <div onclick="openActivityDetailModal(${d}, ${seg.actIndex})" title="點擊編輯購買清單、必點美食與注意事項" class="relative z-10 flex items-start gap-3.5 cursor-pointer group flex-1">
                     <span class="font-mono font-bold text-xs text-white bg-vermilion px-3 py-1.5 rounded-lg shrink-0 mt-0.5 shadow-2xs">${seg.arriveTime}</span>
                     <div class="space-y-1.5">
                         <div class="flex items-center gap-2 flex-wrap">
                             <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sakura text-vermilion">${seg.tag}</span>
-                            <h4 class="font-serif font-bold text-base sm:text-lg text-indigoJp">${seg.title}</h4>
+                            <h4 class="font-serif font-bold text-base sm:text-lg text-indigoJp group-hover:text-vermilion transition-colors">${seg.title}</h4>
+                            ${extraBadgesHtml}
                         </div>
                         ${seg.note ? `<p class="text-xs sm:text-sm text-stone-600">${seg.note}</p>` : ''}
+                        ${hasFood ? `<p class="text-[11px] text-rose-800/90 line-clamp-1">🍽️ ${escapeExpenseHtml(seg.foodNotes)}</p>` : ''}
+                        ${hasNotice ? `<p class="text-[11px] text-sky-900/90 line-clamp-1">⚠️ ${escapeExpenseHtml(seg.noticeNotes)}</p>` : ''}
                     </div>
                 </div>
                 <div class="relative z-10 flex items-center gap-1.5 self-end sm:self-center shrink-0 bg-white/85 backdrop-blur-2xs px-2.5 py-1.5 rounded-xl border border-stone-200/80 shadow-2xs">
+                    <button type="button" onclick="openActivityDetailModal(${d}, ${seg.actIndex})" title="編輯筆記、購買清單與美食" class="px-2 py-1 rounded-lg bg-indigoJp/10 hover:bg-indigoJp text-indigoJp hover:text-white text-xs font-bold transition-colors cursor-pointer">📝 筆記</button>
                     <label class="inline-flex items-center gap-1 text-xs text-stone-600 px-1.5 py-0.5">
                         <span>停留</span>
                         <input type="number" min="15" step="15" value="${seg.duration}" onchange="updateActivityDuration(${d}, ${seg.actIndex}, this.value)" class="w-14 bg-white border border-stone-300 rounded-lg px-1.5 py-0.5 text-center font-mono font-bold text-indigoJp">
@@ -2196,6 +2213,113 @@ function renderTimeline() {
             </div>
         `;
     }).join('');
+}
+
+let activeActivityEditTarget = null; // { dayNum, actIndex }
+let draftShoppingList = [];
+
+function openActivityDetailModal(dayNum, actIndex) {
+    const act = (appState.activitiesByDay?.[dayNum] || [])[actIndex];
+    if (!act) return;
+    activeActivityEditTarget = { dayNum, actIndex };
+    draftShoppingList = Array.isArray(act.shoppingList)
+        ? act.shoppingList.map(it => ({ text: String(it?.text || ''), done: Boolean(it?.done) })).filter(it => it.text)
+        : [];
+
+    const subEl = document.getElementById('act-modal-subtitle');
+    if (subEl) subEl.textContent = `Day ${dayNum}（${getDateLabelForDay(dayNum)}）第 ${actIndex + 1} 站`;
+
+    const titleIn = document.getElementById('act-edit-title');
+    const tagSel = document.getElementById('act-edit-tag');
+    const durIn = document.getElementById('act-edit-duration');
+    const foodIn = document.getElementById('act-edit-food-notes');
+    const noticeIn = document.getElementById('act-edit-notice-notes');
+    const noteIn = document.getElementById('act-edit-note');
+
+    if (titleIn) titleIn.value = act.title || '';
+    if (tagSel) {
+        const tagVal = act.tag || '經典景點';
+        if (!Array.from(tagSel.options).some(o => o.value === tagVal)) {
+            const opt = document.createElement('option');
+            opt.value = tagVal;
+            opt.textContent = tagVal;
+            tagSel.appendChild(opt);
+        }
+        tagSel.value = tagVal;
+    }
+    if (durIn) durIn.value = Number(act.duration || 90);
+    if (foodIn) foodIn.value = act.foodNotes || '';
+    if (noticeIn) noticeIn.value = act.noticeNotes || '';
+    if (noteIn) noteIn.value = act.note || '';
+
+    renderActivityShoppingList();
+    document.getElementById('activity-detail-modal')?.classList.remove('hidden');
+}
+
+function closeActivityDetailModal() {
+    document.getElementById('activity-detail-modal')?.classList.add('hidden');
+    activeActivityEditTarget = null;
+    draftShoppingList = [];
+}
+
+function renderActivityShoppingList() {
+    const listEl = document.getElementById('act-shopping-list');
+    const badgeEl = document.getElementById('act-shopping-count-badge');
+    const doneCount = draftShoppingList.filter(it => it.done).length;
+    if (badgeEl) badgeEl.textContent = `${doneCount} / ${draftShoppingList.length} 已買`;
+    if (!listEl) return;
+
+    listEl.innerHTML = draftShoppingList.length
+        ? draftShoppingList.map((it, idx) => `
+            <div class="flex items-center justify-between gap-2 bg-white px-3 py-1.5 rounded-lg border border-stone-200 text-xs">
+                <label class="flex items-center gap-2 cursor-pointer flex-1">
+                    <input type="checkbox" ${it.done ? 'checked' : ''} onchange="toggleActivityShoppingItem(${idx})" class="w-4 h-4 rounded text-vermilion">
+                    <span class="${it.done ? 'line-through text-stone-400' : 'text-sumi font-medium'}">${escapeExpenseHtml(it.text)}</span>
+                </label>
+                <button type="button" onclick="removeActivityShoppingItem(${idx})" class="text-stone-400 hover:text-vermilion font-bold cursor-pointer">✕</button>
+            </div>
+        `).join('')
+        : '<div class="text-xs text-stone-400 py-3 text-center bg-washi rounded-xl border border-[#E5DEC9]">尚無購買清單項目，可於下方輸入商品加入。</div>';
+}
+
+function addActivityShoppingItem() {
+    const input = document.getElementById('act-new-shopping-item');
+    const val = (input?.value || '').trim();
+    if (!val) return;
+    draftShoppingList.push({ text: val, done: false });
+    if (input) input.value = '';
+    renderActivityShoppingList();
+}
+
+function toggleActivityShoppingItem(itemIdx) {
+    if (!draftShoppingList[itemIdx]) return;
+    draftShoppingList[itemIdx].done = !draftShoppingList[itemIdx].done;
+    renderActivityShoppingList();
+}
+
+function removeActivityShoppingItem(itemIdx) {
+    draftShoppingList.splice(itemIdx, 1);
+    renderActivityShoppingList();
+}
+
+function saveActivityDetailModal() {
+    if (!activeActivityEditTarget) return;
+    const { dayNum, actIndex } = activeActivityEditTarget;
+    const act = (appState.activitiesByDay?.[dayNum] || [])[actIndex];
+    if (!act) return;
+
+    const newTitle = (document.getElementById('act-edit-title')?.value || '').trim();
+    if (newTitle) act.title = newTitle;
+    act.tag = document.getElementById('act-edit-tag')?.value || act.tag || '經典景點';
+    act.duration = Math.max(15, Number(document.getElementById('act-edit-duration')?.value || act.duration || 90));
+    act.foodNotes = (document.getElementById('act-edit-food-notes')?.value || '').trim();
+    act.noticeNotes = (document.getElementById('act-edit-notice-notes')?.value || '').trim();
+    act.note = (document.getElementById('act-edit-note')?.value || '').trim();
+    act.shoppingList = draftShoppingList.map(it => ({ text: it.text, done: Boolean(it.done) }));
+
+    closeActivityDetailModal();
+    saveState();
+    renderAll();
 }
 
 function addRecommendedFromCard(idx) {

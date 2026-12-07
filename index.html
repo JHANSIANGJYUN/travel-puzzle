@@ -55,7 +55,7 @@
                 <div>
                     <div class="flex items-center flex-wrap gap-1.5">
                         <h1 onclick="goToTripsHub()" class="font-serif text-base sm:text-lg font-bold text-indigoJp tracking-wide cursor-pointer hover:text-vermilion transition-colors">旅遊拼圖 Travel Puzzle</h1>
-                        <span id="app-version-badge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-indigoJp/10 text-indigoJp">v2.18</span>
+                        <span id="app-version-badge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-indigoJp/10 text-indigoJp">v2.19</span>
                         <span id="cloud-db-version-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EFE9DC] text-stone-600">🌐 讀取 db.json 中</span>
                         <span id="auto-save-status" class="text-[11px] text-stone-500 font-medium">☁️ 已自動儲存</span>
                     </div>
@@ -802,6 +802,78 @@
             <div class="flex justify-end gap-2 pt-1">
                 <button type="button" id="confirm-delete-cancel-btn" onclick="closeDeleteConfirmModal()" class="px-4 py-2 rounded-xl border border-stone-300 text-xs font-bold text-stone-600 hover:bg-stone-100 cursor-pointer">取消</button>
                 <button type="button" id="confirm-delete-ok-btn" onclick="confirmDeleteExpenseAction()" class="px-4 py-2 rounded-xl bg-vermilion hover:bg-vermilion/90 text-white text-xs font-bold cursor-pointer">🗑️ 確定刪除</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 行程項目筆記與清單編輯彈窗 -->
+    <div id="activity-detail-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-[#FCF9F2] rounded-2xl max-w-2xl w-full p-5 space-y-4 shadow-xl border border-[#DFD7C5] max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-[#EAE3D2] pb-2.5">
+                <div>
+                    <h3 class="font-serif font-bold text-base text-indigoJp">📝 行程項目筆記・購買清單與必點美食</h3>
+                    <p id="act-modal-subtitle" class="text-[11px] text-stone-500 mt-0.5"></p>
+                </div>
+                <button type="button" onclick="closeActivityDetailModal()" class="text-stone-400 hover:text-sumi text-lg font-bold cursor-pointer">✕</button>
+            </div>
+
+            <!-- 基本資訊 -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 text-xs bg-washi p-3 rounded-xl border border-[#E5DEC9]">
+                <div class="sm:col-span-6">
+                    <label for="act-edit-title" class="block text-[11px] font-bold text-stone-600 mb-1">📍 景點／項目名稱</label>
+                    <input type="text" id="act-edit-title" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-1.5 text-xs font-bold text-indigoJp">
+                </div>
+                <div class="sm:col-span-3">
+                    <label for="act-edit-tag" class="block text-[11px] font-bold text-stone-600 mb-1">🏷️ 分類標籤</label>
+                    <select id="act-edit-tag" class="w-full bg-white border border-stone-300 rounded-xl px-2.5 py-1.5 text-xs font-bold text-sumi">
+                        <option value="經典景點">經典景點</option>
+                        <option value="美食逛街">美食逛街</option>
+                        <option value="光影花火">光影花火</option>
+                        <option value="傳統祭典">傳統祭典</option>
+                        <option value="購物血拚">購物血拚</option>
+                        <option value="自訂行程">自訂行程</option>
+                    </select>
+                </div>
+                <div class="sm:col-span-3">
+                    <label for="act-edit-duration" class="block text-[11px] font-bold text-stone-600 mb-1">⏱️ 停留（分）</label>
+                    <input type="number" id="act-edit-duration" min="15" step="15" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-1.5 text-xs font-mono font-bold text-indigoJp text-center">
+                </div>
+            </div>
+
+            <!-- 購買清單 -->
+            <div class="space-y-2 text-xs">
+                <div class="flex items-center justify-between">
+                    <span class="font-bold text-indigoJp">🛍️ 購買清單（可勾選已買進度）</span>
+                    <span id="act-shopping-count-badge" class="text-[11px] font-mono font-bold text-vermilion">0 / 0 已買</span>
+                </div>
+                <div id="act-shopping-list" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
+                <div class="flex gap-2">
+                    <input type="text" id="act-new-shopping-item" placeholder="新增想買的商品（如：合利他命、抹茶餅乾、伴手禮）" onkeydown="if(event.key==='Enter'){event.preventDefault();addActivityShoppingItem();}" class="flex-1 bg-white border border-stone-300 rounded-xl px-3 py-1.5 text-xs">
+                    <button type="button" onclick="addActivityShoppingItem()" class="bg-indigoJp hover:bg-vermilion text-white font-bold px-3 py-1.5 rounded-xl cursor-pointer shrink-0">＋ 加入清單</button>
+                </div>
+            </div>
+
+            <!-- 必點美食 & 注意事項 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div>
+                    <label for="act-edit-food-notes" class="block font-bold text-indigoJp mb-1">🍽️ 可以點什麼好吃的／推薦菜單</label>
+                    <textarea id="act-edit-food-notes" rows="4" placeholder="例如：濃厚豚骨拉麵加半熟蛋、章魚燒原味、抹茶聖代..." class="w-full bg-white border border-stone-300 rounded-xl p-2.5 text-xs leading-relaxed"></textarea>
+                </div>
+                <div>
+                    <label for="act-edit-notice-notes" class="block font-bold text-indigoJp mb-1">⚠️ 注意事項／預約與貼心提醒</label>
+                    <textarea id="act-edit-notice-notes" rows="4" placeholder="例如：週三公休、記得帶護照辦理退稅、需提前 15 分鐘報到..." class="w-full bg-white border border-stone-300 rounded-xl p-2.5 text-xs leading-relaxed"></textarea>
+                </div>
+            </div>
+
+            <!-- 一般備註 -->
+            <div class="text-xs">
+                <label for="act-edit-note" class="block font-bold text-stone-600 mb-1">📌 一般備註</label>
+                <input type="text" id="act-edit-note" placeholder="簡短行程備註（顯示於時間軸卡片）" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-1.5 text-xs">
+            </div>
+
+            <div class="flex justify-end gap-2 pt-2 border-t border-[#EAE3D2]">
+                <button type="button" onclick="closeActivityDetailModal()" class="px-4 py-2 rounded-xl border border-stone-300 text-xs font-bold text-stone-600 hover:bg-stone-100 cursor-pointer">取消</button>
+                <button type="button" id="act-save-detail-btn" onclick="saveActivityDetailModal()" class="px-5 py-2 rounded-xl bg-vermilion hover:bg-indigoJp text-white text-xs font-bold cursor-pointer">💾 儲存項目內容</button>
             </div>
         </div>
     </div>
