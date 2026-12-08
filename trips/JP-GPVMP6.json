@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T05:38:03.062Z",
+  "updatedAt": "2026-12-08T05:42:06.546Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -39,7 +39,7 @@
     "jrPassId2": "jr-kansai-wide-5",
     "jrPassStartDay2": 4,
     "activeDay": 2,
-    "timelineViewMode": "overview",
+    "timelineViewMode": "single",
     "sectionTwoTab": "itinerary",
     "jrPassCostOverrideJpy": 5089,
     "dayStartTimes": {
@@ -115,13 +115,6 @@
               "done": false
             }
           ]
-        },
-        {
-          "id": "act-1796651449267",
-          "title": "LUCUA1100",
-          "tag": "美食逛街",
-          "duration": 60,
-          "note": ""
         },
         {
           "id": "act-1795233992814-ra0v",
@@ -1818,6 +1811,14 @@
       }
     },
     "trashBin": [
+      {
+        "id": "act-1796651449267",
+        "title": "LUCUA1100",
+        "tag": "美食逛街",
+        "duration": 60,
+        "note": "",
+        "originalDay": 2
+      },
       {
         "id": "act-1796654822614",
         "title": "東橫INN 新大阪東口",
