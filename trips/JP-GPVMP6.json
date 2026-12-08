@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T05:42:06.546Z",
+  "updatedAt": "2026-12-08T13:40:56.978Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -40,7 +40,7 @@
     "jrPassStartDay2": 4,
     "activeDay": 2,
     "timelineViewMode": "single",
-    "sectionTwoTab": "itinerary",
+    "sectionTwoTab": "expense",
     "jrPassCostOverrideJpy": 5089,
     "dayStartTimes": {
       "1": "20:15",
@@ -1808,6 +1808,13 @@
         "detailText": "地鐵一班車直達加兩端步行約 65 分（若改搭 JR 轉乘約需 73 分）",
         "fareText": "原價車資 ¥290（地鐵需自付／若改搭 JR 轉乘可用 PASS）",
         "ts": 1796655728571
+      },
+      "TRANSIT_JR|東橫INN 大阪難波西|天王寺MIO": {
+        "minutes": 42,
+        "modeBadge": "🚇 地鐵御堂筋線直達最快（亦可搭 JR 轉乘）",
+        "detailText": "地鐵一班車直達加兩端步行約 42 分（若改搭 JR 轉乘約需 50 分）",
+        "fareText": "原價車資 ¥290（地鐵需自付／若改搭 JR 轉乘可用 PASS）",
+        "ts": 1796736353061
       }
     },
     "trashBin": [
@@ -1920,6 +1927,14 @@
         "payer": "旅伴 1",
         "currency": "JPY",
         "amount": 7372
+      },
+      {
+        "id": "fx-1796736417111",
+        "type": "機票費用",
+        "item": "回程行李",
+        "payer": "旅伴 1",
+        "currency": "JPY",
+        "amount": 6239
       }
     ],
     "expensesByDay": {
