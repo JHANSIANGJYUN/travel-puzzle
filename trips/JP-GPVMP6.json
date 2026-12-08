@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T15:21:23.578Z",
+  "updatedAt": "2026-12-08T03:00:47.526Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -39,7 +39,7 @@
     "jrPassId2": "jr-kansai-wide-5",
     "jrPassStartDay2": 4,
     "activeDay": 2,
-    "timelineViewMode": "overview",
+    "timelineViewMode": "single",
     "sectionTwoTab": "itinerary",
     "jrPassCostOverrideJpy": 5089,
     "dayStartTimes": {
@@ -112,13 +112,6 @@
           ]
         },
         {
-          "id": "act-1796651449267",
-          "title": "LUCUA1100",
-          "tag": "美食逛街",
-          "duration": 60,
-          "note": ""
-        },
-        {
           "id": "act-1795095463998-2cik",
           "title": "天王寺MIO",
           "type": "購物散策",
@@ -134,6 +127,13 @@
               "done": false
             }
           ]
+        },
+        {
+          "id": "act-1796651449267",
+          "title": "LUCUA1100",
+          "tag": "美食逛街",
+          "duration": 60,
+          "note": ""
         },
         {
           "id": "act-1795233992814-ra0v",
@@ -300,7 +300,11 @@
       "2|清修庵 嵐山店|Takara Sushi": 5,
       "2|Takara Sushi|立誠ひろば": 30,
       "2|清修庵 嵐山店|立誠ひろば": 41,
-      "2|Bic Camera 難波店|東橫INN 大阪難波西": 13
+      "2|Bic Camera 難波店|東橫INN 大阪難波西": 13,
+      "2|東橫INN 大阪難波西|Bic Camera 難波店": 13,
+      "2|Bic Camera 難波店|LUCUA1100": 20,
+      "2|Bic Camera 難波店|天王寺MIO": 16,
+      "2|天王寺MIO|LUCUA1100": 25
     },
     "routeCache": {
       "TRANSIT|道頓堀一蘭拉麵|道頓堀＆心齋橋晚餐逛街（固力果跑跑人）": {
