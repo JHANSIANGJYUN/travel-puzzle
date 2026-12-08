@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T12:40:01.506Z",
+  "updatedAt": "2026-12-08T13:41:42.628Z",
   "syncCode": "JP-YQGL7S",
   "appState": {
     "tripCode": "JP-YQGL7S",
@@ -176,6 +176,14 @@
         "payer": "旅伴 1",
         "currency": "TWD",
         "amount": 0
+      },
+      {
+        "id": "fx-1796737275427",
+        "type": "機票費用",
+        "item": "去程行李+餐食",
+        "payer": "旅伴 1",
+        "currency": "JPY",
+        "amount": 6239
       }
     ],
     "expensesByDay": {
