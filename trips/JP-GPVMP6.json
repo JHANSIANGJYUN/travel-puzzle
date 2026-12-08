@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T03:35:45.667Z",
+  "updatedAt": "2026-12-08T03:48:26.754Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -38,7 +38,7 @@
     "useSecondJrPass": false,
     "jrPassId2": "jr-kansai-wide-5",
     "jrPassStartDay2": 4,
-    "activeDay": 4,
+    "activeDay": 1,
     "timelineViewMode": "single",
     "sectionTwoTab": "itinerary",
     "jrPassCostOverrideJpy": 5089,
@@ -84,33 +84,21 @@
           "note": ""
         },
         {
+          "id": "act-1796701638409",
+          "title": "Round One 運動遊樂場 ラウンドワンスタジアム 千日前店",
+          "tag": "美食逛街",
+          "duration": 60,
+          "note": ""
+        },
+        {
           "id": "act-1795262834618",
           "title": "道頓堀＆心齋橋晚餐逛街（固力果跑跑人）",
           "tag": "美食逛街",
-          "duration": 120,
+          "duration": 60,
           "note": "章魚燒、大阪燒、串炸與藥妝採買集中地，越夜越熱鬧。"
         }
       ],
       "2": [
-        {
-          "id": "act-1796655528633",
-          "title": "Bic Camera 難波店",
-          "tag": "美食逛街",
-          "duration": 60,
-          "note": "",
-          "foodNotes": "",
-          "noticeNotes": "",
-          "shoppingList": [
-            {
-              "text": "Sun-Star「秘密上鎖珠寶文具盒（ひみつのラブリーボックス）",
-              "done": false
-            },
-            {
-              "text": "塔麻可吉（Tamagotchi）",
-              "done": false
-            }
-          ]
-        },
         {
           "id": "act-1795095463998-2cik",
           "title": "天王寺MIO",
@@ -165,6 +153,25 @@
           "duration": 120,
           "isIndoor": false,
           "note": "搭乘空中纜車俯瞰神戶港景與溫室花房"
+        },
+        {
+          "id": "act-1796655528633",
+          "title": "Bic Camera 難波店",
+          "tag": "美食逛街",
+          "duration": 60,
+          "note": "",
+          "foodNotes": "",
+          "noticeNotes": "",
+          "shoppingList": [
+            {
+              "text": "Sun-Star「秘密上鎖珠寶文具盒（ひみつのラブリーボックス）",
+              "done": false
+            },
+            {
+              "text": "塔麻可吉（Tamagotchi）",
+              "done": false
+            }
+          ]
         }
       ],
       "3": [
@@ -305,7 +312,10 @@
       "2|Bic Camera 難波店|LUCUA1100": 20,
       "2|Bic Camera 難波店|天王寺MIO": 16,
       "2|天王寺MIO|LUCUA1100": 25,
-      "4|大鳥大社|Aburiya Abeno LUCIAS": 31
+      "4|大鳥大社|Aburiya Abeno LUCIAS": 31,
+      "1|道頓堀一蘭拉麵|Round One 運動遊樂場 ラウンドワンスタジアム 千日前店": 1,
+      "1|Round One 運動遊樂場 ラウンドワンスタジアム 千日前店|道頓堀＆心齋橋晚餐逛街（固力果跑跑人）": 5,
+      "1|關西國際機場 (KIX)|遠東悅樂大阪難波南酒店": 50
     },
     "routeCache": {
       "TRANSIT|道頓堀一蘭拉麵|道頓堀＆心齋橋晚餐逛街（固力果跑跑人）": {
