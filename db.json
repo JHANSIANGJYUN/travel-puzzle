@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T09:45:55+09:00",
+  "updatedAt": "2026-12-08T15:18:02+09:00",
   "jrPasses": [
     {
       "id": "jr-kansai-mini-3",
@@ -303,11 +303,11 @@
     },
     "IT210": {
       "airline": "台灣虎航 Tigerair Taiwan",
-      "airport": "關西國際機場 (KIX)",
-      "terminal": "T1",
-      "time": "06:40",
+      "airport": "成田國際機場 (NRT)",
+      "terminal": "T2",
+      "time": "06:50",
       "aircraft": "A320neo",
-      "region": "kansai"
+      "region": "kanto"
     },
     "IT211": {
       "airline": "台灣虎航 Tigerair",
@@ -353,7 +353,7 @@
       "airline": "星宇航空 STARLUX",
       "airport": "關西國際機場 (KIX)",
       "terminal": "T1",
-      "time": "09:25",
+      "time": "09:15",
       "aircraft": "A330neo",
       "region": "kansai"
     },
@@ -370,7 +370,7 @@
       "airport": "關西國際機場 (KIX)",
       "terminal": "T1",
       "time": "08:30",
-      "aircraft": "B787-10",
+      "aircraft": "787-10",
       "region": "kansai"
     },
     "BR131": {
@@ -481,8 +481,8 @@
       "airline": "台灣虎航 Tigerair Taiwan",
       "airport": "那霸機場 (OKA)",
       "terminal": "國際航廈",
-      "time": "06:50",
-      "aircraft": "A320neo",
+      "time": "06:35",
+      "aircraft": "A320",
       "region": "okinawa"
     },
     "IT231": {
@@ -494,7 +494,7 @@
       "region": "kyushu"
     },
     "D7378": {
-      "airline": "全亞洲航空 AirAsia X",
+      "airline": "亞洲航空 AirAsia X",
       "airport": "關西國際機場 (KIX)",
       "terminal": "T1",
       "time": "15:50",
@@ -673,7 +673,7 @@
       "airline": "中華航空 China Airlines",
       "airport": "成田國際機場 (NRT)",
       "terminal": "T2",
-      "time": "09:30",
+      "time": "08:55",
       "aircraft": "A350-900",
       "region": "kanto"
     },
@@ -738,7 +738,7 @@
       "airport": "新千歲機場 (CTS)",
       "terminal": "國際航廈",
       "time": "09:30",
-      "aircraft": "B777-300ER",
+      "aircraft": "777-300ER",
       "region": "hokkaido"
     },
     "BR115": {
@@ -1180,6 +1180,14 @@
       "time": "15:20",
       "aircraft": "A320neo",
       "region": "kanto"
+    },
+    "MM22": {
+      "airline": "樂桃航空 Peach Aviation",
+      "airport": "關西國際機場 (KIX)",
+      "terminal": "T2",
+      "time": "09:15",
+      "aircraft": "A320neo",
+      "region": "kansai"
     }
   },
   "events": [
