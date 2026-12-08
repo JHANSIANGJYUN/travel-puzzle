@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T04:50:06.682Z",
+  "updatedAt": "2026-12-08T05:00:24.552Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -38,7 +38,7 @@
     "useSecondJrPass": false,
     "jrPassId2": "jr-kansai-wide-5",
     "jrPassStartDay2": 4,
-    "activeDay": 4,
+    "activeDay": 2,
     "timelineViewMode": "single",
     "sectionTwoTab": "itinerary",
     "jrPassCostOverrideJpy": 5089,
@@ -46,7 +46,7 @@
       "1": "20:15",
       "2": "09:00",
       "3": "09:00",
-      "4": "09:00",
+      "4": "08:30",
       "5": "09:30",
       "6": "09:30",
       "7": "09:30",
@@ -224,7 +224,15 @@
           "title": "京都AEON",
           "tag": "美食逛街",
           "duration": 60,
-          "note": ""
+          "note": "",
+          "foodNotes": "",
+          "noticeNotes": "",
+          "shoppingList": [
+            {
+              "text": "Daiso",
+              "done": false
+            }
+          ]
         }
       ],
       "4": [
@@ -267,12 +275,7 @@
           "tag": "經典景點",
           "foodNotes": "",
           "noticeNotes": "",
-          "shoppingList": [
-            {
-              "text": "Daiso",
-              "done": false
-            }
-          ]
+          "shoppingList": []
         },
         {
           "id": "act-1795095428598-8j0o",
@@ -318,7 +321,8 @@
       "1|道頓堀一蘭拉麵|Round One 運動遊樂場 ラウンドワンスタジアム 千日前店": 1,
       "1|Round One 運動遊樂場 ラウンドワンスタジアム 千日前店|道頓堀＆心齋橋晚餐逛街（固力果跑跑人）": 5,
       "1|關西國際機場 (KIX)|遠東悅樂大阪難波南酒店": 50,
-      "2|遊びトレジャー本店|藍瓶咖啡 神戶阪急店": 8
+      "2|遊びトレジャー本店|藍瓶咖啡 神戶阪急店": 8,
+      "4|大鳥大社|天王寺MIO": 27
     },
     "routeCache": {
       "TRANSIT|道頓堀一蘭拉麵|道頓堀＆心齋橋晚餐逛街（固力果跑跑人）": {
