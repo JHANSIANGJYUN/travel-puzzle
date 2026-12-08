@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T03:48:26.754Z",
+  "updatedAt": "2026-12-08T04:50:06.682Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -38,7 +38,7 @@
     "useSecondJrPass": false,
     "jrPassId2": "jr-kansai-wide-5",
     "jrPassStartDay2": 4,
-    "activeDay": 1,
+    "activeDay": 4,
     "timelineViewMode": "single",
     "sectionTwoTab": "itinerary",
     "jrPassCostOverrideJpy": 5089,
@@ -263,14 +263,16 @@
           "type": "購物散策",
           "duration": 60,
           "isIndoor": true,
-          "note": ""
-        },
-        {
-          "id": "act-1796654822614",
-          "title": "東橫INN 新大阪東口",
-          "tag": "美食逛街",
-          "duration": 30,
-          "note": ""
+          "note": "",
+          "tag": "經典景點",
+          "foodNotes": "",
+          "noticeNotes": "",
+          "shoppingList": [
+            {
+              "text": "Daiso",
+              "done": false
+            }
+          ]
         },
         {
           "id": "act-1795095428598-8j0o",
@@ -315,7 +317,8 @@
       "4|大鳥大社|Aburiya Abeno LUCIAS": 31,
       "1|道頓堀一蘭拉麵|Round One 運動遊樂場 ラウンドワンスタジアム 千日前店": 1,
       "1|Round One 運動遊樂場 ラウンドワンスタジアム 千日前店|道頓堀＆心齋橋晚餐逛街（固力果跑跑人）": 5,
-      "1|關西國際機場 (KIX)|遠東悅樂大阪難波南酒店": 50
+      "1|關西國際機場 (KIX)|遠東悅樂大阪難波南酒店": 50,
+      "2|遊びトレジャー本店|藍瓶咖啡 神戶阪急店": 8
     },
     "routeCache": {
       "TRANSIT|道頓堀一蘭拉麵|道頓堀＆心齋橋晚餐逛街（固力果跑跑人）": {
@@ -1811,6 +1814,14 @@
       }
     },
     "trashBin": [
+      {
+        "id": "act-1796654822614",
+        "title": "東橫INN 新大阪東口",
+        "tag": "美食逛街",
+        "duration": 30,
+        "note": "",
+        "originalDay": 4
+      },
       {
         "id": "act-1795262805916",
         "title": "神戶港塔＆美利堅公園海濱夜景",
