@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T13:41:56.241Z",
+  "updatedAt": "2026-12-08T14:53:23.687Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -100,10 +100,17 @@
       ],
       "2": [
         {
+          "id": "act-1796741152173",
+          "title": "客美多咖啡 難波CITY店",
+          "tag": "美食逛街",
+          "duration": 45,
+          "note": ""
+        },
+        {
           "id": "act-1795095463998-2cik",
           "title": "天王寺MIO",
           "type": "購物散策",
-          "duration": 60,
+          "duration": 15,
           "isIndoor": false,
           "note": "",
           "tag": "經典景點",
@@ -112,6 +119,10 @@
           "shoppingList": [
             {
               "text": "MUJI 襪子",
+              "done": false
+            },
+            {
+              "text": "GU,UNIQLO",
               "done": false
             }
           ]
@@ -143,7 +154,7 @@
           "id": "act-init-2",
           "title": "神戶布引香草園",
           "type": "經典景點",
-          "duration": 120,
+          "duration": 150,
           "isIndoor": false,
           "note": "搭乘空中纜車俯瞰神戶港景與溫室花房"
         },
@@ -1885,7 +1896,7 @@
       }
     ],
     "trashDrawerOpen": true,
-    "jpyRate": 0.2055,
+    "jpyRate": 0.2056,
     "fixedExpenses": [
       {
         "id": "fx-1795356811923",
@@ -1952,6 +1963,22 @@
           "category": "🚇 交通IC卡/計程車",
           "item": "osaka metro",
           "amountJpy": 1260
+        },
+        {
+          "id": "ex-1796741426134",
+          "category": "🎮 休閒娛樂",
+          "payer": "旅伴 1",
+          "item": "關西樂享1",
+          "amountJpy": 4277
+        }
+      ],
+      "3": [
+        {
+          "id": "ex-1796741471740",
+          "category": "🎮 休閒娛樂",
+          "payer": "旅伴 1",
+          "item": "關西樂享2",
+          "amountJpy": 4053
         }
       ]
     },
