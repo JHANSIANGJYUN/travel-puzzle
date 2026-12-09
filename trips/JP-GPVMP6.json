@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T14:53:23.687Z",
+  "updatedAt": "2026-12-09T01:06:52.184Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -38,9 +38,9 @@
     "useSecondJrPass": false,
     "jrPassId2": "jr-kansai-wide-5",
     "jrPassStartDay2": 4,
-    "activeDay": 2,
+    "activeDay": 3,
     "timelineViewMode": "single",
-    "sectionTwoTab": "expense",
+    "sectionTwoTab": "itinerary",
     "jrPassCostOverrideJpy": 5089,
     "dayStartTimes": {
       "1": "20:15",
@@ -68,12 +68,12 @@
     "dayHotels": {
       "1": "遠東悅樂大阪難波南酒店",
       "2": "東橫INN 大阪難波西",
-      "3": "東橫INN 新大阪東口"
+      "3": "東橫INN 大阪難波西"
     },
     "dropLuggageFirst": {
       "1": true,
       "2": true,
-      "3": true
+      "3": false
     },
     "activitiesByDay": {
       "1": [
@@ -128,18 +128,18 @@
           ]
         },
         {
-          "id": "act-1795233992814-ra0v",
-          "title": "Kinton Kōbe",
-          "type": "季節美食",
-          "duration": 60,
-          "isIndoor": false,
-          "note": ""
-        },
-        {
           "id": "act-1795231455992-12om",
           "title": "遊びトレジャー本店",
           "type": "經典景點",
           "duration": 45,
+          "isIndoor": false,
+          "note": ""
+        },
+        {
+          "id": "act-1795233992814-ra0v",
+          "title": "Kinton Kōbe",
+          "type": "季節美食",
+          "duration": 60,
           "isIndoor": false,
           "note": ""
         },
@@ -180,29 +180,15 @@
       ],
       "3": [
         {
-          "id": "act-1795442346157",
-          "title": "% ARABICA 京都嵐山店",
-          "tag": "美食逛街",
-          "duration": 15,
+          "id": "act-1796778315667",
+          "title": "大阪天滿宮",
+          "tag": "經典名勝",
+          "duration": 30,
           "note": ""
         },
         {
-          "id": "act-1795435778662",
-          "title": "嵐山",
-          "tag": "4★+ 搜尋",
-          "duration": 90,
-          "note": "有猴群棲息的優美景點，坐擁竹林和水景。"
-        },
-        {
-          "id": "act-1795442381094",
-          "title": "清修庵 嵐山店",
-          "tag": "美食逛街",
-          "duration": 60,
-          "note": ""
-        },
-        {
-          "id": "act-1795446408590",
-          "title": "立誠ひろば",
+          "id": "act-1796778346388",
+          "title": "天神橋筋商店街",
           "tag": "美食逛街",
           "duration": 60,
           "note": ""
@@ -326,7 +312,9 @@
       "1|Round One 運動遊樂場 ラウンドワンスタジアム 千日前店|道頓堀＆心齋橋晚餐逛街（固力果跑跑人）": 5,
       "1|關西國際機場 (KIX)|遠東悅樂大阪難波南酒店": 50,
       "2|遊びトレジャー本店|藍瓶咖啡 神戶阪急店": 8,
-      "4|大鳥大社|天王寺MIO": 27
+      "4|大鳥大社|天王寺MIO": 27,
+      "2|遊びトレジャー本店|Kinton Kōbe": 3,
+      "2|天王寺MIO|遊びトレジャー本店": 60
     },
     "routeCache": {
       "TRANSIT|道頓堀一蘭拉麵|道頓堀＆心齋橋晚餐逛街（固力果跑跑人）": {
@@ -1830,6 +1818,38 @@
     },
     "trashBin": [
       {
+        "id": "act-1795446408590",
+        "title": "立誠ひろば",
+        "tag": "美食逛街",
+        "duration": 60,
+        "note": "",
+        "originalDay": 3
+      },
+      {
+        "id": "act-1795442381094",
+        "title": "清修庵 嵐山店",
+        "tag": "美食逛街",
+        "duration": 60,
+        "note": "",
+        "originalDay": 3
+      },
+      {
+        "id": "act-1795435778662",
+        "title": "嵐山",
+        "tag": "4★+ 搜尋",
+        "duration": 90,
+        "note": "有猴群棲息的優美景點，坐擁竹林和水景。",
+        "originalDay": 3
+      },
+      {
+        "id": "act-1795442346157",
+        "title": "% ARABICA 京都嵐山店",
+        "tag": "美食逛街",
+        "duration": 15,
+        "note": "",
+        "originalDay": 3
+      },
+      {
         "id": "act-1796651449267",
         "title": "LUCUA1100",
         "tag": "美食逛街",
@@ -1933,7 +1953,7 @@
       {
         "id": "fx-hotel-day-3",
         "type": "住宿費用",
-        "item": "東橫INN 新大阪東口",
+        "item": "東橫INN 大阪難波西",
         "hotelDay": 3,
         "payer": "旅伴 1",
         "currency": "JPY",
