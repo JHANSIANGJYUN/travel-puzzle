@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T02:32:23.100Z",
+  "updatedAt": "2026-12-09T04:35:13.537Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -38,8 +38,8 @@
     "useSecondJrPass": false,
     "jrPassId2": "jr-kansai-wide-5",
     "jrPassStartDay2": 4,
-    "activeDay": 4,
-    "timelineViewMode": "overview",
+    "activeDay": 3,
+    "timelineViewMode": "single",
     "sectionTwoTab": "itinerary",
     "jrPassCostOverrideJpy": 5089,
     "dayStartTimes": {
@@ -183,14 +183,14 @@
           "id": "act-1795440812039",
           "title": "大鳥大社",
           "tag": "4★+ 搜尋",
-          "duration": 60,
+          "duration": 45,
           "note": "坐落在靜謐森林裡的宏偉神道教神社，內有大型木造鳥居和銅像。"
         },
         {
           "id": "act-1796654672501",
           "title": "天王寺MIO",
           "tag": "美食逛街",
-          "duration": 60,
+          "duration": 90,
           "note": ""
         },
         {
@@ -207,21 +207,6 @@
           "tag": "美食逛街",
           "duration": 90,
           "note": ""
-        },
-        {
-          "id": "act-1796782941408",
-          "title": "心齋橋parco",
-          "tag": "美食逛街",
-          "duration": 60,
-          "note": "",
-          "foodNotes": "",
-          "noticeNotes": "",
-          "shoppingList": [
-            {
-              "text": "Os drug",
-              "done": false
-            }
-          ]
         },
         {
           "id": "act-1795446346791",
@@ -269,6 +254,21 @@
           "tag": "美食逛街",
           "duration": 60,
           "note": ""
+        },
+        {
+          "id": "act-1796782941408",
+          "title": "心齋橋parco",
+          "tag": "美食逛街",
+          "duration": 60,
+          "note": "",
+          "foodNotes": "",
+          "noticeNotes": "",
+          "shoppingList": [
+            {
+              "text": "Os drug",
+              "done": false
+            }
+          ]
         },
         {
           "id": "act-1796782917853",
