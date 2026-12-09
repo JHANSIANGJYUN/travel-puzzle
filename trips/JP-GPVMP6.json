@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T02:19:10.200Z",
+  "updatedAt": "2026-12-09T02:24:45.223Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -201,15 +201,6 @@
           "note": ""
         },
         {
-          "id": "act-1795237470927-fn76",
-          "title": "京都車站大樓冬季點燈・大階段光之階梯",
-          "type": "經典景點",
-          "duration": 30,
-          "isIndoor": false,
-          "note": "京都市下京區（JR京都車站中央口大階段）",
-          "imageUrl": ""
-        },
-        {
           "id": "act-1796132712125",
           "title": "京都AEON",
           "tag": "美食逛街",
@@ -223,6 +214,29 @@
               "done": false
             }
           ]
+        },
+        {
+          "id": "act-1795237470927-fn76",
+          "title": "京都車站大樓冬季點燈・大階段光之階梯",
+          "type": "經典景點",
+          "duration": 30,
+          "isIndoor": false,
+          "note": "京都市下京區（JR京都車站中央口大階段）",
+          "imageUrl": ""
+        },
+        {
+          "id": "act-1796782917853",
+          "title": "Lucua 1100",
+          "tag": "美食逛街",
+          "duration": 60,
+          "note": ""
+        },
+        {
+          "id": "act-1796782941408",
+          "title": "心齋橋parco",
+          "tag": "美食逛街",
+          "duration": 60,
+          "note": ""
         }
       ],
       "4": [
@@ -252,26 +266,6 @@
           "title": "Harukas300展望台",
           "type": "經典景點",
           "duration": 60,
-          "isIndoor": false,
-          "note": ""
-        },
-        {
-          "id": "act-1795094560212-k57r",
-          "title": "阿倍野 Q's Mall",
-          "type": "購物散策",
-          "duration": 60,
-          "isIndoor": true,
-          "note": "",
-          "tag": "經典景點",
-          "foodNotes": "",
-          "noticeNotes": "",
-          "shoppingList": []
-        },
-        {
-          "id": "act-1795095428598-8j0o",
-          "title": "通天閣",
-          "type": "經典景點",
-          "duration": 30,
           "isIndoor": false,
           "note": ""
         }
@@ -1817,6 +1811,28 @@
       }
     },
     "trashBin": [
+      {
+        "id": "act-1795094560212-k57r",
+        "title": "阿倍野 Q's Mall",
+        "type": "購物散策",
+        "duration": 60,
+        "isIndoor": true,
+        "note": "",
+        "tag": "經典景點",
+        "foodNotes": "",
+        "noticeNotes": "",
+        "shoppingList": [],
+        "originalDay": 4
+      },
+      {
+        "id": "act-1795095428598-8j0o",
+        "title": "通天閣",
+        "type": "經典景點",
+        "duration": 30,
+        "isIndoor": false,
+        "note": "",
+        "originalDay": 4
+      },
       {
         "id": "act-1795446408590",
         "title": "立誠ひろば",
