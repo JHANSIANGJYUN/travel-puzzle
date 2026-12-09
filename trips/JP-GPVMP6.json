@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T01:06:52.184Z",
+  "updatedAt": "2026-12-09T02:19:10.200Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -38,14 +38,14 @@
     "useSecondJrPass": false,
     "jrPassId2": "jr-kansai-wide-5",
     "jrPassStartDay2": 4,
-    "activeDay": 3,
+    "activeDay": 4,
     "timelineViewMode": "single",
     "sectionTwoTab": "itinerary",
     "jrPassCostOverrideJpy": 5089,
     "dayStartTimes": {
       "1": "20:15",
-      "2": "09:00",
-      "3": "09:00",
+      "2": "08:30",
+      "3": "08:30",
       "4": "08:30",
       "5": "09:30",
       "6": "09:30",
