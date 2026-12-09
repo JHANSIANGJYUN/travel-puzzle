@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T04:36:59.289Z",
+  "updatedAt": "2026-12-09T04:41:52.281Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -39,7 +39,7 @@
     "jrPassId2": "jr-kansai-wide-5",
     "jrPassStartDay2": 4,
     "activeDay": 3,
-    "timelineViewMode": "single",
+    "timelineViewMode": "overview",
     "sectionTwoTab": "itinerary",
     "jrPassCostOverrideJpy": 5089,
     "dayStartTimes": {
@@ -209,6 +209,21 @@
           "note": ""
         },
         {
+          "id": "act-1796782941408",
+          "title": "心齋橋parco",
+          "tag": "美食逛街",
+          "duration": 60,
+          "note": "",
+          "foodNotes": "",
+          "noticeNotes": "",
+          "shoppingList": [
+            {
+              "text": "Os drug",
+              "done": false
+            }
+          ]
+        },
+        {
           "id": "act-1795446346791",
           "title": "Grill Capital 東洋亭 JR京都伊勢丹店",
           "tag": "美食逛街",
@@ -254,21 +269,6 @@
           "tag": "美食逛街",
           "duration": 60,
           "note": ""
-        },
-        {
-          "id": "act-1796782941408",
-          "title": "心齋橋parco",
-          "tag": "美食逛街",
-          "duration": 60,
-          "note": "",
-          "foodNotes": "",
-          "noticeNotes": "",
-          "shoppingList": [
-            {
-              "text": "Os drug",
-              "done": false
-            }
-          ]
         },
         {
           "id": "act-1796782917853",
