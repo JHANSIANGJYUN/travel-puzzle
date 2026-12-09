@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T04:41:52.281Z",
+  "updatedAt": "2026-12-09T14:05:30.828Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -38,8 +38,8 @@
     "useSecondJrPass": false,
     "jrPassId2": "jr-kansai-wide-5",
     "jrPassStartDay2": 4,
-    "activeDay": 3,
-    "timelineViewMode": "overview",
+    "activeDay": 2,
+    "timelineViewMode": "single",
     "sectionTwoTab": "itinerary",
     "jrPassCostOverrideJpy": 5089,
     "dayStartTimes": {
@@ -123,6 +123,10 @@
             },
             {
               "text": "GU,UNIQLO",
+              "done": false
+            },
+            {
+              "text": "星巴克 豆子",
               "done": false
             }
           ]
@@ -271,9 +275,16 @@
           "note": ""
         },
         {
-          "id": "act-1796782917853",
-          "title": "Lucua 1100",
-          "tag": "美食逛街",
+          "id": "act-1796822235119",
+          "title": "新世界本通商店街",
+          "tag": "經典名勝",
+          "duration": 60,
+          "note": ""
+        },
+        {
+          "id": "act-1796822242495",
+          "title": "通天閣",
+          "tag": "經典名勝",
           "duration": 60,
           "note": ""
         }
@@ -316,7 +327,10 @@
       "2|遊びトレジャー本店|藍瓶咖啡 神戶阪急店": 8,
       "4|大鳥大社|天王寺MIO": 27,
       "2|遊びトレジャー本店|Kinton Kōbe": 3,
-      "2|天王寺MIO|遊びトレジャー本店": 60
+      "2|天王寺MIO|遊びトレジャー本店": 60,
+      "2|Kinton Kōbe|藍瓶咖啡 神戶阪急店": 5,
+      "2|藍瓶咖啡 神戶阪急店|神戶布引香草園": 20,
+      "2|客美多咖啡 難波CITY店|天王寺MIO": 17
     },
     "routeCache": {
       "TRANSIT|道頓堀一蘭拉麵|道頓堀＆心齋橋晚餐逛街（固力果跑跑人）": {
@@ -1816,9 +1830,45 @@
         "detailText": "地鐵一班車直達加兩端步行約 42 分（若改搭 JR 轉乘約需 50 分）",
         "fareText": "原價車資 ¥290（地鐵需自付／若改搭 JR 轉乘可用 PASS）",
         "ts": 1796736353061
+      },
+      "TRANSIT_JR|東橫INN 大阪難波西|大鳥大社": {
+        "minutes": 43,
+        "modeBadge": "🚇 地鐵御堂筋線直達最快（亦可搭 JR 轉乘）",
+        "detailText": "地鐵一班車直達加兩端步行約 43 分（若改搭 JR 轉乘約需 51 分）",
+        "fareText": "原價車資 ¥290（地鐵需自付／若改搭 JR 轉乘可用 PASS）",
+        "ts": 1796817305785
+      },
+      "TRANSIT_JR|大鳥大社|Harukas300展望台": {
+        "minutes": 46,
+        "modeBadge": "🚄 JR 新快速／特急直達（約 17 km）",
+        "detailText": "搭乘 JR 幹線列車含兩端步行轉乘約 46 分",
+        "fareText": "原價車資 ¥520（持 JR PASS 可全額折抵）",
+        "ts": 1796817305828
+      },
+      "TRANSIT_JR|天王寺MIO|遊びトレジャー本店": {
+        "minutes": 62,
+        "modeBadge": "🚄 JR 新快速／特急直達（約 38 km）",
+        "detailText": "搭乘 JR 幹線列車含兩端步行轉乘約 62 分",
+        "fareText": "原價車資 ¥870（持 JR PASS 可全額折抵）",
+        "ts": 1796817436859
+      },
+      "TRANSIT_JR|遊びトレジャー本店|Kinton Kōbe": {
+        "minutes": 4,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 4 分（距離約 0.1 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1796817436872
       }
     },
     "trashBin": [
+      {
+        "id": "act-1796782917853",
+        "title": "Lucua 1100",
+        "tag": "美食逛街",
+        "duration": 60,
+        "note": "",
+        "originalDay": 4
+      },
       {
         "id": "act-1795446538178",
         "title": "Aburiya Abeno LUCIAS",
