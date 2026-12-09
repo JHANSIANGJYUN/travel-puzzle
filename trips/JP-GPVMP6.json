@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T14:05:30.828Z",
+  "updatedAt": "2026-12-09T14:06:19.262Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -38,7 +38,7 @@
     "useSecondJrPass": false,
     "jrPassId2": "jr-kansai-wide-5",
     "jrPassStartDay2": 4,
-    "activeDay": 2,
+    "activeDay": 3,
     "timelineViewMode": "single",
     "sectionTwoTab": "itinerary",
     "jrPassCostOverrideJpy": 5089,
@@ -214,15 +214,19 @@
         },
         {
           "id": "act-1796782941408",
-          "title": "心齋橋parco",
+          "title": "心齋橋",
           "tag": "美食逛街",
-          "duration": 60,
+          "duration": 90,
           "note": "",
           "foodNotes": "",
           "noticeNotes": "",
           "shoppingList": [
             {
-              "text": "Os drug",
+              "text": "parco",
+              "done": false
+            },
+            {
+              "text": "Os drug 鐵",
               "done": false
             }
           ]
