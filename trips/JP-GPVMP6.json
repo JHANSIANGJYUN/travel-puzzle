@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T14:29:56.412Z",
+  "updatedAt": "2026-12-09T15:21:41.023Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -38,7 +38,7 @@
     "useSecondJrPass": false,
     "jrPassId2": "jr-kansai-wide-5",
     "jrPassStartDay2": 4,
-    "activeDay": 3,
+    "activeDay": 2,
     "timelineViewMode": "single",
     "sectionTwoTab": "itinerary",
     "jrPassCostOverrideJpy": 5089,
@@ -220,6 +220,16 @@
           "note": ""
         },
         {
+          "id": "act-1796826878785",
+          "title": "藏壽司 難波元町店",
+          "tag": "美食逛街",
+          "duration": 60,
+          "note": "",
+          "foodNotes": "",
+          "noticeNotes": "",
+          "shoppingList": []
+        },
+        {
           "id": "act-1796782941408",
           "title": "心齋橋",
           "tag": "美食逛街",
@@ -344,7 +354,9 @@
       "2|客美多咖啡 難波CITY店|天王寺MIO": 17,
       "3|大鳥大社|Harukas300展望台": 27,
       "3|天王寺MIO|東橫inn 大阪難波西": 18,
-      "3|東橫inn 大阪難波西|心齋橋": 15
+      "3|東橫inn 大阪難波西|心齋橋": 15,
+      "3|東橫inn 大阪難波西|くら寿司 グローバル旗艦店": 9,
+      "3|東橫inn 大阪難波西|藏壽司 難波元町店": 6
     },
     "routeCache": {
       "TRANSIT|道頓堀一蘭拉麵|道頓堀＆心齋橋晚餐逛街（固力果跑跑人）": {
