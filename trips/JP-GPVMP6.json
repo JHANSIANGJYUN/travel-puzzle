@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T04:35:13.537Z",
+  "updatedAt": "2026-12-09T04:36:59.289Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -187,13 +187,6 @@
           "note": "坐落在靜謐森林裡的宏偉神道教神社，內有大型木造鳥居和銅像。"
         },
         {
-          "id": "act-1796654672501",
-          "title": "天王寺MIO",
-          "tag": "美食逛街",
-          "duration": 90,
-          "note": ""
-        },
-        {
           "id": "act-1795095375473-xybj",
           "title": "Harukas300展望台",
           "type": "經典景點",
@@ -202,10 +195,17 @@
           "note": ""
         },
         {
-          "id": "act-1795446538178",
-          "title": "Aburiya Abeno LUCIAS",
+          "id": "act-1796654672501",
+          "title": "天王寺MIO",
           "tag": "美食逛街",
           "duration": 90,
+          "note": ""
+        },
+        {
+          "id": "act-1796791003465",
+          "title": "東橫inn 大阪難波西",
+          "tag": "經典名勝",
+          "duration": 15,
           "note": ""
         },
         {
@@ -1819,6 +1819,14 @@
       }
     },
     "trashBin": [
+      {
+        "id": "act-1795446538178",
+        "title": "Aburiya Abeno LUCIAS",
+        "tag": "美食逛街",
+        "duration": 90,
+        "note": "",
+        "originalDay": 3
+      },
       {
         "id": "act-1795094560212-k57r",
         "title": "阿倍野 Q's Mall",
