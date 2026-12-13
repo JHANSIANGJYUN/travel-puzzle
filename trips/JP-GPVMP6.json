@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T15:43:28.328Z",
+  "updatedAt": "2026-12-13T08:13:31.691Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -39,7 +39,7 @@
     "jrPassId2": "jr-kansai-wide-5",
     "jrPassStartDay2": 4,
     "activeDay": 3,
-    "timelineViewMode": "overview",
+    "timelineViewMode": "single",
     "sectionTwoTab": "itinerary",
     "jrPassCostOverrideJpy": 5089,
     "dayStartTimes": {
@@ -128,6 +128,10 @@
             {
               "text": "星巴克 豆子",
               "done": false
+            },
+            {
+              "text": "Muji 噴頭髮",
+              "done": false
             }
           ]
         },
@@ -148,6 +152,29 @@
           "note": ""
         },
         {
+          "id": "act-1797149511583",
+          "title": "OS Drug Sannomiya オーエスドラッグ 三宮店",
+          "tag": "美食逛街",
+          "duration": 40,
+          "note": "",
+          "foodNotes": "",
+          "noticeNotes": "",
+          "shoppingList": [
+            {
+              "text": "DHC 鐵",
+              "done": false
+            },
+            {
+              "text": "膠原蛋白 鐵",
+              "done": false
+            },
+            {
+              "text": "洗面乳",
+              "done": false
+            }
+          ]
+        },
+        {
           "id": "act-1796654389007",
           "title": "藍瓶咖啡 神戶阪急店",
           "tag": "美食逛街",
@@ -158,9 +185,16 @@
           "id": "act-init-2",
           "title": "神戶布引香草園",
           "type": "經典景點",
-          "duration": 150,
+          "duration": 180,
           "isIndoor": false,
           "note": "搭乘空中纜車俯瞰神戶港景與溫室花房"
+        },
+        {
+          "id": "act-1797072816484",
+          "title": "鳥貴族 JR三宮店",
+          "tag": "美食逛街",
+          "duration": 60,
+          "note": ""
         },
         {
           "id": "act-1796655528633",
@@ -255,7 +289,11 @@
           "noticeNotes": "",
           "shoppingList": [
             {
-              "text": "Daiso",
+              "text": "除塵蟎",
+              "done": false
+            },
+            {
+              "text": "Daiso 刮刀",
               "done": false
             }
           ]
