@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-08T13:41:42.628Z",
+  "updatedAt": "2026-12-15T12:23:31.502Z",
   "syncCode": "JP-YQGL7S",
   "appState": {
     "tripCode": "JP-YQGL7S",
-    "tripTitle": "暫定鳥取6日",
+    "tripTitle": "可能要去名古屋",
     "tripAuthor": "旅人手札",
     "coverUrl": "",
     "startDate": "2027-04-29",
@@ -11,8 +11,7 @@
     "travelers": 2,
     "region": "kansai",
     "extraRegions": [
-      "sanin",
-      "sanyo"
+      "chubu"
     ],
     "outboundFlight": {
       "code": "AK176",
@@ -35,7 +34,7 @@
     "drivingMode": false,
     "rentalCost": 32000,
     "tollFuelCost": 8500,
-    "useJrPass": true,
+    "useJrPass": false,
     "jrPassId": "jr-kansai-wide-5",
     "jrPassStartDay": 2,
     "useSecondJrPass": true,
