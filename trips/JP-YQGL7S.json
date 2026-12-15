@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T12:23:31.502Z",
+  "updatedAt": "2026-12-15T13:30:12.050Z",
   "syncCode": "JP-YQGL7S",
   "appState": {
     "tripCode": "JP-YQGL7S",
@@ -40,9 +40,9 @@
     "useSecondJrPass": true,
     "jrPassId2": "jr-haruka-oneway",
     "jrPassStartDay2": 1,
-    "activeDay": 2,
-    "timelineViewMode": "single",
-    "sectionTwoTab": "expense",
+    "activeDay": 5,
+    "timelineViewMode": "overview",
+    "sectionTwoTab": "itinerary",
     "jrPassCostOverrideJpy": null,
     "dayStartTimes": {
       "1": "20:15",
@@ -53,9 +53,9 @@
     "dayHotels": {
       "1": "Via Inn Shin Osaka West",
       "2": "Via Inn Shin Osaka West",
-      "3": "東橫INN 鳥取南口",
-      "4": "東橫INN 鳥取南口",
-      "5": "東橫INN 鳥取北口"
+      "3": "東橫INN 津站西口",
+      "4": "東橫INN 名古屋名站南",
+      "5": "東橫INN 名古屋名站南"
     },
     "dropLuggageFirst": {
       "1": false,
@@ -111,11 +111,32 @@
         "detailText": "沿途步行前往約 19 分（距離約 0.3 km）",
         "fareText": "步行免費 ¥0",
         "ts": 1796217794718
+      },
+      "TRANSIT_STD|關西國際機場 (KIX)|Via Inn Shin Osaka West": {
+        "minutes": 81,
+        "modeBadge": "🚆 鐵道新快速／特急（約 61 km）",
+        "detailText": "搭乘 JR 幹線列車含兩端步行轉乘約 81 分",
+        "fareText": "原價車資 ¥1,240（單買車票）",
+        "ts": 1797337620125
+      },
+      "TRANSIT_STD|Via Inn Shin Osaka West|東橫INN 鳥取南口": {
+        "minutes": 199,
+        "modeBadge": "🚆 鐵道新快速／特急（約 185 km）",
+        "detailText": "搭乘 JR 幹線列車含兩端步行轉乘約 199 分",
+        "fareText": "原價車資 ¥3,290（單買車票）",
+        "ts": 1797337621147
+      },
+      "TRANSIT_STD|東橫INN 鳥取南口|東橫INN 鳥取北口": {
+        "minutes": 19,
+        "modeBadge": "🚶 步行散策直達最快",
+        "detailText": "沿途步行前往約 19 分（距離約 0.5 km）",
+        "fareText": "步行免費 ¥0",
+        "ts": 1797337623519
       }
     },
     "trashBin": [],
     "trashDrawerOpen": false,
-    "jpyRate": 0.215,
+    "jpyRate": 0.2044,
     "fixedExpenses": [
       {
         "id": "fx-1795965704428",
@@ -152,25 +173,25 @@
       {
         "id": "fx-hotel-day-3",
         "type": "住宿費用",
-        "item": "東橫INN 鳥取南口",
+        "item": "東橫INN 津站西口",
         "hotelDay": 3,
         "payer": "旅伴 1",
-        "currency": "TWD",
-        "amount": 0
+        "currency": "JPY",
+        "amount": 11685
       },
       {
         "id": "fx-hotel-day-4",
         "type": "住宿費用",
-        "item": "東橫INN 鳥取南口",
+        "item": "東橫INN 名古屋名站南",
         "hotelDay": 4,
         "payer": "旅伴 1",
-        "currency": "TWD",
-        "amount": 0
+        "currency": "JPY",
+        "amount": 24000
       },
       {
         "id": "fx-hotel-day-5",
         "type": "住宿費用",
-        "item": "東橫INN 鳥取北口",
+        "item": "東橫INN 名古屋名站南",
         "hotelDay": 5,
         "payer": "旅伴 1",
         "currency": "TWD",
@@ -186,11 +207,77 @@
       }
     ],
     "expensesByDay": {
-      "1": []
+      "1": [],
+      "2": [
+        {
+          "id": "ex-1797338597200",
+          "category": "🚇 交通IC卡/計程車",
+          "payer": "旅伴 1",
+          "item": "近鐵5日券",
+          "amountJpy": 7808
+        }
+      ]
     },
     "recFilter": "all",
-    "customRecItems": [],
-    "expenseSelectedDay": 1,
+    "customRecItems": [
+      {
+        "id": "custom-rec-1797337584962",
+        "region": "kansai",
+        "type": "spot",
+        "months": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "tag": "4★+ 搜尋",
+        "periodText": "即時加入",
+        "rating": 4.7,
+        "userRatingCount": 34171,
+        "location": "1 Ujitachichō, Ise, Mie 516-0023日本",
+        "title": "伊勢神宮",
+        "duration": 90,
+        "note": "日本最重要的神社之一，由山林間的多座神殿構成。",
+        "photoUrl": "https://places.googleapis.com/v1/places/ChIJ8zef3-tQBGARpwz2UzdmCfA/photos/Af18TIqZNF-ow56LlBR_UovRSJIuWWEESDBd6WDYC-t9jtWA36EyyaUTKRmMfBQ91VrunQKKg0iKxNhMBwFRT-qGW-qRfLE7E4TTpWwhXxw6XVb_khHqLCwTH2g33pZqBQn--nFv45grYO1Fqu2ua13jMoj12oaWummvT4wQdao-qLz_DmM_Sv2LNo3783gMOp6MbpR1n22u1idwfyrAXN_oU_d1TtKotHZB83TvNxPuwe5GdaVkdj7M_k71ubLL1mUclY3uSamWi1wCVWqbNfxtEBYloUbj8LW9cucMnbJAT6L-oz2DtcF8N7iiIwt9E2PhlZ87TNVpMCevaPvOwYtisvys9UAeo5Y146vgQshgQ8_HssLLh6eur5ckTuhh3TjsLxv937KTiUx6wkn7wsYJDHj2L6gbVKtaigriLsISYntj/media?maxWidthPx=600&key=AIzaSyByB_1EwCQhqq2TY-8uK0Qy6wiF-b1goL0"
+      },
+      {
+        "id": "custom-rec-1797337557777",
+        "region": "kansai",
+        "type": "spot",
+        "months": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "tag": "自訂搜尋",
+        "periodText": "即時加入",
+        "rating": 0,
+        "userRatingCount": 0,
+        "location": "愛知縣名古屋市",
+        "title": "名古屋",
+        "duration": 90,
+        "note": "使用者自訂搜尋加入的行程拼圖，可選擇天數嵌入。",
+        "photoUrl": "https://places.googleapis.com/v1/places/ChIJZSN7EJ5wA2ARUrPO6NQilio/photos/Af18TIqZ1z_D9JFvRW8Oh0xvNyKZjQp2wQqLCDmmX7sw5JZo31kjmo_bYR3m-nzqTrakppOn1FBnfSkRkpNJH2gDvzvDAiD9khqnx3KOjDmtn0_fWXRshtCnsdrCGjSn2blKLJQiWJLRYB1B17flWjQ3AVWfmwfV7Sg05G2MxU0LSKjG-wdQnZbvPP5wsxGa_APEH8nPO7t0dHbjxZi0y4rJpS_EU2KTqJT-7mN4Fx1u4Sf5L1FVTvEr5IjcTupzcwsIL1FaXjKZFRoOX8WXHZYBM77VJFU2go8Vm9_Wt0OQ1mt4mo4xdRELS-3QowC_agpWP34DwkKKW_nBrEYJBimta8kUruacU-KlhgvEUySH8lo9mg2JHWs_w924YAqUJQibONEK5LdpBuV9rSXhcwqUm23Tf9A/media?maxWidthPx=600&key=AIzaSyByB_1EwCQhqq2TY-8uK0Qy6wiF-b1goL0"
+      }
+    ],
+    "expenseSelectedDay": 2,
     "dismissedHotelExpenseDays": []
   }
 }
