@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T13:10:07.533Z",
+  "updatedAt": "2026-12-16T14:34:02.410Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -38,7 +38,7 @@
     "useSecondJrPass": false,
     "jrPassId2": "jr-kansai-wide-5",
     "jrPassStartDay2": 4,
-    "activeDay": 3,
+    "activeDay": 2,
     "timelineViewMode": "single",
     "sectionTwoTab": "itinerary",
     "jrPassCostOverrideJpy": 5089,
@@ -105,25 +105,6 @@
           "tag": "美食逛街",
           "duration": 45,
           "note": ""
-        },
-        {
-          "id": "act-1796655528633",
-          "title": "Bic Camera 難波店",
-          "tag": "美食逛街",
-          "duration": 60,
-          "note": "",
-          "foodNotes": "",
-          "noticeNotes": "",
-          "shoppingList": [
-            {
-              "text": "Sun-Star「秘密上鎖珠寶文具盒（ひみつのラブリーボックス）",
-              "done": false
-            },
-            {
-              "text": "塔麻可吉（Tamagotchi）",
-              "done": false
-            }
-          ]
         },
         {
           "id": "act-1795095463998-2cik",
@@ -239,6 +220,25 @@
             },
             {
               "text": "Os drug 鐵",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "act-1796655528633",
+          "title": "Bic Camera 難波店",
+          "tag": "美食逛街",
+          "duration": 60,
+          "note": "",
+          "foodNotes": "",
+          "noticeNotes": "",
+          "shoppingList": [
+            {
+              "text": "Sun-Star「秘密上鎖珠寶文具盒（ひみつのラブリーボックス）",
+              "done": false
+            },
+            {
+              "text": "塔麻可吉（Tamagotchi）",
               "done": false
             }
           ]
