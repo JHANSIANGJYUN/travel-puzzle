@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T08:13:31.691Z",
+  "updatedAt": "2026-12-16T13:10:07.533Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -67,12 +67,12 @@
     },
     "dayHotels": {
       "1": "遠東悅樂大阪難波南酒店",
-      "2": "東橫INN 大阪難波西",
-      "3": "東橫INN 大阪難波西"
+      "2": "東橫INN 新大阪東口",
+      "3": "東橫INN 新大阪東口"
     },
     "dropLuggageFirst": {
       "1": true,
-      "2": true,
+      "2": false,
       "3": false
     },
     "activitiesByDay": {
@@ -107,6 +107,25 @@
           "note": ""
         },
         {
+          "id": "act-1796655528633",
+          "title": "Bic Camera 難波店",
+          "tag": "美食逛街",
+          "duration": 60,
+          "note": "",
+          "foodNotes": "",
+          "noticeNotes": "",
+          "shoppingList": [
+            {
+              "text": "Sun-Star「秘密上鎖珠寶文具盒（ひみつのラブリーボックス）",
+              "done": false
+            },
+            {
+              "text": "塔麻可吉（Tamagotchi）",
+              "done": false
+            }
+          ]
+        },
+        {
           "id": "act-1795095463998-2cik",
           "title": "天王寺MIO",
           "type": "購物散策",
@@ -136,18 +155,18 @@
           ]
         },
         {
-          "id": "act-1795231455992-12om",
-          "title": "遊びトレジャー本店",
-          "type": "經典景點",
-          "duration": 45,
-          "isIndoor": false,
-          "note": ""
-        },
-        {
           "id": "act-1795233992814-ra0v",
           "title": "Kinton Kōbe",
           "type": "季節美食",
           "duration": 60,
+          "isIndoor": false,
+          "note": ""
+        },
+        {
+          "id": "act-1795231455992-12om",
+          "title": "遊びトレジャー本店",
+          "type": "經典景點",
+          "duration": 45,
           "isIndoor": false,
           "note": ""
         },
@@ -197,47 +216,32 @@
           "note": ""
         },
         {
-          "id": "act-1796655528633",
-          "title": "Bic Camera 難波店",
+          "id": "act-1797425318757",
+          "title": "マクドナルド 新大阪駅店",
           "tag": "美食逛街",
-          "duration": 60,
-          "note": "",
-          "foodNotes": "",
-          "noticeNotes": "",
-          "shoppingList": [
-            {
-              "text": "Sun-Star「秘密上鎖珠寶文具盒（ひみつのラブリーボックス）",
-              "done": false
-            },
-            {
-              "text": "塔麻可吉（Tamagotchi）",
-              "done": false
-            }
-          ]
-        },
-        {
-          "id": "act-1796825411240",
-          "title": "麥當勞 難波公園前店",
-          "tag": "美食逛街",
-          "duration": 30,
+          "duration": 15,
           "note": ""
         }
       ],
       "3": [
         {
-          "id": "act-1795440812039",
-          "title": "大鳥大社",
-          "tag": "4★+ 搜尋",
-          "duration": 45,
-          "note": "坐落在靜謐森林裡的宏偉神道教神社，內有大型木造鳥居和銅像。"
-        },
-        {
-          "id": "act-1795095375473-xybj",
-          "title": "Harukas300展望台",
-          "type": "經典景點",
-          "duration": 60,
-          "isIndoor": false,
-          "note": ""
+          "id": "act-1796782941408",
+          "title": "心齋橋",
+          "tag": "美食逛街",
+          "duration": 90,
+          "note": "",
+          "foodNotes": "",
+          "noticeNotes": "",
+          "shoppingList": [
+            {
+              "text": "parco",
+              "done": false
+            },
+            {
+              "text": "Os drug 鐵",
+              "done": false
+            }
+          ]
         },
         {
           "id": "act-1796654672501",
@@ -247,10 +251,11 @@
           "note": ""
         },
         {
-          "id": "act-1796791003465",
-          "title": "東橫inn 大阪難波西",
-          "tag": "經典名勝",
-          "duration": 15,
+          "id": "act-1795095375473-xybj",
+          "title": "Harukas300展望台",
+          "type": "經典景點",
+          "duration": 60,
+          "isIndoor": false,
           "note": ""
         },
         {
@@ -301,6 +306,13 @@
       ],
       "4": [
         {
+          "id": "act-1795440812039",
+          "title": "大鳥大社",
+          "tag": "4★+ 搜尋",
+          "duration": 45,
+          "note": "坐落在靜謐森林裡的宏偉神道教神社，內有大型木造鳥居和銅像。"
+        },
+        {
           "id": "act-1796778315667",
           "title": "大阪天滿宮",
           "tag": "經典名勝",
@@ -313,25 +325,6 @@
           "tag": "美食逛街",
           "duration": 60,
           "note": ""
-        },
-        {
-          "id": "act-1796782941408",
-          "title": "心齋橋",
-          "tag": "美食逛街",
-          "duration": 90,
-          "note": "",
-          "foodNotes": "",
-          "noticeNotes": "",
-          "shoppingList": [
-            {
-              "text": "parco",
-              "done": false
-            },
-            {
-              "text": "Os drug 鐵",
-              "done": false
-            }
-          ]
         },
         {
           "id": "act-1796822235119",
@@ -388,13 +381,18 @@
       "2|遊びトレジャー本店|Kinton Kōbe": 3,
       "2|天王寺MIO|遊びトレジャー本店": 60,
       "2|Kinton Kōbe|藍瓶咖啡 神戶阪急店": 5,
-      "2|藍瓶咖啡 神戶阪急店|神戶布引香草園": 20,
+      "2|藍瓶咖啡 神戶阪急店|神戶布引香草園": 25,
       "2|客美多咖啡 難波CITY店|天王寺MIO": 17,
       "3|大鳥大社|Harukas300展望台": 27,
       "3|天王寺MIO|東橫inn 大阪難波西": 18,
       "3|東橫inn 大阪難波西|心齋橋": 15,
       "3|東橫inn 大阪難波西|くら寿司 グローバル旗艦店": 9,
-      "3|東橫inn 大阪難波西|藏壽司 難波元町店": 6
+      "3|東橫inn 大阪難波西|藏壽司 難波元町店": 6,
+      "2|Kinton Kōbe|OS Drug Sannomiya オーエスドラッグ 三宮店": 6,
+      "2|OS Drug Sannomiya オーエスドラッグ 三宮店|藍瓶咖啡 神戶阪急店": 4,
+      "2|遠東悅樂大阪難波南酒店|客美多咖啡 難波CITY店": 10,
+      "2|客美多咖啡 難波CITY店|Bic Camera 難波店": 6,
+      "2|遊びトレジャー本店|OS Drug Sannomiya オーエスドラッグ 三宮店": 6
     },
     "routeCache": {
       "TRANSIT|道頓堀一蘭拉麵|道頓堀＆心齋橋晚餐逛街（固力果跑跑人）": {
@@ -1922,9 +1920,89 @@
         "detailText": "沿途步行前往約 4 分（距離約 0.1 km）",
         "fareText": "步行免費 ¥0",
         "ts": 1796817436872
+      },
+      "TRANSIT_JR|遠東悅樂大阪難波南酒店|東橫INN 新大阪東口": {
+        "minutes": 40,
+        "modeBadge": "🚇 地鐵御堂筋線直達最快（亦可搭 JR 轉乘）",
+        "detailText": "地鐵一班車直達加兩端步行約 40 分（若改搭 JR 轉乘約需 48 分）",
+        "fareText": "原價車資 ¥290（地鐵需自付／若改搭 JR 轉乘可用 PASS）",
+        "ts": 1797424629247
+      },
+      "TRANSIT_JR|京都AEON|東橫INN 新大阪東口": {
+        "minutes": 72,
+        "modeBadge": "🚄 JR 京都線新快速直達最快",
+        "detailText": "JR 新快速直達京都車站（轉乘奈良線/嵯峨野線），含兩端步行約 72 分",
+        "fareText": "原價車資 ¥580（持 JR PASS 可全額折抵）",
+        "ts": 1797424630889
+      },
+      "TRANSIT_JR|神戶布引香草園|東橫INN 新大阪東口": {
+        "minutes": 72,
+        "modeBadge": "🚄 JR 神戶線新快速直達",
+        "detailText": "JR 新快速直達神戶三宮/元町，含兩端步行約 72 分",
+        "fareText": "原價車資 ¥420（持 JR PASS 可全額折抵）",
+        "ts": 1797424690019
+      },
+      "TRANSIT_JR|Kinton Kōbe|東橫INN 新大阪東口": {
+        "minutes": 70,
+        "modeBadge": "🚄 JR 新快速／特急直達（約 36 km）",
+        "detailText": "搭乘 JR 幹線列車含兩端步行轉乘約 70 分",
+        "fareText": "原價車資 ¥840（持 JR PASS 可全額折抵）",
+        "ts": 1797424694911
+      },
+      "TRANSIT_JR|東橫INN 新大阪東口|Kinton Kōbe": {
+        "minutes": 66,
+        "modeBadge": "🚄 JR 新快速／特急直達（約 35 km）",
+        "detailText": "搭乘 JR 幹線列車含兩端步行轉乘約 66 分",
+        "fareText": "原價車資 ¥810（持 JR PASS 可全額折抵）",
+        "ts": 1797424696508
+      },
+      "TRANSIT_JR|天王寺MIO|東橫INN 新大阪東口": {
+        "minutes": 43,
+        "modeBadge": "🚃 JR 在來線／地鐵轉乘",
+        "detailText": "市區電車轉乘含兩端進出站步行約 43 分（約 14.1 km）",
+        "fareText": "原價車資 ¥390（JR 路段可用 PASS 折抵／私鐵地鐵需自付）",
+        "ts": 1797424698340
+      },
+      "TRANSIT_JR|東橫INN 新大阪東口|遊びトレジャー本店": {
+        "minutes": 66,
+        "modeBadge": "🚄 JR 新快速／特急直達（約 35 km）",
+        "detailText": "搭乘 JR 幹線列車含兩端步行轉乘約 66 分",
+        "fareText": "原價車資 ¥810（持 JR PASS 可全額折抵）",
+        "ts": 1797424698366
+      },
+      "TRANSIT_JR|東橫INN 新大阪東口|Harukas300展望台": {
+        "minutes": 37,
+        "modeBadge": "🚃 JR 在來線／地鐵轉乘",
+        "detailText": "市區電車轉乘含兩端進出站步行約 37 分（約 11.8 km）",
+        "fareText": "原價車資 ¥360（JR 路段可用 PASS 折抵／私鐵地鐵需自付）",
+        "ts": 1797425970171
       }
     },
     "trashBin": [
+      {
+        "id": "act-1796791003465",
+        "title": "東橫inn 大阪難波西",
+        "tag": "經典名勝",
+        "duration": 15,
+        "note": "",
+        "originalDay": 3
+      },
+      {
+        "id": "act-1797424685461",
+        "title": "東橫INN 新大阪東口",
+        "tag": "經典名勝",
+        "duration": 15,
+        "note": "",
+        "originalDay": 2
+      },
+      {
+        "id": "act-1796825411240",
+        "title": "麥當勞 難波公園前店",
+        "tag": "美食逛街",
+        "duration": 30,
+        "note": "",
+        "originalDay": 2
+      },
       {
         "id": "act-1796782917853",
         "title": "Lucua 1100",
@@ -2090,7 +2168,7 @@
       {
         "id": "fx-hotel-day-2",
         "type": "住宿費用",
-        "item": "東橫INN 大阪難波西",
+        "item": "東橫INN 新大阪東口",
         "hotelDay": 2,
         "payer": "旅伴 1",
         "currency": "JPY",
@@ -2099,7 +2177,7 @@
       {
         "id": "fx-hotel-day-3",
         "type": "住宿費用",
-        "item": "東橫INN 大阪難波西",
+        "item": "東橫INN 新大阪東口",
         "hotelDay": 3,
         "payer": "旅伴 1",
         "currency": "JPY",
