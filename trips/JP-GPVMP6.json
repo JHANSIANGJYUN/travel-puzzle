@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T14:34:02.410Z",
+  "updatedAt": "2026-12-17T08:40:43.815Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -38,9 +38,9 @@
     "useSecondJrPass": false,
     "jrPassId2": "jr-kansai-wide-5",
     "jrPassStartDay2": 4,
-    "activeDay": 2,
+    "activeDay": 3,
     "timelineViewMode": "single",
-    "sectionTwoTab": "itinerary",
+    "sectionTwoTab": "expense",
     "jrPassCostOverrideJpy": 5089,
     "dayStartTimes": {
       "1": "20:15",
@@ -2190,6 +2190,22 @@
         "payer": "旅伴 1",
         "currency": "JPY",
         "amount": 6239
+      },
+      {
+        "id": "fx-1797496807812",
+        "type": "🛡️ 旅遊保險",
+        "item": "旅平險",
+        "payer": "旅伴 1",
+        "currency": "TWD",
+        "amount": 246
+      },
+      {
+        "id": "fx-1797496833947",
+        "type": "機票費用",
+        "item": "貴賓室-點數折",
+        "payer": "旅伴 1",
+        "currency": "TWD",
+        "amount": 1221
       }
     ],
     "expensesByDay": {
