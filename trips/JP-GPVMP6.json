@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T13:00:38.899Z",
+  "updatedAt": "2026-12-18T14:41:32.056Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -2248,6 +2248,43 @@
           "payer": "旅伴 1",
           "item": "一蘭",
           "amountJpy": 2680
+        },
+        {
+          "id": "ex-1797601686294",
+          "category": "🎮 休閒娛樂",
+          "payer": "旅伴 1",
+          "item": "夾娃娃",
+          "amountJpy": 1200
+        },
+        {
+          "id": "ex-1797604697989",
+          "category": "🍜 美食餐飲",
+          "payer": "旅伴 2",
+          "item": "Lawson",
+          "amountJpy": 795,
+          "receiptItems": [
+            {
+              "name": "LW テンネンスイ 600ML（LW天然水 600ML）",
+              "amountJpy": 116
+            },
+            {
+              "name": "サントリー トクチャ ジャスミン 500ML（三得利特茶茉莉花茶 500ML）",
+              "amountJpy": 194
+            },
+            {
+              "name": "ポッカキレートレモンクミ 155ml（Pokka檸檬飲料 155ml）",
+              "amountJpy": 189
+            },
+            {
+              "name": "メグ クリーム アンド コーヒーゼリー（Meg鮮奶油咖啡凍）",
+              "amountJpy": 156
+            },
+            {
+              "name": "メイトー ナメラカプリン（Meito滑順布丁）",
+              "amountJpy": 140
+            }
+          ],
+          "receiptTextUrl": "https://raw.githubusercontent.com/JHANSIANGJYUN/travel-puzzle/main/receipts/JP-GPVMP6/ex-1797604697989.txt"
         }
       ],
       "2": [
