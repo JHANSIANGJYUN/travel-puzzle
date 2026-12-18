@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T12:54:22.092Z",
+  "updatedAt": "2026-12-18T13:00:38.899Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -67,8 +67,8 @@
     },
     "dayHotels": {
       "1": "遠東悅樂大阪難波南酒店",
-      "2": "東橫INN 新大阪東口",
-      "3": "東橫INN 新大阪東口"
+      "2": "東橫INN 大阪難波西",
+      "3": "東橫INN 大阪難波西"
     },
     "dropLuggageFirst": {
       "1": true,
@@ -2168,16 +2168,16 @@
       {
         "id": "fx-hotel-day-2",
         "type": "住宿費用",
-        "item": "東橫INN 新大阪東口",
+        "item": "東橫INN 大阪難波西",
         "hotelDay": 2,
         "payer": "旅伴 1",
         "currency": "JPY",
-        "amount": 18000
+        "amount": 17860
       },
       {
         "id": "fx-hotel-day-3",
         "type": "住宿費用",
-        "item": "東橫INN 新大阪東口",
+        "item": "東橫INN 大阪難波西",
         "hotelDay": 3,
         "payer": "旅伴 1",
         "currency": "JPY",
