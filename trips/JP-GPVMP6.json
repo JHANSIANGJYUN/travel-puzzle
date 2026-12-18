@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T02:11:45.173Z",
+  "updatedAt": "2026-12-18T11:11:20.118Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -2223,6 +2223,24 @@
           "category": "🚇 交通IC卡/計程車",
           "item": "Rapit",
           "amountJpy": 2800
+        },
+        {
+          "id": "ex-1797591364135",
+          "category": "🍜 美食餐飲",
+          "payer": "旅伴 1",
+          "item": "全家",
+          "amountJpy": 438,
+          "receiptItems": [
+            {
+              "name": "STカラムーチョホット (咔辣姆久辣味洋芋片)",
+              "amountJpy": 249
+            },
+            {
+              "name": "午後の紅茶 ミルクティ (午後紅茶奶茶)",
+              "amountJpy": 189
+            }
+          ],
+          "receiptTextUrl": "https://raw.githubusercontent.com/JHANSIANGJYUN/travel-puzzle/main/receipts/JP-GPVMP6/ex-1797591364135.txt"
         }
       ],
       "2": [
