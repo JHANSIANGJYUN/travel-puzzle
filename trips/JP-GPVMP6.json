@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T02:10:13.053Z",
+  "updatedAt": "2026-12-18T02:11:45.173Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -2172,7 +2172,7 @@
         "hotelDay": 2,
         "payer": "旅伴 1",
         "currency": "JPY",
-        "amount": 11610
+        "amount": 18000
       },
       {
         "id": "fx-hotel-day-3",
@@ -2181,7 +2181,7 @@
         "hotelDay": 3,
         "payer": "旅伴 1",
         "currency": "JPY",
-        "amount": 8040
+        "amount": 0
       },
       {
         "id": "fx-1796736417111",
@@ -2206,6 +2206,14 @@
         "payer": "旅伴 1",
         "currency": "TWD",
         "amount": 1221
+      },
+      {
+        "id": "fx-1797559828275",
+        "type": "🛡️ 旅遊保險",
+        "item": "新安",
+        "payer": "旅伴 2",
+        "currency": "TWD",
+        "amount": 246
       }
     ],
     "expensesByDay": {
