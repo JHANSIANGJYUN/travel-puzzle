@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T05:12:00.392Z",
+  "updatedAt": "2026-12-19T05:22:05.908Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -40,7 +40,7 @@
     "jrPassStartDay2": 4,
     "activeDay": 2,
     "timelineViewMode": "single",
-    "sectionTwoTab": "itinerary",
+    "sectionTwoTab": "expense",
     "jrPassCostOverrideJpy": 5089,
     "dayStartTimes": {
       "1": "20:15",
@@ -2323,6 +2323,13 @@
           "payer": "旅伴 1",
           "item": "夾娃娃",
           "amountJpy": 5000
+        },
+        {
+          "id": "ex-1797657715618",
+          "category": "🚇 交通IC卡/計程車",
+          "payer": "旅伴 1",
+          "item": "神戶地鐵",
+          "amountJpy": 420
         }
       ],
       "3": [
