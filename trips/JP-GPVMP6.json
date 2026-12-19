@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T03:10:16.206Z",
+  "updatedAt": "2026-12-19T04:51:36.747Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -39,7 +39,7 @@
     "jrPassId2": "jr-kansai-wide-5",
     "jrPassStartDay2": 4,
     "activeDay": 2,
-    "timelineViewMode": "overview",
+    "timelineViewMode": "single",
     "sectionTwoTab": "expense",
     "jrPassCostOverrideJpy": 5089,
     "dayStartTimes": {
@@ -416,13 +416,6 @@
         "detailText": "地鐵一班車直達加兩端步行約 21 分（若改搭 JR 轉乘約需 29 分）",
         "fareText": "原價車資 ¥290（ICOCA / 地鐵單程票）",
         "ts": 1795343072443
-      },
-      "TRANSIT|Kinton Kōbe|遊びトレジャー本店": {
-        "minutes": 4,
-        "modeBadge": "🚶 步行散策直達最快",
-        "detailText": "沿途步行前往約 4 分（距離約 0.1 km）",
-        "fareText": "步行免費 ¥0",
-        "ts": 1795351726485
       },
       "TRANSIT|遊びトレジャー本店|Blue Bottle Coffee - Kobe Cafe": {
         "minutes": 8,
@@ -1173,13 +1166,6 @@
         "fareText": "原價車資 ¥850（持 JR PASS 可全額折抵）",
         "ts": 1796651538210
       },
-      "TRANSIT|天王寺MIO|Kinton Kōbe": {
-        "minutes": 62,
-        "modeBadge": "🚄 JR 新快速／特急直達（約 38 km）",
-        "detailText": "搭乘 JR 幹線列車含兩端步行轉乘約 62 分",
-        "fareText": "原價車資 ¥860（持 JR PASS 可全額折抵）",
-        "ts": 1796651544646
-      },
       "TRANSIT|天王寺MIO|遊びトレジャー本店": {
         "minutes": 62,
         "modeBadge": "🚄 JR 新快速／特急直達（約 38 km）",
@@ -1228,13 +1214,6 @@
         "detailText": "沿途步行前往約 19 分（距離約 1.3 km）",
         "fareText": "步行免費 ¥0",
         "ts": 1796652652472
-      },
-      "TRANSIT|遠東悅樂大阪難波南酒店|東橫INN 大阪難波西": {
-        "minutes": 7,
-        "modeBadge": "🚇 地鐵御堂筋線直達最快（亦可搭 JR 轉乘）",
-        "detailText": "地鐵一班車直達加兩端步行約 7 分（若改搭 JR 轉乘約需 15 分）",
-        "fareText": "原價車資 ¥290（地鐵需自付／若改搭 JR 轉乘可用 PASS）",
-        "ts": 1796652809856
       },
       "TRANSIT|京都AEON|東橫INN 大阪難波西": {
         "minutes": 74,
@@ -1333,13 +1312,6 @@
         "detailText": "搭乘 JR 幹線列車含兩端步行轉乘約 84 分",
         "fareText": "原價車資 ¥1,420（持 JR PASS 可全額折抵）",
         "ts": 1796654013643
-      },
-      "TRANSIT_JR|Kinton Kōbe|遊びトレジャー本店": {
-        "minutes": 4,
-        "modeBadge": "🚶 步行散策直達最快",
-        "detailText": "沿途步行前往約 4 分（距離約 0.1 km）",
-        "fareText": "步行免費 ¥0",
-        "ts": 1796654013657
       },
       "TRANSIT_JR|東橫INN 新大阪東口|神戶布引香草園": {
         "minutes": 74,
@@ -1628,13 +1600,6 @@
         "fareText": "步行免費 ¥0",
         "ts": 1796654546274
       },
-      "TRANSIT_JR|天王寺MIO|Kinton Kōbe": {
-        "minutes": 62,
-        "modeBadge": "🚄 JR 新快速／特急直達（約 38 km）",
-        "detailText": "搭乘 JR 幹線列車含兩端步行轉乘約 62 分",
-        "fareText": "原價車資 ¥860（持 JR PASS 可全額折抵）",
-        "ts": 1796654605865
-      },
       "TRANSIT_JR|通天閣|Aburiya Abeno LUCIAS": {
         "minutes": 16,
         "modeBadge": "🚶 步行散策直達最快",
@@ -1823,13 +1788,6 @@
         "detailText": "市區電車轉乘含兩端進出站步行約 38 分（約 11.0 km）",
         "fareText": "原價車資 ¥340（JR 路段可用 PASS 折抵／私鐵地鐵需自付）",
         "ts": 1796654824466
-      },
-      "TRANSIT_JR|遠東悅樂大阪難波南酒店|東橫INN 大阪難波西": {
-        "minutes": 7,
-        "modeBadge": "🚇 地鐵御堂筋線直達最快（亦可搭 JR 轉乘）",
-        "detailText": "地鐵一班車直達加兩端步行約 7 分（若改搭 JR 轉乘約需 15 分）",
-        "fareText": "原價車資 ¥290（地鐵需自付／若改搭 JR 轉乘可用 PASS）",
-        "ts": 1796655523159
       },
       "TRANSIT_JR|京都AEON|東橫INN 大阪難波西": {
         "minutes": 74,
@@ -2340,6 +2298,31 @@
               "amountJpy": 2500
             }
           ]
+        },
+        {
+          "id": "ex-1797652233642",
+          "category": "🛍️ 購物伴手禮",
+          "payer": "旅伴 1",
+          "item": "Os drug",
+          "amountJpy": 1129,
+          "receiptItems": [
+            {
+              "name": "DHCヘム鉄 60日 (DHC血紅素鐵 60日份)",
+              "amountJpy": 898
+            },
+            {
+              "name": "伊右衛門特茶 500 (伊右衛門特茶 500ml)",
+              "amountJpy": 148
+            }
+          ],
+          "receiptTextUrl": "https://raw.githubusercontent.com/JHANSIANGJYUN/travel-puzzle/main/receipts/JP-GPVMP6/ex-1797652233642.txt"
+        },
+        {
+          "id": "ex-1797655099989",
+          "category": "🎮 休閒娛樂",
+          "payer": "旅伴 1",
+          "item": "夾娃娃",
+          "amountJpy": 5000
         }
       ],
       "3": [
