@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T05:22:05.908Z",
+  "updatedAt": "2026-12-19T14:14:26.928Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -2330,6 +2330,166 @@
           "payer": "旅伴 1",
           "item": "神戶地鐵",
           "amountJpy": 420
+        },
+        {
+          "id": "ex-1797670496759",
+          "category": "🍜 美食餐飲",
+          "payer": "旅伴 1",
+          "item": "鳥貴族",
+          "amountJpy": 3280
+        },
+        {
+          "id": "ex-1797687158190",
+          "category": "🍜 美食餐飲",
+          "payer": "旅伴 1",
+          "item": "全家",
+          "amountJpy": 761,
+          "receiptItems": [
+            {
+              "name": "烏龍茶 600（烏龍茶 600ml）",
+              "amountJpy": 170
+            },
+            {
+              "name": "午後の紅茶 レモンティ（午後紅茶 檸檬茶）",
+              "amountJpy": 189
+            },
+            {
+              "name": "窯出しとろけるプリン（窯烤滑順布丁）",
+              "amountJpy": 230
+            },
+            {
+              "name": "キレートレモン（維他命檸檬飲）",
+              "amountJpy": 172
+            }
+          ],
+          "receiptTextUrl": "https://raw.githubusercontent.com/JHANSIANGJYUN/travel-puzzle/main/receipts/JP-GPVMP6/ex-1797687158190.txt"
+        },
+        {
+          "id": "ex-1797687166825",
+          "category": "🎮 休閒娛樂",
+          "payer": "旅伴 1",
+          "item": "夾娃娃",
+          "amountJpy": 2000
+        },
+        {
+          "id": "ex-1797687182094",
+          "category": "🛍️ 購物伴手禮",
+          "payer": "旅伴 1",
+          "item": "Calbee",
+          "amountJpy": 3555,
+          "receiptItems": [
+            {
+              "name": "ポテりこサラダ (Poteriko 沙拉味)",
+              "amountJpy": 430
+            },
+            {
+              "name": "釜あげオニオングラタンスープ (釜炸洋蔥法式濃湯口味) x 2",
+              "amountJpy": 1914
+            },
+            {
+              "name": "180gポックルオホーツクの塩味 (180g 薯條三兄弟 鄂霍次克鹽味)",
+              "amountJpy": 1211
+            }
+          ],
+          "receiptTextUrl": "https://raw.githubusercontent.com/JHANSIANGJYUN/travel-puzzle/main/receipts/JP-GPVMP6/ex-1797687182094.txt"
+        },
+        {
+          "id": "ex-1797688187187",
+          "category": "🛍️ 購物伴手禮",
+          "payer": "旅伴 1",
+          "item": "Bic camera",
+          "amountJpy": 13548,
+          "receiptItems": [
+            {
+              "name": "レゴブロック 赤ちゃんブタのお (LEGO 樂高 小豬)",
+              "amountJpy": 2280
+            },
+            {
+              "name": "カシ * ウマイボウ コーンポター (美味棒 玉米濃湯)",
+              "amountJpy": 478
+            },
+            {
+              "name": "カシ * ウマイボウ コーンポター (美味棒 玉米濃湯)",
+              "amountJpy": 478
+            },
+            {
+              "name": "カシ * ウマイボウ コーンポター (美味棒 玉米濃湯)",
+              "amountJpy": 478
+            },
+            {
+              "name": "チョコ * アーモンド チョコレートカ (杏仁巧克力)",
+              "amountJpy": 272
+            },
+            {
+              "name": "チョコ * アーモンド チョコレートカ (杏仁巧克力)",
+              "amountJpy": 272
+            },
+            {
+              "name": "チョコ * アーモンド チョコレートカ (杏仁巧克力)",
+              "amountJpy": 272
+            },
+            {
+              "name": "チョコ * アーモンド チョコレートカ (杏仁巧克力)",
+              "amountJpy": 272
+            },
+            {
+              "name": "チョコ * アーモンド チョコレートカ (杏仁巧克力)",
+              "amountJpy": 272
+            },
+            {
+              "name": "チョコ * アーモンド チョコレートカ (杏仁巧克力)",
+              "amountJpy": 272
+            },
+            {
+              "name": "チョコ * アーモンド チョコレートメ (杏仁巧克力)",
+              "amountJpy": 378
+            },
+            {
+              "name": "チョコ * アーモンド チョコレートメ (杏仁巧克力)",
+              "amountJpy": 378
+            },
+            {
+              "name": "レゴブロック スティーブのタイガの (LEGO 樂高 史蒂夫的針葉林)",
+              "amountJpy": 1380
+            },
+            {
+              "name": "チョコ * 2フクロフエノクチドケホ (口中即化巧克力 2袋裝)",
+              "amountJpy": 224
+            },
+            {
+              "name": "チョコ * 2フクロフエノクチドケホ (口中即化巧克力 2袋裝)",
+              "amountJpy": 224
+            },
+            {
+              "name": "センガン ケアナナデ シココバナクリー (毛孔撫子 小鼻清潔乳)",
+              "amountJpy": 1320
+            },
+            {
+              "name": "センガン ビオレエステクレイ (碧柔 Biore 泥狀洗面乳)",
+              "amountJpy": 1258
+            },
+            {
+              "name": "キソエイショウ ナメラカホンポ メモトフックラ (豆乳美肌緊緻眼霜)",
+              "amountJpy": 822
+            },
+            {
+              "name": "デンシュウカンク Original Tamago (塔麻可吉)",
+              "amountJpy": 3080
+            },
+            {
+              "name": "Coupon-862",
+              "amountJpy": 0
+            },
+            {
+              "name": "商品券4000",
+              "amountJpy": 0
+            },
+            {
+              "name": "免稅-1163",
+              "amountJpy": 0
+            }
+          ],
+          "receiptTextUrl": "https://raw.githubusercontent.com/JHANSIANGJYUN/travel-puzzle/main/receipts/JP-GPVMP6/ex-1797688187187.txt"
         }
       ],
       "3": [
