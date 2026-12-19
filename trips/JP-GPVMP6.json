@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T04:51:36.747Z",
+  "updatedAt": "2026-12-19T05:12:00.392Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -40,7 +40,7 @@
     "jrPassStartDay2": 4,
     "activeDay": 2,
     "timelineViewMode": "single",
-    "sectionTwoTab": "expense",
+    "sectionTwoTab": "itinerary",
     "jrPassCostOverrideJpy": 5089,
     "dayStartTimes": {
       "1": "20:15",
