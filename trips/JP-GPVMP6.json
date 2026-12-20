@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T01:48:29.839Z",
+  "updatedAt": "2026-12-20T06:01:17.572Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -38,8 +38,8 @@
     "useSecondJrPass": false,
     "jrPassId2": "jr-kansai-wide-5",
     "jrPassStartDay2": 4,
-    "activeDay": 2,
-    "timelineViewMode": "single",
+    "activeDay": 4,
+    "timelineViewMode": "overview",
     "sectionTwoTab": "expense",
     "jrPassCostOverrideJpy": 5089,
     "dayStartTimes": {
@@ -218,37 +218,10 @@
       ],
       "3": [
         {
-          "id": "act-1796782941408",
-          "title": "心齋橋",
-          "tag": "美食逛街",
-          "duration": 90,
-          "note": "",
-          "foodNotes": "",
-          "noticeNotes": "",
-          "shoppingList": [
-            {
-              "text": "parco",
-              "done": false
-            },
-            {
-              "text": "Os drug 鐵",
-              "done": false
-            }
-          ]
-        },
-        {
           "id": "act-1796654672501",
           "title": "天王寺MIO",
           "tag": "美食逛街",
           "duration": 90,
-          "note": ""
-        },
-        {
-          "id": "act-1795095375473-xybj",
-          "title": "Harukas300展望台",
-          "type": "經典景點",
-          "duration": 60,
-          "isIndoor": false,
           "note": ""
         },
         {
@@ -304,6 +277,33 @@
           "tag": "4★+ 搜尋",
           "duration": 45,
           "note": "坐落在靜謐森林裡的宏偉神道教神社，內有大型木造鳥居和銅像。"
+        },
+        {
+          "id": "act-1795095375473-xybj",
+          "title": "Harukas300展望台",
+          "type": "經典景點",
+          "duration": 60,
+          "isIndoor": false,
+          "note": ""
+        },
+        {
+          "id": "act-1796782941408",
+          "title": "心齋橋",
+          "tag": "美食逛街",
+          "duration": 90,
+          "note": "",
+          "foodNotes": "",
+          "noticeNotes": "",
+          "shoppingList": [
+            {
+              "text": "parco",
+              "done": false
+            },
+            {
+              "text": "Os drug 鐵",
+              "done": false
+            }
+          ]
         },
         {
           "id": "act-1796778315667",
@@ -1733,13 +1733,6 @@
         "fareText": "步行免費 ¥0",
         "ts": 1796654798205
       },
-      "TRANSIT_JR|通天閣|關西國際機場 (KIX)": {
-        "minutes": 66,
-        "modeBadge": "🚄 JR 新快速／特急直達（約 54 km）",
-        "detailText": "搭乘 JR 幹線列車含兩端步行轉乘約 66 分",
-        "fareText": "原價車資 ¥1,120（持 JR PASS 可全額折抵）",
-        "ts": 1796654805974
-      },
       "TRANSIT_JR|Harukas300展望台|通天閣": {
         "minutes": 18,
         "modeBadge": "🚶 步行散策直達最快",
@@ -1844,13 +1837,6 @@
         "detailText": "地鐵一班車直達加兩端步行約 42 分（若改搭 JR 轉乘約需 50 分）",
         "fareText": "原價車資 ¥290（地鐵需自付／若改搭 JR 轉乘可用 PASS）",
         "ts": 1796736353061
-      },
-      "TRANSIT_JR|東橫INN 大阪難波西|大鳥大社": {
-        "minutes": 43,
-        "modeBadge": "🚇 地鐵御堂筋線直達最快（亦可搭 JR 轉乘）",
-        "detailText": "地鐵一班車直達加兩端步行約 43 分（若改搭 JR 轉乘約需 51 分）",
-        "fareText": "原價車資 ¥290（地鐵需自付／若改搭 JR 轉乘可用 PASS）",
-        "ts": 1796817305785
       },
       "TRANSIT_JR|大鳥大社|Harukas300展望台": {
         "minutes": 46,
@@ -2550,6 +2536,54 @@
           "payer": "旅伴 1",
           "item": "Hands 除塵蟎",
           "amountJpy": 1886
+        },
+        {
+          "id": "ex-1797732640803",
+          "category": "🛍️ 購物伴手禮",
+          "payer": "旅伴 1",
+          "item": "愛心萌寵",
+          "amountJpy": 3608
+        },
+        {
+          "id": "ex-1797740547794",
+          "category": "🛍️ 購物伴手禮",
+          "payer": "旅伴 1",
+          "item": "無印",
+          "amountJpy": 5900,
+          "receiptItems": [
+            {
+              "name": "植物発酵液薬用エイジングケアエッ (植物發酵藥用抗老精華)",
+              "amountJpy": 1590
+            },
+            {
+              "name": "消臭機能付きごみ袋 14L (附除臭功能垃圾袋)",
+              "amountJpy": 150
+            },
+            {
+              "name": "スニーカー丈直角靴下・4足組 (運動型直角襪 4雙組)",
+              "amountJpy": 990
+            },
+            {
+              "name": "のびのびターバンタオル (彈性包頭巾)",
+              "amountJpy": 590
+            },
+            {
+              "name": "のびのびターバンタオル (彈性包頭巾)",
+              "amountJpy": 590
+            },
+            {
+              "name": "晴雨兼用 折りたたみ傘 (晴雨兩用摺疊傘)",
+              "amountJpy": 1990
+            }
+          ],
+          "receiptTextUrl": "https://raw.githubusercontent.com/JHANSIANGJYUN/travel-puzzle/main/receipts/JP-GPVMP6/ex-1797740547794.txt"
+        },
+        {
+          "id": "ex-1797746471026",
+          "category": "🍜 美食餐飲",
+          "payer": "旅伴 1",
+          "item": "藏壽司",
+          "amountJpy": 4955
         }
       ]
     },
