@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T06:01:17.572Z",
+  "updatedAt": "2026-12-20T09:07:46.171Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -2584,6 +2584,55 @@
           "payer": "旅伴 1",
           "item": "藏壽司",
           "amountJpy": 4955
+        },
+        {
+          "id": "ex-1797751580712",
+          "category": "🍜 美食餐飲",
+          "payer": "旅伴 1",
+          "item": "一番賞",
+          "amountJpy": 7900
+        },
+        {
+          "id": "ex-1797757595856",
+          "category": "🛍️ 購物伴手禮",
+          "payer": "旅伴 1",
+          "item": "Daiso",
+          "amountJpy": 1430,
+          "receiptItems": [
+            {
+              "name": "発泡パーツ（角柱50角）(泡綿零件-方柱50角)",
+              "amountJpy": 200
+            },
+            {
+              "name": "包装紙（ナチュラルライン）(包裝紙-自然線條)",
+              "amountJpy": 100
+            },
+            {
+              "name": "洗濯バッグ（型くずれ防止）(洗衣袋-防止變形)",
+              "amountJpy": 200
+            },
+            {
+              "name": "食器用クロス（スクラビン）(餐具用抹布-刷洗型)",
+              "amountJpy": 100
+            },
+            {
+              "name": "クッション洗濯ネット（ブ）(加厚洗衣網)",
+              "amountJpy": 400
+            },
+            {
+              "name": "ペット用歯みがきケアシー (寵物潔牙護理巾)",
+              "amountJpy": 200
+            },
+            {
+              "name": "T字リントブラシ (T型除毛刷)",
+              "amountJpy": 100
+            },
+            {
+              "name": "稅",
+              "amountJpy": 130
+            }
+          ],
+          "receiptTextUrl": "https://raw.githubusercontent.com/JHANSIANGJYUN/travel-puzzle/main/receipts/JP-GPVMP6/ex-1797757595856.txt"
         }
       ]
     },
