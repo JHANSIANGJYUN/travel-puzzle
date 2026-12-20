@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T10:40:30.935Z",
+  "updatedAt": "2026-12-20T13:02:48.858Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -2732,14 +2732,68 @@
           "category": "🛍️ 購物伴手禮",
           "payer": "旅伴 1",
           "item": "藥妝",
-          "amountJpy": 1333
+          "amountJpy": 1333,
+          "receiptItems": [
+            {
+              "name": "猫ちゃん歯ブラシかみかみ (貓咪潔牙咬咬玩具)",
+              "amountJpy": 398
+            },
+            {
+              "name": "グミサプリ鉄+ヒアルロ (鐵+玻尿酸軟糖補充劑)",
+              "amountJpy": 830
+            },
+            {
+              "name": "稅",
+              "amountJpy": 105
+            }
+          ],
+          "receiptTextUrl": "https://raw.githubusercontent.com/JHANSIANGJYUN/travel-puzzle/main/receipts/JP-GPVMP6/ex-1797763204304.txt"
         },
         {
           "id": "ex-1797763227120",
           "category": "🛍️ 購物伴手禮",
           "payer": "旅伴 1",
           "item": "Aeon 超市",
-          "amountJpy": 3410
+          "amountJpy": 3610,
+          "receiptItems": [
+            {
+              "name": "キレートレモンクエン酸 (檸檬酸飲料)",
+              "amountJpy": 158
+            },
+            {
+              "name": "クリーム＆コーヒーゼ (奶油咖啡凍)",
+              "amountJpy": 236
+            },
+            {
+              "name": "サントリー烏龍茶 (三得利烏龍茶)",
+              "amountJpy": 118
+            },
+            {
+              "name": "鳥取県産シャインマスカ (鳥取縣產麝香葡萄)",
+              "amountJpy": 880
+            },
+            {
+              "name": "鯛だし塩 (鯛魚高湯鹽)",
+              "amountJpy": 197
+            },
+            {
+              "name": "いちご (ベリーツ) (草莓)",
+              "amountJpy": 980
+            },
+            {
+              "name": "辛そうで辛くないラー油 (看似很辣其實不辣的辣油)",
+              "amountJpy": 348
+            },
+            {
+              "name": "桃屋 きざみにんにく (桃屋切製大蒜)",
+              "amountJpy": 278
+            },
+            {
+              "name": "堅焼きプリン (硬式布丁)",
+              "amountJpy": 148
+            }
+          ],
+          "receiptTextUrl": "https://raw.githubusercontent.com/JHANSIANGJYUN/travel-puzzle/main/receipts/JP-GPVMP6/ex-1797763227120.txt"
         }
       ]
     },
