@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T09:36:35.625Z",
+  "updatedAt": "2026-12-20T09:57:27.569Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -2719,6 +2719,13 @@
             }
           ],
           "receiptTextUrl": "https://raw.githubusercontent.com/JHANSIANGJYUN/travel-puzzle/main/receipts/JP-GPVMP6/ex-1797759098338.txt"
+        },
+        {
+          "id": "ex-1797760644800",
+          "category": "🍜 美食餐飲",
+          "payer": "旅伴 1",
+          "item": "牛舌",
+          "amountJpy": 4814
         }
       ]
     },
