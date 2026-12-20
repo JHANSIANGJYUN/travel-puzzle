@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T06:47:13+09:00",
+  "updatedAt": "2026-12-21T06:59:21+09:00",
   "jrPasses": [
     {
       "id": "jr-kansai-mini-3",
@@ -303,11 +303,11 @@
     },
     "IT210": {
       "airline": "台灣虎航 Tigerair Taiwan",
-      "airport": "關西國際機場 (KIX)",
-      "terminal": "T1",
-      "time": "06:40",
-      "aircraft": "A320",
-      "region": "kansai"
+      "airport": "成田國際機場 (NRT)",
+      "terminal": "T2",
+      "time": "06:50",
+      "aircraft": "A320neo",
+      "region": "kanto"
     },
     "IT211": {
       "airline": "台灣虎航 Tigerair",
@@ -494,7 +494,7 @@
       "region": "kyushu"
     },
     "D7378": {
-      "airline": "亞洲航空 AirAsia X",
+      "airline": "全亞洲航空 AirAsia X",
       "airport": "關西國際機場 (KIX)",
       "terminal": "T1",
       "time": "15:50",
@@ -658,7 +658,7 @@
       "airport": "羽田機場 (HND)",
       "terminal": "T3",
       "time": "07:30",
-      "aircraft": "A330-300",
+      "aircraft": "787-10",
       "region": "kanto"
     },
     "BR191": {
@@ -1130,7 +1130,7 @@
       "airport": "那霸機場 (OKA)",
       "terminal": "國際航廈",
       "time": "09:35",
-      "aircraft": "A320neo",
+      "aircraft": "A320",
       "region": "okinawa"
     },
     "MM722": {
@@ -1159,11 +1159,11 @@
     },
     "BR130": {
       "airline": "長榮航空 EVA Air",
-      "airport": "關西國際機場 (KIX)",
-      "terminal": "T1",
-      "time": "13:35",
-      "aircraft": "B777-300ER",
-      "region": "kansai"
+      "airport": "新千歲機場 (CTS)",
+      "terminal": "國際航廈",
+      "time": "08:30",
+      "aircraft": "777-300ER",
+      "region": "hokkaido"
     },
     "CI104": {
       "airline": "中華航空 China Airlines",
@@ -2065,7 +2065,7 @@
       "type": "event",
       "tag": "光影花火",
       "periodText": "12月冬季限定",
-      "note": "淀屋橋站步行即達，建議傍晚前往欣賞牆面投影與光雕。"
+      "note": "中之島水上燈光秀極為壯觀，建議從淀屋橋站步行前往。"
     },
     {
       "id": "ev-kansai-2",
@@ -2270,7 +2270,7 @@
       "category": "光影花火",
       "title": "豪斯登堡光之王國",
       "wikiJa": "ハウステンボス",
-      "location": "JR豪斯登堡站直結",
+      "location": "長崎豪斯登堡",
       "dateLabel": "冬季點燈",
       "duration": 240,
       "isIndoor": false,
@@ -2278,8 +2278,8 @@
       "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Huis_Ten_Bosch_-_01.jpg/330px-Huis_Ten_Bosch_-_01.jpg?utm_source=ja.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
       "type": "event",
       "tag": "光影花火",
-      "periodText": "冬季至春季限定",
-      "note": "世界最大級點燈，春季還有鬱金香花海，建議住宿一晚。"
+      "periodText": "冬季限定",
+      "note": "世界最大規模1300萬盞燈飾，聖誕期間有特別煙火秀。"
     },
     {
       "id": "ev-chubu-1",
@@ -2659,11 +2659,11 @@
         12
       ],
       "tag": "光影花火",
-      "periodText": "12月冬季限定",
+      "periodText": "11月中至1月",
       "location": "廣島市平和大通",
       "title": "廣島夢幻點燈",
       "duration": 90,
-      "note": "以童話為主題的燈飾遍佈市中心街道，適合晚餐後散步觀賞。"
+      "note": "以童話為主題的燈飾裝置，適合在廣島市區晚餐後散步。"
     },
     {
       "id": "auto-sanin-16-96394",
@@ -2878,10 +2878,10 @@
       ],
       "tag": "光影花火",
       "periodText": "12月中下旬",
-      "location": "仙台市定禪寺通（地鐵勾當台公園站）",
+      "location": "仙台市定禪寺通",
       "title": "SENDAI光之樂章",
       "duration": 60,
-      "note": "數百株櫸樹掛滿金黃燈飾，是東北冬季最浪漫的散步大道。"
+      "note": "數十萬顆LED燈裝飾櫸木大道，是東北最浪漫的冬季散策路徑。"
     },
     {
       "id": "auto-sanyo-14-72967",
@@ -2949,14 +2949,15 @@
       "region": "shikoku",
       "type": "event",
       "months": [
-        11
+        11,
+        12
       ],
-      "tag": "名勝點燈",
-      "periodText": "11月下旬",
-      "location": "JR「高松站」搭乘巴士約15分",
+      "tag": "光影花火",
+      "periodText": "11月下旬至12月初",
+      "location": "高松市栗林公園",
       "title": "栗林公園秋季夜間點燈",
-      "duration": 120,
-      "note": "米其林三星景點，楓葉倒映在湖面上的「倒楓」景觀必拍。"
+      "duration": 100,
+      "note": "米其林三星景點，紅葉與庭園造景在燈光下倒映水面極美。"
     },
     {
       "id": "auto-kansai-1-46480",
@@ -3104,12 +3105,12 @@
         4,
         5
       ],
-      "tag": "花季盛事",
-      "periodText": "4月中旬至5月中旬",
-      "location": "JR兩毛線「足利花卉公園站」直結",
+      "tag": "花季",
+      "periodText": "4月下旬至5月中旬",
+      "location": "JR兩毛線足利花卉公園站",
       "title": "足利花卉公園大藤節",
       "duration": 150,
-      "note": "世界最美紫藤隧道，夜間點燈後的夢幻感更勝白天，必看。"
+      "note": "世界最美紫藤花隧道，夜間點燈後夢幻感倍增，必拍大藤棚。"
     },
     {
       "id": "auto-kanto-3-32525",
@@ -3192,12 +3193,12 @@
         5,
         6
       ],
-      "tag": "季節限定",
-      "periodText": "5-6月限定",
-      "location": "立山站或扇澤站出發",
+      "tag": "常態經典",
+      "periodText": "4月中至6月中",
+      "location": "立山黑部阿爾卑斯路線",
       "title": "立山黑部雪之大谷",
-      "duration": 300,
-      "note": "壯觀的20公尺高雪牆，僅在春季開放步行體驗。"
+      "duration": 180,
+      "note": "5月仍可漫步於高達10公尺的雪牆中，需注意高山保暖。"
     },
     {
       "id": "auto-tohoku-12-82342",
@@ -3320,12 +3321,12 @@
       "months": [
         9
       ],
-      "tag": "傳統祭典",
-      "periodText": "9月秋季限定",
+      "tag": "季節祭典",
+      "periodText": "9月中旬",
       "location": "南海電鐵岸和田站周邊",
       "title": "岸和田地車祭",
-      "duration": 180,
-      "note": "震撼力十足的木製山車祭典，建議提前於岸和田站下車。"
+      "duration": 120,
+      "note": "充滿魄力的山車甩尾轉彎，是關西最具震撼力的祭典之一。"
     },
     {
       "id": "auto-kanto-3-34334",
@@ -4237,11 +4238,11 @@
         1
       ],
       "tag": "季節祭典",
-      "periodText": "1月下旬至2月",
-      "location": "支笏湖溫泉（JR千歲站轉巴士）",
+      "periodText": "1月下旬至2月中旬",
+      "location": "支笏湖溫泉區",
       "title": "支笏湖冰濤祭",
-      "duration": 120,
-      "note": "抽取湖水噴淋凍結的冰雕藝術，夜間點燈後如夢似幻，需注意保暖。"
+      "duration": 90,
+      "note": "抽取湖水噴灑凍結的冰雕，夜晚打上七彩燈光，宛如冰雪奇緣。"
     },
     {
       "id": "auto-kyushu-7-91058",
@@ -4308,12 +4309,12 @@
         2,
         3
       ],
-      "tag": "常態經典",
-      "periodText": "1月至3月中旬",
-      "location": "JR山形站轉乘巴士",
+      "tag": "季節祭典",
+      "periodText": "1月至2月",
+      "location": "藏王溫泉滑雪場",
       "title": "藏王樹冰點燈",
       "duration": 120,
-      "note": "搭乘纜車俯瞰雪怪奇景，山頂氣溫極低請務必加強保暖。"
+      "note": "搭乘纜車觀賞被稱為「雪怪」的樹冰，夜間點燈極具神祕感。"
     },
     {
       "id": "auto-sanyo-16-22235",
@@ -4902,12 +4903,12 @@
       "months": [
         1
       ],
-      "tag": "季節祭典",
+      "tag": "常態經典",
       "periodText": "1月元旦期間",
-      "location": "一畑電車出雲大社前站",
+      "location": "島根縣出雲大社",
       "title": "出雲大社初詣",
       "duration": 120,
-      "note": "日本最強結緣神社，1月參拜人潮絡繹不絕，交通略擠。"
+      "note": "日本最強結緣神社，1月參拜人潮眾多，可感受濃厚新年氣氛。"
     },
     {
       "id": "auto-sanin-17-38932",
@@ -5240,11 +5241,11 @@
         12
       ],
       "tag": "光影花火",
-      "periodText": "12月至1月冬季",
+      "periodText": "11月至隔年4月",
       "location": "JR相模湖站轉乘巴士",
       "title": "相模湖燈光秀",
-      "duration": 150,
-      "note": "關東最大級點燈，結合遊樂設施，適合親子與情侶同遊。"
+      "duration": 120,
+      "note": "關東最大規模點燈，結合遊樂園設施，適合親子同遊。"
     },
     {
       "id": "auto-kanto-4-89302",
@@ -5886,12 +5887,12 @@
       "months": [
         5
       ],
-      "tag": "傳統祭典",
-      "periodText": "5月春季限定",
-      "location": "下鴨神社、上賀茂神社",
+      "tag": "季節祭典",
+      "periodText": "5月15日限定",
+      "location": "京都下鴨神社、上賀茂神社",
       "title": "京都葵祭",
       "duration": 180,
-      "note": "京都三大祭之一，重現平安時代優雅的貴族遊行隊伍。"
+      "note": "京都三大祭之一，可欣賞平安時代貴族裝束巡遊，建議提早卡位。"
     },
     {
       "id": "auto-kanto-3-39662",
@@ -5915,11 +5916,11 @@
         5
       ],
       "tag": "花季",
-      "periodText": "5月春季限定",
-      "location": "函館路面電車五稜郭公園前",
+      "periodText": "5月上旬",
+      "location": "函館市電五稜郭公園前站",
       "title": "五稜郭公園櫻花季",
       "duration": 120,
-      "note": "星形城郭被櫻花填滿，登上展望台俯瞰粉紅星形絕景。"
+      "note": "登上五稜郭塔俯瞰星形粉紅花海，是北海道最強賞櫻勝地。"
     },
     {
       "id": "auto-okinawa-9-17714",
@@ -6493,6 +6494,104 @@
       "title": "鳴門大渦潮",
       "duration": 60,
       "note": "春季大潮期間漩渦最為壯觀，建議查閱潮汐表後搭船。"
+    },
+    {
+      "id": "auto-kyushu-8-3423",
+      "region": "kyushu",
+      "type": "event",
+      "months": [
+        9
+      ],
+      "tag": "季節祭典",
+      "periodText": "9月12日至18日",
+      "location": "福岡市筥崎宮",
+      "title": "筥崎宮放生會",
+      "duration": 120,
+      "note": "九州秋季最大祭典，參道上有數百家屋台，熱鬧非凡。"
+    },
+    {
+      "id": "auto-okinawa-9-6828",
+      "region": "okinawa",
+      "type": "event",
+      "months": [
+        1
+      ],
+      "tag": "花季",
+      "periodText": "1月下旬",
+      "location": "名護城公園或今歸仁城跡",
+      "title": "沖繩寒緋櫻花季",
+      "duration": 90,
+      "note": "全日本最早盛開的櫻花，深粉紅色花瓣與古城牆交織美景。"
+    },
+    {
+      "id": "auto-okinawa-10-72935",
+      "region": "okinawa",
+      "type": "event",
+      "months": [
+        5
+      ],
+      "tag": "季節祭典",
+      "periodText": "5月3日至5日",
+      "location": "那霸港新港埠頭",
+      "title": "那霸龍舟賽",
+      "duration": 120,
+      "note": "沖繩最大規模龍舟賽，可體驗傳統文化並欣賞海上煙火。"
+    },
+    {
+      "id": "auto-chubu-11-28045",
+      "region": "chubu",
+      "type": "event",
+      "months": [
+        12
+      ],
+      "tag": "光影花火",
+      "periodText": "冬季限定",
+      "location": "三重縣名花之里",
+      "title": "名花之里冬之燈火",
+      "duration": 150,
+      "note": "全日最大光之隧道，建議傍晚入場同時欣賞日落與點燈。"
+    },
+    {
+      "id": "auto-sanyo-16-63258",
+      "region": "sanyo",
+      "type": "event",
+      "months": [
+        9
+      ],
+      "tag": "季節祭典",
+      "periodText": "9月秋分時期",
+      "location": "岡山後樂園",
+      "title": "後樂園名月鑑賞會",
+      "duration": 90,
+      "note": "日本三大名園之一，在月光下欣賞傳統表演，氛圍優雅。"
+    },
+    {
+      "id": "auto-sanin-18-75159",
+      "region": "sanin",
+      "type": "event",
+      "months": [
+        5
+      ],
+      "tag": "花季",
+      "periodText": "4月下旬至5月上旬",
+      "location": "島根縣由志園",
+      "title": "由志園大池牡丹",
+      "duration": 90,
+      "note": "三萬朵牡丹花漂浮在池面上的絕景，是5月山陰旅遊亮點。"
+    },
+    {
+      "id": "auto-shikoku-20-14515",
+      "region": "shikoku",
+      "type": "spot",
+      "months": [
+        5
+      ],
+      "tag": "常態經典",
+      "periodText": "5月氣候宜人",
+      "location": "島波海道（今治端）",
+      "title": "島波海道單車跨海",
+      "duration": 300,
+      "note": "5月風和日麗最適合騎單車跨越瀨戶內海，建議租借電動單車。"
     }
   ],
   "stations": [
