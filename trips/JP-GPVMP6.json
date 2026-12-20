@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T09:07:46.171Z",
+  "updatedAt": "2026-12-20T09:32:36.792Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -2633,6 +2633,92 @@
             }
           ],
           "receiptTextUrl": "https://raw.githubusercontent.com/JHANSIANGJYUN/travel-puzzle/main/receipts/JP-GPVMP6/ex-1797757595856.txt"
+        },
+        {
+          "id": "ex-1797758953035",
+          "category": "🍜 美食餐飲",
+          "payer": "旅伴 1",
+          "item": "中村藤吉",
+          "amountJpy": 1067,
+          "receiptItems": [
+            {
+              "name": "コイメマッチャチョコ (濃抹茶巧克力)",
+              "amountJpy": 1446
+            },
+            {
+              "name": "センチャTB (煎茶茶包)",
+              "amountJpy": 1389
+            },
+            {
+              "name": "稅226",
+              "amountJpy": 0
+            },
+            {
+              "name": "折2000",
+              "amountJpy": 0
+            }
+          ],
+          "receiptTextUrl": "https://raw.githubusercontent.com/JHANSIANGJYUN/travel-puzzle/main/receipts/JP-GPVMP6/ex-1797758953035.txt"
+        },
+        {
+          "id": "ex-1797759030428",
+          "category": "🍜 美食餐飲",
+          "payer": "旅伴 1",
+          "item": "Uniqlo",
+          "amountJpy": 9050,
+          "receiptItems": [
+            {
+              "name": "Wスムースコットンクルーネックセーター (女裝棉質圓領毛衣)",
+              "amountJpy": 2990
+            },
+            {
+              "name": "ヒートテックライニンググローブ (HEATTECH 保暖手套)",
+              "amountJpy": 1290
+            },
+            {
+              "name": "Wスムースコットンクルーネックセーター (女裝棉質圓領毛衣)",
+              "amountJpy": 2990
+            },
+            {
+              "name": "Kソックス (童裝襪子)",
+              "amountJpy": 790
+            },
+            {
+              "name": "Kドライスウェットシャツ (童裝快乾運動衫)",
+              "amountJpy": 1990
+            }
+          ],
+          "receiptTextUrl": "https://raw.githubusercontent.com/JHANSIANGJYUN/travel-puzzle/main/receipts/JP-GPVMP6/ex-1797759030428.txt"
+        },
+        {
+          "id": "ex-1797759098338",
+          "category": "🍜 美食餐飲",
+          "payer": "旅伴 1",
+          "item": "Gu",
+          "amountJpy": 2150,
+          "receiptItems": [
+            {
+              "name": "Wパフィータッチハイネックセーター（W Puffy Touch 高領毛衣）",
+              "amountJpy": 1990
+            },
+            {
+              "name": "Wパフィータッチハイネックセーター（W Puffy Touch 高領毛衣）",
+              "amountJpy": 1990
+            },
+            {
+              "name": "Wスウェットパーカ（W 休閒連帽上衣）",
+              "amountJpy": 2990
+            },
+            {
+              "name": "Wサニタリーショーツ（W 生理褲）",
+              "amountJpy": 590
+            },
+            {
+              "name": "Wサニタリーショーツ（W 生理褲）",
+              "amountJpy": 590
+            }
+          ],
+          "receiptTextUrl": "https://raw.githubusercontent.com/JHANSIANGJYUN/travel-puzzle/main/receipts/JP-GPVMP6/ex-1797759098338.txt"
         }
       ]
     },
