@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T23:56:19.987Z",
+  "updatedAt": "2026-12-20T01:35:02.327Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -2507,6 +2507,42 @@
           "payer": "旅伴 1",
           "item": "關西樂享2",
           "amountJpy": 4053
+        },
+        {
+          "id": "ex-1797725818637",
+          "category": "🍜 美食餐飲",
+          "payer": "旅伴 1",
+          "item": "星巴客",
+          "amountJpy": 1091,
+          "receiptItems": [
+            {
+              "name": "T アイス コーヒー (Tall 冰咖啡)",
+              "amountJpy": 414
+            },
+            {
+              "name": "V アイス スターバックス ラテ (Venti 冰星巴克那堤)",
+              "amountJpy": 578
+            }
+          ],
+          "receiptTextUrl": "https://raw.githubusercontent.com/JHANSIANGJYUN/travel-puzzle/main/receipts/JP-GPVMP6/ex-1797725818637.txt"
+        },
+        {
+          "id": "ex-1797730471982",
+          "category": "🛍️ 購物伴手禮",
+          "payer": "旅伴 1",
+          "item": "Standard",
+          "amountJpy": 660,
+          "receiptItems": [
+            {
+              "name": "ジュートランチバッグ (黃麻午餐袋)",
+              "amountJpy": 330
+            },
+            {
+              "name": "ショッピングバッグ (購物袋)",
+              "amountJpy": 330
+            }
+          ],
+          "receiptTextUrl": "https://raw.githubusercontent.com/JHANSIANGJYUN/travel-puzzle/main/receipts/JP-GPVMP6/ex-1797730471982.txt"
         }
       ]
     },
@@ -2569,7 +2605,7 @@
         "photoUrl": "https://places.googleapis.com/v1/places/ChIJ49PvUVQHAWARTAF7WU_Wqqs/photos/AV-0GLcOs_8m7Th8aDK068TGo5CZdthxRmhWk5RrvwnJR4EWaJpLre3ppm1vKAXikPSDG5DlbAXDqp5pGXGNMutVHEzcqlRo9xFI4q-0ii6TR4IP0Tblahif5Kw-InnS_tgg7tb5Ef0npd88oLPei_fW-g8MkAX9oycqvtouXLhPPBtcE4FmzvnkFTNCxSGSs6v8M4OYrkgouZ2CmSWrrSXdEFVQEhFsJLT_MdTdpP_oN4fDGBOC_sbaZrTWSYo3BImPuOhWkUZUf1Yg9mtsjv6YQA_IyerKCJrWSH1SWfvQVORdQVlqWg2mrEv1g2C-vUie5Cn9oqnh5YMckLWDBdHfmrmP5BHQmL3i_P5OJZHuiBFdtezp5_hhq_gm3kipkZObLmYTi-3XZ4NzfwMA9fgqyE_6pSk502k/media?maxWidthPx=600&key=AIzaSyByB_1EwCQhqq2TY-8uK0Qy6wiF-b1goL0"
       }
     ],
-    "expenseSelectedDay": 1,
+    "expenseSelectedDay": 3,
     "dismissedHotelExpenseDays": [],
     "travelerCount": 2,
     "regionId": "kansai",
