@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T13:02:48.858Z",
+  "updatedAt": "2026-12-21T06:13:48.855Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -39,7 +39,7 @@
     "jrPassId2": "jr-kansai-wide-5",
     "jrPassStartDay2": 4,
     "activeDay": 4,
-    "timelineViewMode": "overview",
+    "timelineViewMode": "single",
     "sectionTwoTab": "expense",
     "jrPassCostOverrideJpy": 5089,
     "dayStartTimes": {
@@ -272,19 +272,18 @@
       ],
       "4": [
         {
+          "id": "act-1797773823034",
+          "title": "難波八坂神社",
+          "tag": "經典名勝",
+          "duration": 20,
+          "note": ""
+        },
+        {
           "id": "act-1795440812039",
           "title": "大鳥大社",
           "tag": "4★+ 搜尋",
           "duration": 45,
           "note": "坐落在靜謐森林裡的宏偉神道教神社，內有大型木造鳥居和銅像。"
-        },
-        {
-          "id": "act-1795095375473-xybj",
-          "title": "Harukas300展望台",
-          "type": "經典景點",
-          "duration": 60,
-          "isIndoor": false,
-          "note": ""
         },
         {
           "id": "act-1796782941408",
@@ -386,7 +385,8 @@
       "2|遠東悅樂大阪難波南酒店|客美多咖啡 難波CITY店": 10,
       "2|客美多咖啡 難波CITY店|Bic Camera 難波店": 6,
       "2|遊びトレジャー本店|OS Drug Sannomiya オーエスドラッグ 三宮店": 6,
-      "2|東橫INN 大阪難波西|客美多咖啡 難波CITY店": 9
+      "2|東橫INN 大阪難波西|客美多咖啡 難波CITY店": 9,
+      "4|東橫INN 大阪難波西|難波八坂神社": 2
     },
     "routeCache": {
       "TRANSIT|道頓堀一蘭拉麵|道頓堀＆心齋橋晚餐逛街（固力果跑跑人）": {
@@ -1918,6 +1918,15 @@
     },
     "trashBin": [
       {
+        "id": "act-1795095375473-xybj",
+        "title": "Harukas300展望台",
+        "type": "經典景點",
+        "duration": 60,
+        "isIndoor": false,
+        "note": "",
+        "originalDay": 4
+      },
+      {
         "id": "act-1797425318757",
         "title": "マクドナルド 新大阪駅店",
         "tag": "美食逛街",
@@ -2795,6 +2804,57 @@
           ],
           "receiptTextUrl": "https://raw.githubusercontent.com/JHANSIANGJYUN/travel-puzzle/main/receipts/JP-GPVMP6/ex-1797763227120.txt"
         }
+      ],
+      "4": [
+        {
+          "id": "ex-1797817919677",
+          "category": "🎮 休閒娛樂",
+          "payer": "旅伴 1",
+          "item": "大鳥大社",
+          "amountJpy": 2100
+        },
+        {
+          "id": "ex-1797825701276",
+          "category": "🍜 美食餐飲",
+          "payer": "旅伴 1",
+          "item": "星巴克",
+          "amountJpy": 3196
+        },
+        {
+          "id": "ex-1797825899782",
+          "category": "🍜 美食餐飲",
+          "payer": "旅伴 1",
+          "item": "燒肉",
+          "amountJpy": 3880
+        },
+        {
+          "id": "ex-1797827159011",
+          "category": "🍜 美食餐飲",
+          "payer": "旅伴 1",
+          "item": "波玩具",
+          "amountJpy": 1155
+        },
+        {
+          "id": "ex-1797830687647",
+          "category": "🛍️ 購物伴手禮",
+          "payer": "旅伴 1",
+          "item": "恐龍",
+          "amountJpy": 1210
+        },
+        {
+          "id": "ex-1797830738901",
+          "category": "🛍️ 購物伴手禮",
+          "payer": "旅伴 1",
+          "item": "卡比",
+          "amountJpy": 1870
+        },
+        {
+          "id": "ex-1797831749254",
+          "category": "🛍️ 購物伴手禮",
+          "payer": "旅伴 1",
+          "item": "起司蛋糕",
+          "amountJpy": 2330
+        }
       ]
     },
     "recFilter": "all",
@@ -2856,7 +2916,7 @@
         "photoUrl": "https://places.googleapis.com/v1/places/ChIJ49PvUVQHAWARTAF7WU_Wqqs/photos/AV-0GLcOs_8m7Th8aDK068TGo5CZdthxRmhWk5RrvwnJR4EWaJpLre3ppm1vKAXikPSDG5DlbAXDqp5pGXGNMutVHEzcqlRo9xFI4q-0ii6TR4IP0Tblahif5Kw-InnS_tgg7tb5Ef0npd88oLPei_fW-g8MkAX9oycqvtouXLhPPBtcE4FmzvnkFTNCxSGSs6v8M4OYrkgouZ2CmSWrrSXdEFVQEhFsJLT_MdTdpP_oN4fDGBOC_sbaZrTWSYo3BImPuOhWkUZUf1Yg9mtsjv6YQA_IyerKCJrWSH1SWfvQVORdQVlqWg2mrEv1g2C-vUie5Cn9oqnh5YMckLWDBdHfmrmP5BHQmL3i_P5OJZHuiBFdtezp5_hhq_gm3kipkZObLmYTi-3XZ4NzfwMA9fgqyE_6pSk502k/media?maxWidthPx=600&key=AIzaSyByB_1EwCQhqq2TY-8uK0Qy6wiF-b1goL0"
       }
     ],
-    "expenseSelectedDay": 3,
+    "expenseSelectedDay": 4,
     "dismissedHotelExpenseDays": [],
     "travelerCount": 2,
     "regionId": "kansai",
