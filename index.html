@@ -55,7 +55,7 @@
                 <div>
                     <div class="flex items-center flex-wrap gap-1.5">
                         <h1 onclick="goToTripsHub()" class="font-serif text-base sm:text-lg font-bold text-indigoJp tracking-wide cursor-pointer hover:text-vermilion transition-colors">旅遊拼圖 Travel Puzzle</h1>
-                        <span id="app-version-badge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-indigoJp/10 text-indigoJp">v2.19</span>
+                        <span id="app-version-badge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-indigoJp/10 text-indigoJp">v2.20</span>
                         <span id="cloud-db-version-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EFE9DC] text-stone-600">🌐 讀取 db.json 中</span>
                         <span id="auto-save-status" class="text-[11px] text-stone-500 font-medium">☁️ 已自動儲存</span>
                     </div>
@@ -505,35 +505,47 @@
                 </div>
 
                 <!-- 單日零用開銷新增區 -->
-                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center bg-washi p-3 rounded-xl border border-[#E5DEC9]">
-                    <div class="sm:col-span-2">
-                        <select id="expense-day-select" onchange="handleExpenseDaySelectChange(this.value)" aria-label="選擇記帳天數" class="w-full bg-white border border-stone-300 rounded-xl px-2 py-2 text-xs font-bold text-indigoJp text-center cursor-pointer focus:outline-none focus:border-indigoJp">
-                            <option value="1">Day 1 開銷</option>
-                        </select>
+                <div class="bg-washi p-3 rounded-xl border border-[#E5DEC9] space-y-2.5">
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+                        <div class="sm:col-span-2">
+                            <select id="expense-day-select" onchange="handleExpenseDaySelectChange(this.value)" aria-label="選擇記帳天數" class="w-full bg-white border border-stone-300 rounded-xl px-2 py-2 text-xs font-bold text-indigoJp text-center cursor-pointer focus:outline-none focus:border-indigoJp">
+                                <option value="1">Day 1 開銷</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <select id="expense-category" aria-label="消費分類" class="w-full bg-white border border-stone-300 rounded-xl px-2 py-2 text-xs font-bold text-sumi">
+                                <option value="🍜 美食餐飲">🍜 美食餐飲</option>
+                                <option value="🎟️ 門票">🎟️ 門票</option>
+                                <option value="🛍️ 購物伴手禮">🛍️ 購物伴手禮</option>
+                                <option value="🚇 交通IC卡/計程車">🚇 交通IC卡/計程車</option>
+                                <option value="🎮 休閒娛樂">🎮 休閒娛樂</option>
+                                <option value="📦 其他開銷">📦 其他開銷</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <select id="expense-payer" aria-label="消費付款人" class="w-full bg-white border border-stone-300 rounded-xl px-2 py-2 text-xs font-bold text-indigoJp">
+                                <option value="旅伴 1">👤 旅伴 1</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-3">
+                            <input type="text" id="expense-item-name" placeholder="消費項目（如：藥妝店、折扣折價券）" aria-label="消費項目名稱" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <input type="number" id="expense-amount-jpy" placeholder="日圓 ¥（折扣填負數）" aria-label="日圓金額" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs font-mono font-bold">
+                        </div>
+                        <div class="sm:col-span-1">
+                            <button type="button" onclick="addExpenseRecord()" class="w-full bg-vermilion hover:bg-indigoJp text-white font-bold text-xs py-2 px-2 rounded-xl cursor-pointer">記一筆</button>
+                        </div>
                     </div>
-                    <div class="sm:col-span-2">
-                        <select id="expense-category" aria-label="消費分類" class="w-full bg-white border border-stone-300 rounded-xl px-2 py-2 text-xs font-bold text-sumi">
-                            <option value="🍜 美食餐飲">🍜 美食餐飲</option>
-                            <option value="🎟️ 門票">🎟️ 門票</option>
-                            <option value="🛍️ 購物伴手禮">🛍️ 購物伴手禮</option>
-                            <option value="🚇 交通IC卡/計程車">🚇 交通IC卡/計程車</option>
-                            <option value="🎮 休閒娛樂">🎮 休閒娛樂</option>
-                            <option value="📦 其他開銷">📦 其他開銷</option>
-                        </select>
-                    </div>
-                    <div class="sm:col-span-2">
-                        <select id="expense-payer" aria-label="消費付款人" class="w-full bg-white border border-stone-300 rounded-xl px-2 py-2 text-xs font-bold text-indigoJp">
-                            <option value="旅伴 1">👤 旅伴 1</option>
-                        </select>
-                    </div>
-                    <div class="sm:col-span-3">
-                        <input type="text" id="expense-item-name" placeholder="消費項目（如：藥妝店、一蘭拉麵）" aria-label="消費項目名稱" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs">
-                    </div>
-                    <div class="sm:col-span-2">
-                        <input type="number" id="expense-amount-jpy" placeholder="日圓 ¥" min="1" aria-label="日圓金額" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs font-mono font-bold">
-                    </div>
-                    <div class="sm:col-span-1">
-                        <button type="button" onclick="addExpenseRecord()" class="w-full bg-vermilion hover:bg-indigoJp text-white font-bold text-xs py-2 px-2 rounded-xl cursor-pointer">記一筆</button>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#E5DEC9] text-xs">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <input type="file" id="quick-receipt-camera-input" accept="image/*" capture="environment" onchange="handleQuickReceiptExpense(this)" class="hidden">
+                            <input type="file" id="quick-receipt-upload-input" accept="image/*" onchange="handleQuickReceiptExpense(this)" class="hidden">
+                            <button type="button" id="quick-receipt-camera-btn" onclick="document.getElementById('quick-receipt-camera-input').click()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold transition-colors cursor-pointer">📷 拍收據記一筆</button>
+                            <button type="button" id="quick-receipt-upload-btn" onclick="document.getElementById('quick-receipt-upload-input').click()" class="px-3 py-1.5 rounded-xl bg-indigoJp hover:bg-indigoJp/90 text-white font-bold transition-colors cursor-pointer">🖼️ 選照片辨識記帳</button>
+                            <span class="text-[11px] text-stone-500">AI 自動辨識商店名稱、分類、明細與負數折扣金額</span>
+                        </div>
+                        <span id="quick-receipt-status" class="text-[11px] font-bold text-stone-500"></span>
                     </div>
                 </div>
 
@@ -777,7 +789,7 @@
                         <input type="text" id="receipt-new-item-name" placeholder="手動補登品項（如：合利他命、休足時間）" class="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs">
                     </div>
                     <div class="sm:col-span-3">
-                        <input type="number" id="receipt-new-item-jpy" placeholder="日圓 ¥" min="0" class="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs font-mono font-bold">
+                        <input type="number" id="receipt-new-item-jpy" placeholder="日圓 ¥（折扣填負數）" class="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs font-mono font-bold">
                     </div>
                     <div class="sm:col-span-2">
                         <button type="button" onclick="addManualReceiptItem()" class="w-full bg-indigoJp hover:bg-vermilion text-white text-xs font-bold py-1.5 px-2 rounded-lg cursor-pointer">＋ 新增</button>
