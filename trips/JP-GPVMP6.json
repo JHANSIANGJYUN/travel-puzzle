@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T06:13:48.855Z",
+  "updatedAt": "2026-12-23T13:18:32.048Z",
   "syncCode": "JP-GPVMP6",
   "appState": {
     "tripCode": "JP-GPVMP6",
@@ -2394,7 +2394,7 @@
           "category": "🛍️ 購物伴手禮",
           "payer": "旅伴 1",
           "item": "Bic camera",
-          "amountJpy": 13548,
+          "amountJpy": 8385,
           "receiptItems": [
             {
               "name": "レゴブロック 赤ちゃんブタのお (LEGO 樂高 小豬)",
@@ -2474,15 +2474,15 @@
             },
             {
               "name": "Coupon-862",
-              "amountJpy": 0
+              "amountJpy": -862
             },
             {
               "name": "商品券4000",
-              "amountJpy": 0
+              "amountJpy": -4000
             },
             {
               "name": "免稅-1163",
-              "amountJpy": 0
+              "amountJpy": -1163
             }
           ],
           "receiptTextUrl": "https://raw.githubusercontent.com/JHANSIANGJYUN/travel-puzzle/main/receipts/JP-GPVMP6/ex-1797688187187.txt"
@@ -2558,7 +2558,7 @@
           "category": "🛍️ 購物伴手禮",
           "payer": "旅伴 1",
           "item": "無印",
-          "amountJpy": 5900,
+          "amountJpy": 5364,
           "receiptItems": [
             {
               "name": "植物発酵液薬用エイジングケアエッ (植物發酵藥用抗老精華)",
@@ -2583,6 +2583,10 @@
             {
               "name": "晴雨兼用 折りたたみ傘 (晴雨兩用摺疊傘)",
               "amountJpy": 1990
+            },
+            {
+              "name": "退稅",
+              "amountJpy": -536
             }
           ],
           "receiptTextUrl": "https://raw.githubusercontent.com/JHANSIANGJYUN/travel-puzzle/main/receipts/JP-GPVMP6/ex-1797740547794.txt"
@@ -2674,7 +2678,7 @@
           "category": "🍜 美食餐飲",
           "payer": "旅伴 1",
           "item": "Uniqlo",
-          "amountJpy": 9050,
+          "amountJpy": 8137,
           "receiptItems": [
             {
               "name": "Wスムースコットンクルーネックセーター (女裝棉質圓領毛衣)",
@@ -2695,6 +2699,14 @@
             {
               "name": "Kドライスウェットシャツ (童裝快乾運動衫)",
               "amountJpy": 1990
+            },
+            {
+              "name": "退稅",
+              "amountJpy": -913
+            },
+            {
+              "name": "商品券",
+              "amountJpy": -1000
             }
           ],
           "receiptTextUrl": "https://raw.githubusercontent.com/JHANSIANGJYUN/travel-puzzle/main/receipts/JP-GPVMP6/ex-1797759030428.txt"
@@ -2704,7 +2716,7 @@
           "category": "🍜 美食餐飲",
           "payer": "旅伴 1",
           "item": "Gu",
-          "amountJpy": 2150,
+          "amountJpy": 1410,
           "receiptItems": [
             {
               "name": "Wパフィータッチハイネックセーター（W Puffy Touch 高領毛衣）",
@@ -2725,6 +2737,14 @@
             {
               "name": "Wサニタリーショーツ（W 生理褲）",
               "amountJpy": 590
+            },
+            {
+              "name": "商品券",
+              "amountJpy": -6000
+            },
+            {
+              "name": "退稅",
+              "amountJpy": -740
             }
           ],
           "receiptTextUrl": "https://raw.githubusercontent.com/JHANSIANGJYUN/travel-puzzle/main/receipts/JP-GPVMP6/ex-1797759098338.txt"
@@ -2916,7 +2936,7 @@
         "photoUrl": "https://places.googleapis.com/v1/places/ChIJ49PvUVQHAWARTAF7WU_Wqqs/photos/AV-0GLcOs_8m7Th8aDK068TGo5CZdthxRmhWk5RrvwnJR4EWaJpLre3ppm1vKAXikPSDG5DlbAXDqp5pGXGNMutVHEzcqlRo9xFI4q-0ii6TR4IP0Tblahif5Kw-InnS_tgg7tb5Ef0npd88oLPei_fW-g8MkAX9oycqvtouXLhPPBtcE4FmzvnkFTNCxSGSs6v8M4OYrkgouZ2CmSWrrSXdEFVQEhFsJLT_MdTdpP_oN4fDGBOC_sbaZrTWSYo3BImPuOhWkUZUf1Yg9mtsjv6YQA_IyerKCJrWSH1SWfvQVORdQVlqWg2mrEv1g2C-vUie5Cn9oqnh5YMckLWDBdHfmrmP5BHQmL3i_P5OJZHuiBFdtezp5_hhq_gm3kipkZObLmYTi-3XZ4NzfwMA9fgqyE_6pSk502k/media?maxWidthPx=600&key=AIzaSyByB_1EwCQhqq2TY-8uK0Qy6wiF-b1goL0"
       }
     ],
-    "expenseSelectedDay": 4,
+    "expenseSelectedDay": 3,
     "dismissedHotelExpenseDays": [],
     "travelerCount": 2,
     "regionId": "kansai",
