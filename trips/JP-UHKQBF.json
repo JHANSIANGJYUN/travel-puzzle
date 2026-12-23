@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T13:19:57.203Z",
+  "updatedAt": "2026-12-23T13:28:47.508Z",
   "syncCode": "JP-UHKQBF",
   "appState": {
     "tripCode": "JP-UHKQBF",
@@ -38,15 +38,15 @@
     "useSecondJrPass": false,
     "jrPassId2": "jr-haruka-oneway",
     "jrPassStartDay2": 1,
-    "activeDay": 5,
+    "activeDay": 4,
     "timelineViewMode": "single",
-    "sectionTwoTab": "expense",
+    "sectionTwoTab": "itinerary",
     "jrPassCostOverrideJpy": null,
     "dayStartTimes": {
       "1": "16:20",
       "2": "09:00",
       "3": "09:00",
-      "4": "09:30"
+      "4": "09:00"
     },
     "dayHotels": {
       "1": "金澤東口站前微笑尊貴飯店",
@@ -81,6 +81,18 @@
       ],
       "2": [
         {
+          "id": "act-1798032051370",
+          "title": "白川鄉合掌村",
+          "tag": "經典名勝",
+          "duration": 300,
+          "note": "",
+          "foodNotes": "",
+          "noticeNotes": "",
+          "shoppingList": []
+        }
+      ],
+      "3": [
+        {
           "id": "act-1795322593499",
           "title": "近江町市場",
           "tag": "美食逛街",
@@ -93,12 +105,28 @@
           "tag": "經典名勝",
           "duration": 90,
           "note": ""
+        },
+        {
+          "id": "act-1798032022688",
+          "title": "東茶屋街",
+          "tag": "美食逛街",
+          "duration": 90,
+          "note": ""
         }
       ],
-      "3": [],
-      "4": []
+      "4": [
+        {
+          "id": "act-1798032461546",
+          "title": "西川ショップ スリープナビ ジェイアール京都伊勢丹店",
+          "tag": "美食逛街",
+          "duration": 60,
+          "note": ""
+        }
+      ]
     },
-    "manualTransitMinutes": {},
+    "manualTransitMinutes": {
+      "4|金澤東口站前微笑尊貴飯店|SMART PLACE INN Kyoto Nijojo-mae Station": 150
+    },
     "routeCache": {
       "TRANSIT|關西國際機場 (KIX)|東橫INN 大阪難波西": {
         "minutes": 73,
