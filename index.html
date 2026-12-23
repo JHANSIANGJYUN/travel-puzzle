@@ -55,7 +55,7 @@
                 <div>
                     <div class="flex items-center flex-wrap gap-1.5">
                         <h1 onclick="goToTripsHub()" class="font-serif text-base sm:text-lg font-bold text-indigoJp tracking-wide cursor-pointer hover:text-vermilion transition-colors">旅遊拼圖 Travel Puzzle</h1>
-                        <span id="app-version-badge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-indigoJp/10 text-indigoJp">v2.20</span>
+                        <span id="app-version-badge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-indigoJp/10 text-indigoJp">v2.21</span>
                         <span id="cloud-db-version-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EFE9DC] text-stone-600">🌐 讀取 db.json 中</span>
                         <span id="auto-save-status" class="text-[11px] text-stone-500 font-medium">☁️ 已自動儲存</span>
                     </div>
@@ -350,9 +350,10 @@
                 <div class="flex items-center flex-wrap gap-2.5">
                     <span class="w-6 h-6 rounded-full bg-indigoJp text-white text-xs font-bold flex items-center justify-center">2</span>
                     <h2 class="font-serif text-lg font-bold text-indigoJp">每日行程拼圖時間軸與記帳本</h2>
-                    <div class="inline-flex bg-washi p-1 rounded-xl border border-[#DFD7C5] text-xs font-bold">
+                    <div class="inline-flex flex-wrap bg-washi p-1 rounded-xl border border-[#DFD7C5] text-xs font-bold gap-0.5">
                         <button type="button" id="section2-tab-itinerary-btn" onclick="setSectionTwoTab('itinerary')" class="px-3 py-1 rounded-lg bg-indigoJp text-white shadow-2xs transition-all cursor-pointer">🧩 每日行程拼圖</button>
                         <button type="button" id="section2-tab-expense-btn" onclick="setSectionTwoTab('expense')" class="px-3 py-1 rounded-lg text-stone-600 hover:text-indigoJp transition-all cursor-pointer">💰 旅遊記帳本</button>
+                        <button type="button" id="section2-tab-phrases-btn" onclick="setSectionTwoTab('phrases')" class="px-3 py-1 rounded-lg text-stone-600 hover:text-indigoJp transition-all cursor-pointer">🗣️ 日文翻譯小卡</button>
                     </div>
                 </div>
                 <div id="section2-itinerary-toolbar" class="flex items-center gap-2 flex-wrap">
@@ -575,6 +576,60 @@
                         </div>
                     </div>
                 </div>
+            </div>
+
+            <!-- 分頁三：中日旅遊常用翻譯小卡 -->
+            <div id="section2-phrases-panel" class="hidden space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <span class="text-lg">🗣️</span>
+                        <div>
+                            <h3 class="font-serif font-bold text-base text-indigoJp">中日旅遊常用翻譯小卡（點開大字給店員看・發音・Gemini 即時翻譯）</h3>
+                            <p class="text-[11px] text-stone-500">內建寄放行李、點餐、退稅、問路等高頻小卡；亦可輸入中文呼叫 Gemini 翻譯後自行新增保存</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="resetTravelPhrasesToDefault()" class="text-[11px] font-bold text-stone-500 hover:text-vermilion underline cursor-pointer">↺ 恢復預設常用小卡</button>
+                </div>
+
+                <!-- 新增／AI 翻譯小卡表單 -->
+                <div class="bg-washi p-3.5 rounded-xl border border-[#E5DEC9] space-y-2.5 text-xs">
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+                        <div class="sm:col-span-3">
+                            <select id="phrase-new-category" aria-label="小卡分類" class="w-full bg-white border border-stone-300 rounded-xl px-2.5 py-2 text-xs font-bold text-indigoJp">
+                                <option value="住宿行李">🏨 住宿行李</option>
+                                <option value="餐飲點餐">🍜 餐飲點餐</option>
+                                <option value="購物退稅">🛍️ 購物退稅</option>
+                                <option value="交通問路">🚉 交通問路</option>
+                                <option value="緊急常用">🆘 緊急常用</option>
+                                <option value="自訂小卡" selected>⭐ 自訂小卡</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-6">
+                            <input type="text" id="phrase-new-zh" placeholder="輸入中文句子（如：請問這裡有賣無糖綠茶嗎？）" aria-label="中文句子" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs">
+                        </div>
+                        <div class="sm:col-span-3">
+                            <button type="button" id="phrase-ai-translate-btn" onclick="translatePhraseWithGemini()" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs py-2 px-3 rounded-xl transition-colors cursor-pointer">✨ AI 翻譯成日文</button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+                        <div class="sm:col-span-5">
+                            <input type="text" id="phrase-new-ja" placeholder="日文內容（AI 自動填入或手動輸入）" aria-label="日文內容" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs font-bold text-indigoJp">
+                        </div>
+                        <div class="sm:col-span-5">
+                            <input type="text" id="phrase-new-kana" placeholder="讀音／羅馬拼音（選填，方便跟讀）" aria-label="日文讀音" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs text-stone-600">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <button type="button" id="phrase-add-btn" onclick="addCustomTravelPhrase()" class="w-full bg-vermilion hover:bg-indigoJp text-white font-bold text-xs py-2 px-3 rounded-xl transition-colors cursor-pointer">＋ 新增小卡</button>
+                        </div>
+                    </div>
+                    <div id="phrase-ai-status" class="text-[11px] font-bold text-stone-500"></div>
+                </div>
+
+                <!-- 分類篩選列 -->
+                <div id="phrase-category-filters" class="flex flex-wrap items-center gap-1.5 text-xs"></div>
+
+                <!-- 小卡卡片網格 -->
+                <div id="phrase-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
             </div>
         </section>
 
@@ -886,6 +941,28 @@
             <div class="flex justify-end gap-2 pt-2 border-t border-[#EAE3D2]">
                 <button type="button" onclick="closeActivityDetailModal()" class="px-4 py-2 rounded-xl border border-stone-300 text-xs font-bold text-stone-600 hover:bg-stone-100 cursor-pointer">取消</button>
                 <button type="button" id="act-save-detail-btn" onclick="saveActivityDetailModal()" class="px-5 py-2 rounded-xl bg-vermilion hover:bg-indigoJp text-white text-xs font-bold cursor-pointer">💾 儲存項目內容</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 日文翻譯小卡全螢幕大字顯示彈窗（給店員／櫃台看） -->
+    <div id="phrase-fullscreen-modal" onclick="closePhraseFullscreenModal()" class="fixed inset-0 z-50 hidden bg-indigoJp/95 backdrop-blur-xs flex items-center justify-center p-6 cursor-pointer">
+        <div onclick="event.stopPropagation()" class="bg-[#FCF9F2] rounded-3xl max-w-2xl w-full p-8 space-y-6 shadow-2xl border-2 border-[#DFD7C5] text-center cursor-default">
+            <div class="flex items-center justify-between">
+                <span id="phrase-fs-category" class="text-xs font-bold px-3 py-1 rounded-full bg-indigoJp/10 text-indigoJp"></span>
+                <button type="button" onclick="closePhraseFullscreenModal()" class="text-stone-400 hover:text-vermilion text-xl font-bold cursor-pointer">✕</button>
+            </div>
+            <div class="space-y-4 py-4">
+                <p id="phrase-fs-ja" class="font-serif font-bold text-3xl sm:text-5xl text-indigoJp leading-snug tracking-wide break-words"></p>
+                <p id="phrase-fs-kana" class="text-sm sm:text-base text-stone-500 font-mono"></p>
+                <div class="pt-4 border-t border-[#EAE3D2]">
+                    <p id="phrase-fs-zh" class="text-base sm:text-lg font-bold text-sumi"></p>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <button type="button" id="phrase-fs-speak-btn" onclick="speakPhraseFromFullscreen()" class="px-5 py-2.5 rounded-2xl bg-indigoJp hover:bg-vermilion text-white text-sm font-bold cursor-pointer">🔊 播放日文發音</button>
+                <button type="button" id="phrase-fs-copy-btn" onclick="copyPhraseFromFullscreen()" class="px-5 py-2.5 rounded-2xl bg-white hover:bg-washi text-indigoJp border border-stone-300 text-sm font-bold cursor-pointer">📋 複製日文</button>
+                <button type="button" onclick="closePhraseFullscreenModal()" class="px-5 py-2.5 rounded-2xl bg-stone-200 hover:bg-stone-300 text-stone-700 text-sm font-bold cursor-pointer">關閉</button>
             </div>
         </div>
     </div>
