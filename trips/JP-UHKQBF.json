@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T12:39:21.651Z",
+  "updatedAt": "2026-12-23T13:19:57.203Z",
   "syncCode": "JP-UHKQBF",
   "appState": {
     "tripCode": "JP-UHKQBF",
@@ -345,7 +345,7 @@
         "hotelDay": 1,
         "payer": "旅伴 1",
         "currency": "JPY",
-        "amount": 36000
+        "amount": 36399
       },
       {
         "id": "fx-hotel-day-2",
