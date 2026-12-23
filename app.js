@@ -1,12 +1,13 @@
-// 旅遊拼圖 Travel Puzzle 主程式 (v2.20)
+// 旅遊拼圖 Travel Puzzle 主程式 (v2.21)
 // 支援「手札拍立得旅程大廳」、「完整規劃模式」、「隨身行程檢視＋記帳模式」與「三層快取省流量架構」
 
-const APP_VERSION = 'v2.20';
+const APP_VERSION = 'v2.21';
 const STORAGE_KEY = 'travel_puzzle_jp_state_v1';
 const SAVED_TRIPS_KEY = 'travel_puzzle_saved_trips_v2';
 const GMAPS_TTL_CACHE_KEY = 'travel_puzzle_gmaps_ttl_cache_v1';
 const GMAPS_CACHE_TTL_MS = 30 * 24 * 60 * 60 * 1000; // 本機快取效期 30 天
 const JPY_RATE_CACHE_KEY = 'travel_puzzle_jpy_rate_cache_v1';
+const PHRASES_CACHE_KEY = 'travel_puzzle_phrases_v1';
 const CONFIG_KEY = 'travel_puzzle_jp_config_v1';
 const LEGACY_CONFIG_KEYS = ['travel_puzzle_config', 'jp_travel_config_v1', 'travelPuzzleConfig', 'travel_puzzle_api_keys', 'travel_puzzle_settings', 'tp_config_v1'];
 const DEFAULT_SYNC_CODE = 'JP-GPVMP6';
@@ -1971,25 +1972,27 @@ function undoLastRouteOptimization() {
 // 時間軸渲染（大尺寸實景圖卡片 ＋ 三層詳細交通車資卡片）
 // =========================================================
 function setSectionTwoTab(tab, persist = true) {
-    const normalized = tab === 'expense' ? 'expense' : 'itinerary';
+    const normalized = (tab === 'expense' || tab === 'phrases') ? tab : 'itinerary';
     appState.sectionTwoTab = normalized;
     const isItinerary = normalized === 'itinerary';
+    const isExpense = normalized === 'expense';
+    const isPhrases = normalized === 'phrases';
 
     document.getElementById('section2-itinerary-panel')?.classList.toggle('hidden', !isItinerary);
-    document.getElementById('section2-expense-panel')?.classList.toggle('hidden', isItinerary);
+    document.getElementById('section2-expense-panel')?.classList.toggle('hidden', !isExpense);
+    document.getElementById('section2-phrases-panel')?.classList.toggle('hidden', !isPhrases);
     document.getElementById('section2-itinerary-toolbar')?.classList.toggle('hidden', !isItinerary);
 
+    const activeCls = 'px-3 py-1 rounded-lg bg-indigoJp text-white shadow-2xs transition-all cursor-pointer';
+    const inactiveCls = 'px-3 py-1 rounded-lg text-stone-600 hover:text-indigoJp transition-all cursor-pointer';
     const itBtn = document.getElementById('section2-tab-itinerary-btn');
     const exBtn = document.getElementById('section2-tab-expense-btn');
-    if (itBtn && exBtn) {
-        itBtn.className = isItinerary
-            ? 'px-3 py-1 rounded-lg bg-indigoJp text-white shadow-2xs transition-all cursor-pointer'
-            : 'px-3 py-1 rounded-lg text-stone-600 hover:text-indigoJp transition-all cursor-pointer';
-        exBtn.className = !isItinerary
-            ? 'px-3 py-1 rounded-lg bg-indigoJp text-white shadow-2xs transition-all cursor-pointer'
-            : 'px-3 py-1 rounded-lg text-stone-600 hover:text-indigoJp transition-all cursor-pointer';
-    }
+    const phBtn = document.getElementById('section2-tab-phrases-btn');
+    if (itBtn) itBtn.className = isItinerary ? activeCls : inactiveCls;
+    if (exBtn) exBtn.className = isExpense ? activeCls : inactiveCls;
+    if (phBtn) phBtn.className = isPhrases ? activeCls : inactiveCls;
 
+    if (isPhrases) renderTravelPhrases();
     if (persist) saveState();
 }
 
@@ -4452,6 +4455,317 @@ function renderAll() {
     renderJpyRateStatus();
     setSectionTwoTab(appState.sectionTwoTab || 'itinerary', false);
     loadBuiltinRecommendations();
+}
+
+// =========================================================
+// 中日旅遊常用翻譯小卡（內建高頻情境・自訂小卡・Gemini 翻譯）
+// =========================================================
+const DEFAULT_TRAVEL_PHRASES = [
+    { id: 'ph-1', category: '住宿行李', zh: '請問入住前可以寄放行李嗎？', ja: 'チェックイン前に荷物を預かっていただけますか？', kana: 'ちぇっくいん まえに にもつを あずかって いただけますか？ (Check-in mae ni nimotsu o azukatte itadakemasu ka?)' },
+    { id: 'ph-2', category: '住宿行李', zh: '請問退房後可以寄放行李嗎？', ja: 'チェックアウト後に荷物を預かっていただけますか？', kana: 'ちぇっくあうと ごに にもつを あずかって いただけますか？ (Check-out go ni nimotsu o azukatte itadakemasu ka?)' },
+    { id: 'ph-3', category: '住宿行李', zh: '不好意思，我要辦理入住。', ja: 'すみません、チェックインをお願いします。', kana: 'すみません、ちぇっくいんを おねがいします (Sumimasen, check-in o onegaishimasu)' },
+    { id: 'ph-4', category: '住宿行李', zh: '可以幫我叫一輛計程車嗎？', ja: 'タクシーを呼んでいただけますか？', kana: 'たくしーを よんで いただけますか？ (Takushii o yonde itadakemasu ka?)' },
+    { id: 'ph-5', category: '餐飲點餐', zh: '請問有中文或英文菜單嗎？', ja: '中国語か英語のメニューはありますか？', kana: 'ちゅうごくご か えいごの めにゅーは ありますか？ (Chuugokugo ka eigo no menyuu wa arimasu ka?)' },
+    { id: 'ph-6', category: '餐飲點餐', zh: '不好意思，我要點這個。', ja: 'すみません、これを注文したいです。', kana: 'すみません、これを ちゅうもん したいです (Sumimasen, kore o chuumon shitai desu)' },
+    { id: 'ph-7', category: '餐飲點餐', zh: '請問可以不要加蔥／香菜嗎？', ja: 'ネギ／パクチーを抜いていただけますか？', kana: 'ねぎ／ぱくちーを ぬいて いただけますか？ (Negi / pakuchii o nuite itadakemasu ka?)' },
+    { id: 'ph-8', category: '餐飲點餐', zh: '不好意思，麻煩結帳（買單）。', ja: 'すみません、お会計をお願いします。', kana: 'すみません、おかいけいを おねがいします (Sumimasen, okaikei o onegaishimasu)' },
+    { id: 'ph-9', category: '餐飲點餐', zh: '請問可以刷信用卡嗎？', ja: 'クレジットカードは使えますか？', kana: 'くれじっとかーどは つかえますか？ (Kurejitto kaado wa tsukaemasu ka?)' },
+    { id: 'ph-10', category: '購物退稅', zh: '請問這裡可以辦理退稅（免稅）嗎？', ja: 'こちらは免税手続きができますか？', kana: 'こちらは めんぜいてつづきが できますか？ (Kochira wa menzei tetsuzuki ga dekimasu ka?)' },
+    { id: 'ph-11', category: '購物退稅', zh: '請問可以給我一個袋子嗎？', ja: '袋をいただけますか？', kana: 'ふくろを いただけますか？ (Fukuro o itadakemasu ka?)' },
+    { id: 'ph-12', category: '購物退稅', zh: '請問有更大／更小的尺寸嗎？', ja: 'もう少し大きい／小さいサイズはありますか？', kana: 'もうすこし おおきい／ちいさい さいずは ありますか？ (Mou sukoshi ookii / chiisai saizu wa arimasu ka?)' },
+    { id: 'ph-13', category: '購物退稅', zh: '請問這個多少錢？', ja: 'これはいくらですか？', kana: 'これは いくらですか？ (Kore wa ikura desu ka?)' },
+    { id: 'ph-14', category: '交通問路', zh: '請問往這個方向的月台在哪裡？', ja: 'この方面のホームはどこですか？', kana: 'この ほうめんの ほーむは どこですか？ (Kono houmen no hoomu wa doko desu ka?)' },
+    { id: 'ph-15', category: '交通問路', zh: '請問可以使用 JR PASS 嗎？', ja: 'JRパスは使えますか？', kana: 'JRぱすは つかえますか？ (JR pasu wa tsukaemasu ka?)' },
+    { id: 'ph-16', category: '交通問路', zh: '請問廁所在哪裡？', ja: 'トイレはどこですか？', kana: 'といれは どこですか？ (Toire wa doko desu ka?)' },
+    { id: 'ph-17', category: '緊急常用', zh: '不好意思，請問可以幫我一下嗎？', ja: 'すみません、少し手伝っていただけますか？', kana: 'すみません、すこし てつだって いただけますか？ (Sumimasen, sukoshi tetsudatte itadakemasu ka?)' },
+    { id: 'ph-18', category: '緊急常用', zh: '不好意思，可以請您說慢一點嗎？', ja: 'もう少しゆっくり話していただけますか？', kana: 'もうすこし ゆっくり はなして いただけますか？ (Mou sukoshi yukkuri hanashite itadakemasu ka?)' },
+    { id: 'ph-19', category: '緊急常用', zh: '不好意思，我聽不太懂日文。', ja: 'すみません、日本語があまり分かりません。', kana: 'すみません、にほんごが あまり わかりません (Sumimasen, nihongo ga amari wakarimasen)' }
+];
+
+const PHRASE_CATEGORIES = ['全部', '住宿行李', '餐飲點餐', '購物退稅', '交通問路', '緊急常用', '自訂小卡'];
+const PHRASE_CATEGORY_ICON = {
+    '住宿行李': '🏨',
+    '餐飲點餐': '🍜',
+    '購物退稅': '🛍️',
+    '交通問路': '🚉',
+    '緊急常用': '🆘',
+    '自訂小卡': '⭐'
+};
+
+let activePhraseCategory = '全部';
+let activeFullscreenPhrase = null;
+
+function loadTravelPhrases() {
+    try {
+        const raw = localStorage.getItem(PHRASES_CACHE_KEY);
+        if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed;
+        }
+    } catch (e) {
+        // 忽略損壞快取，改用預設小卡
+    }
+    return DEFAULT_TRAVEL_PHRASES.map(p => ({ ...p }));
+}
+
+function saveTravelPhrases(list) {
+    try {
+        localStorage.setItem(PHRASES_CACHE_KEY, JSON.stringify(list));
+    } catch (e) {}
+}
+
+function setPhraseCategoryFilter(cat) {
+    activePhraseCategory = cat || '全部';
+    renderTravelPhrases();
+}
+
+function renderTravelPhrases() {
+    const filterEl = document.getElementById('phrase-category-filters');
+    const gridEl = document.getElementById('phrase-cards-grid');
+    if (!gridEl) return;
+
+    const phrases = loadTravelPhrases();
+
+    if (filterEl) {
+        filterEl.innerHTML = PHRASE_CATEGORIES.map(cat => {
+            const isActive = cat === activePhraseCategory;
+            const count = cat === '全部' ? phrases.length : phrases.filter(p => p.category === cat).length;
+            const icon = PHRASE_CATEGORY_ICON[cat] || '📚';
+            return `<button type="button" onclick="setPhraseCategoryFilter('${cat}')" class="px-3 py-1 rounded-full border font-bold transition-colors cursor-pointer ${isActive ? 'bg-indigoJp text-white border-indigoJp shadow-2xs' : 'bg-white hover:bg-washi text-stone-600 border-stone-200'}">${icon} ${cat} <span class="text-[10px] opacity-80">${count}</span></button>`;
+        }).join('');
+    }
+
+    const filtered = activePhraseCategory === '全部'
+        ? phrases
+        : phrases.filter(p => p.category === activePhraseCategory);
+
+    if (!filtered.length) {
+        gridEl.innerHTML = '<div class="col-span-full text-xs text-stone-400 py-8 text-center bg-washi rounded-xl border border-[#E5DEC9]">此分類目前沒有小卡，歡迎使用上方表單自行新增或以 Gemini 翻譯！</div>';
+        return;
+    }
+
+    gridEl.innerHTML = filtered.map(p => {
+        const icon = PHRASE_CATEGORY_ICON[p.category] || '⭐';
+        return `
+            <div class="bg-white rounded-2xl border border-[#DFD7C5] p-4 shadow-2xs flex flex-col justify-between gap-3 hover:border-indigoJp/50 transition-colors">
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigoJp/10 text-indigoJp">${icon} ${escapeExpenseHtml(p.category)}</span>
+                        <button type="button" onclick="deleteTravelPhrase('${escapeExpenseHtml(p.id)}')" title="刪除此小卡" class="text-stone-400 hover:text-vermilion text-xs font-bold cursor-pointer">✕</button>
+                    </div>
+                    <p class="text-xs font-bold text-stone-600">${escapeExpenseHtml(p.zh)}</p>
+                    <p onclick="openPhraseFullscreenModal('${escapeExpenseHtml(p.id)}')" class="font-serif font-bold text-base text-indigoJp leading-snug cursor-pointer hover:text-vermilion transition-colors" title="點擊放大給店員看">${escapeExpenseHtml(p.ja)}</p>
+                    ${p.kana ? `<p class="text-[11px] text-stone-500 leading-relaxed break-words">${escapeExpenseHtml(p.kana)}</p>` : ''}
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-stone-100 text-[11px]">
+                    <button type="button" onclick="openPhraseFullscreenModal('${escapeExpenseHtml(p.id)}')" class="px-2 py-1 rounded-lg bg-indigoJp text-white font-bold hover:bg-vermilion transition-colors cursor-pointer">🔍 放大給店員看</button>
+                    <button type="button" onclick="speakJapanesePhrase('${escapeExpenseHtml(p.id)}')" class="px-2 py-1 rounded-lg bg-washi hover:bg-amber-100 text-indigoJp border border-stone-200 font-bold cursor-pointer">🔊 發音</button>
+                    <button type="button" onclick="copyJapanesePhrase('${escapeExpenseHtml(p.id)}')" class="px-2 py-1 rounded-lg bg-white hover:bg-stone-100 text-stone-600 border border-stone-200 font-bold cursor-pointer">📋 複製</button>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+async function translatePhraseWithGemini() {
+    const zhIn = document.getElementById('phrase-new-zh');
+    const jaIn = document.getElementById('phrase-new-ja');
+    const kanaIn = document.getElementById('phrase-new-kana');
+    const statusEl = document.getElementById('phrase-ai-status');
+    const btn = document.getElementById('phrase-ai-translate-btn');
+
+    const zhText = (zhIn?.value || '').trim();
+    if (!zhText) {
+        if (statusEl) {
+            statusEl.className = 'text-[11px] font-bold text-amber-700';
+            statusEl.textContent = '⚠️ 請先輸入要翻譯的中文句子';
+        }
+        return;
+    }
+
+    const key = (userConfig.geminiKey || '').trim();
+    if (!key) {
+        if (statusEl) {
+            statusEl.className = 'text-[11px] font-bold text-amber-700';
+            statusEl.textContent = '⚠️ 請先於「🔑 API 設定」綁定 Gemini API Key（或直接手動填入日文）';
+        }
+        return;
+    }
+
+    if (btn) {
+        btn.disabled = true;
+        btn.textContent = '⏳ AI 翻譯中...';
+    }
+    if (statusEl) {
+        statusEl.className = 'text-[11px] font-bold text-indigoJp';
+        statusEl.textContent = '✨ 正在呼叫 Gemini 翻譯成自然禮貌日文...';
+    }
+
+    try {
+        const prompt = `請將以下台灣繁體中文旅遊句子翻譯成「日本店員聽起來自然且有禮貌的日文」，並附上平假名與羅馬拼音。請只回傳純 JSON 物件（不要包含 markdown 標記或額外說明），格式為：{"ja":"日文句子","kana":"平假名讀音","romaji":"羅馬拼音"}\n句子：${zhText}`;
+        const candidateModels = ['gemini-2.5-flash', 'gemini-3-flash-preview'];
+        let parsed = null;
+        let lastErr = 'Gemini 回傳格式異常';
+
+        for (const model of candidateModels) {
+            const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+            });
+            const data = await resp.json();
+            if (!resp.ok) {
+                lastErr = data?.error?.message || `HTTP ${resp.status}`;
+                if (resp.status === 400 || resp.status === 401 || resp.status === 403) break;
+                continue;
+            }
+            const rawText = (data?.candidates?.[0]?.content?.parts?.[0]?.text || '').trim();
+            const cleaned = rawText.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+            const objMatch = cleaned.match(/\{[\s\S]*\}/);
+            if (objMatch) {
+                const candidate = JSON.parse(objMatch[0]);
+                if (candidate && candidate.ja) {
+                    parsed = candidate;
+                    break;
+                }
+            }
+        }
+
+        if (!parsed || !parsed.ja) throw new Error(lastErr);
+        if (jaIn) jaIn.value = String(parsed.ja).trim();
+        const combinedReading = [parsed.kana, parsed.romaji ? `(${parsed.romaji})` : ''].filter(Boolean).join(' ').trim();
+        if (kanaIn) kanaIn.value = combinedReading;
+        if (statusEl) {
+            statusEl.className = 'text-[11px] font-bold text-emerald-700';
+            statusEl.textContent = '✅ 已完成翻譯！確認內容無誤後按下「＋ 新增小卡」即可保存';
+        }
+    } catch (err) {
+        if (statusEl) {
+            statusEl.className = 'text-[11px] font-bold text-red-700';
+            statusEl.textContent = `❌ AI 翻譯失敗：${err.message}`;
+        }
+    } finally {
+        if (btn) {
+            btn.disabled = false;
+            btn.textContent = '✨ AI 翻譯成日文';
+        }
+    }
+}
+
+function addCustomTravelPhrase() {
+    const catSel = document.getElementById('phrase-new-category');
+    const zhIn = document.getElementById('phrase-new-zh');
+    const jaIn = document.getElementById('phrase-new-ja');
+    const kanaIn = document.getElementById('phrase-new-kana');
+    const statusEl = document.getElementById('phrase-ai-status');
+
+    const category = catSel?.value || '自訂小卡';
+    const zh = (zhIn?.value || '').trim();
+    const ja = (jaIn?.value || '').trim();
+    const kana = (kanaIn?.value || '').trim();
+    if (!zh || !ja) {
+        if (statusEl) {
+            statusEl.className = 'text-[11px] font-bold text-amber-700';
+            statusEl.textContent = '⚠️ 請至少填入中文與日文內容後再新增小卡';
+        }
+        return;
+    }
+
+    const list = loadTravelPhrases();
+    list.unshift({ id: 'ph-' + Date.now(), category, zh, ja, kana, isCustom: true });
+    saveTravelPhrases(list);
+
+    if (zhIn) zhIn.value = '';
+    if (jaIn) jaIn.value = '';
+    if (kanaIn) kanaIn.value = '';
+    if (statusEl) {
+        statusEl.className = 'text-[11px] font-bold text-emerald-700';
+        statusEl.textContent = `✅ 已新增小卡「${zh}」並儲存於本機！`;
+    }
+    if (activePhraseCategory !== '全部' && activePhraseCategory !== category) {
+        activePhraseCategory = '全部';
+    }
+    renderTravelPhrases();
+}
+
+function deleteTravelPhrase(id) {
+    const list = loadTravelPhrases().filter(p => p.id !== id);
+    saveTravelPhrases(list);
+    renderTravelPhrases();
+}
+
+function resetTravelPhrasesToDefault() {
+    saveTravelPhrases(DEFAULT_TRAVEL_PHRASES.map(p => ({ ...p })));
+    activePhraseCategory = '全部';
+    const statusEl = document.getElementById('phrase-ai-status');
+    if (statusEl) {
+        statusEl.className = 'text-[11px] font-bold text-indigoJp';
+        statusEl.textContent = '↺ 已恢復預設常用旅遊日文小卡';
+    }
+    renderTravelPhrases();
+}
+
+function openPhraseFullscreenModal(id) {
+    const found = loadTravelPhrases().find(p => p.id === id);
+    if (!found) return;
+    activeFullscreenPhrase = found;
+    const catEl = document.getElementById('phrase-fs-category');
+    const jaEl = document.getElementById('phrase-fs-ja');
+    const kanaEl = document.getElementById('phrase-fs-kana');
+    const zhEl = document.getElementById('phrase-fs-zh');
+    if (catEl) catEl.textContent = `${PHRASE_CATEGORY_ICON[found.category] || '⭐'} ${found.category}`;
+    if (jaEl) jaEl.textContent = found.ja;
+    if (kanaEl) kanaEl.textContent = found.kana || '';
+    if (zhEl) zhEl.textContent = found.zh;
+    document.getElementById('phrase-fullscreen-modal')?.classList.remove('hidden');
+}
+
+function closePhraseFullscreenModal() {
+    document.getElementById('phrase-fullscreen-modal')?.classList.add('hidden');
+    activeFullscreenPhrase = null;
+}
+
+function speakJapaneseText(text) {
+    if (!text) return;
+    try {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'ja-JP';
+            utter.rate = 0.9;
+            window.speechSynthesis.speak(utter);
+        }
+    } catch (e) {}
+}
+
+function speakJapanesePhrase(id) {
+    const found = loadTravelPhrases().find(p => p.id === id);
+    if (found?.ja) speakJapaneseText(found.ja);
+}
+
+function speakPhraseFromFullscreen() {
+    if (activeFullscreenPhrase?.ja) speakJapaneseText(activeFullscreenPhrase.ja);
+}
+
+function copyJapanesePhrase(id) {
+    const found = loadTravelPhrases().find(p => p.id === id);
+    if (!found?.ja) return;
+    navigator.clipboard?.writeText(found.ja);
+    const statusEl = document.getElementById('phrase-ai-status');
+    if (statusEl) {
+        statusEl.className = 'text-[11px] font-bold text-indigoJp';
+        statusEl.textContent = `📋 已複製日文：「${found.ja}」`;
+    }
+}
+
+function copyPhraseFromFullscreen() {
+    if (!activeFullscreenPhrase?.ja) return;
+    navigator.clipboard?.writeText(activeFullscreenPhrase.ja);
+    const copyBtn = document.getElementById('phrase-fs-copy-btn');
+    if (copyBtn) {
+        copyBtn.textContent = '✅ 已複製！';
+        setTimeout(() => { copyBtn.textContent = '📋 複製日文'; }, 1500);
+    }
 }
 
 function bootTravelPuzzleApp() {
