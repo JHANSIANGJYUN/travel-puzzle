@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T13:28:47.508Z",
+  "updatedAt": "2026-12-23T13:33:00.769Z",
   "syncCode": "JP-UHKQBF",
   "appState": {
     "tripCode": "JP-UHKQBF",
@@ -39,7 +39,7 @@
     "jrPassId2": "jr-haruka-oneway",
     "jrPassStartDay2": 1,
     "activeDay": 4,
-    "timelineViewMode": "single",
+    "timelineViewMode": "overview",
     "sectionTwoTab": "itinerary",
     "jrPassCostOverrideJpy": null,
     "dayStartTimes": {
