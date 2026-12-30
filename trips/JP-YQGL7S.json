@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T12:44:25.605Z",
+  "updatedAt": "2026-12-30T13:08:44.544Z",
   "syncCode": "JP-YQGL7S",
   "appState": {
     "tripCode": "JP-YQGL7S",
@@ -40,9 +40,9 @@
     "useSecondJrPass": true,
     "jrPassId2": "jr-haruka-oneway",
     "jrPassStartDay2": 1,
-    "activeDay": 4,
+    "activeDay": 1,
     "timelineViewMode": "single",
-    "sectionTwoTab": "expense",
+    "sectionTwoTab": "itinerary",
     "jrPassCostOverrideJpy": null,
     "dayStartTimes": {
       "1": "20:15",
@@ -64,12 +64,22 @@
       "4": true
     },
     "activitiesByDay": {
-      "1": [],
+      "1": [
+        {
+          "id": "act-1798635342173",
+          "title": "道頓堀一蘭拉麵",
+          "tag": "美食逛街",
+          "duration": 60,
+          "note": ""
+        }
+      ],
       "2": [],
       "3": [],
       "4": []
     },
-    "manualTransitMinutes": {},
+    "manualTransitMinutes": {
+      "1|關西國際機場 (KIX)|Via Inn Shin Osaka West": 64
+    },
     "routeCache": {
       "TRANSIT|關西國際機場 (KIX)|東橫INN 大阪難波西": {
         "minutes": 73,
