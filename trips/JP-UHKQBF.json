@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T13:33:00.769Z",
+  "updatedAt": "2026-12-30T12:54:46.389Z",
   "syncCode": "JP-UHKQBF",
   "appState": {
     "tripCode": "JP-UHKQBF",
@@ -38,7 +38,7 @@
     "useSecondJrPass": false,
     "jrPassId2": "jr-haruka-oneway",
     "jrPassStartDay2": 1,
-    "activeDay": 4,
+    "activeDay": 1,
     "timelineViewMode": "overview",
     "sectionTwoTab": "itinerary",
     "jrPassCostOverrideJpy": null,
@@ -57,7 +57,7 @@
       "6": "東橫INN 新大阪東口"
     },
     "dropLuggageFirst": {
-      "1": false,
+      "1": true,
       "2": false,
       "3": false,
       "4": true
@@ -65,18 +65,21 @@
     "activitiesByDay": {
       "1": [
         {
-          "id": "act-1795322568142",
-          "title": "AEON 新高岡",
-          "tag": "美食逛街",
-          "duration": 90,
-          "note": ""
-        },
-        {
           "id": "act-1795435257716",
           "title": "麵屋大河",
           "tag": "美食逛街",
           "duration": 60,
           "note": ""
+        },
+        {
+          "id": "act-1795322568142",
+          "title": "新高岡駅",
+          "tag": "美食逛街",
+          "duration": 15,
+          "note": "",
+          "foodNotes": "",
+          "noticeNotes": "",
+          "shoppingList": []
         }
       ],
       "2": [
@@ -89,6 +92,13 @@
           "foodNotes": "",
           "noticeNotes": "",
           "shoppingList": []
+        },
+        {
+          "id": "act-1798634979788",
+          "title": "新高岡",
+          "tag": "美食逛街",
+          "duration": 90,
+          "note": ""
         }
       ],
       "3": [
@@ -125,7 +135,9 @@
       ]
     },
     "manualTransitMinutes": {
-      "4|金澤東口站前微笑尊貴飯店|SMART PLACE INN Kyoto Nijojo-mae Station": 150
+      "4|金澤東口站前微笑尊貴飯店|SMART PLACE INN Kyoto Nijojo-mae Station": 150,
+      "1|小松機場 (KMQ)|新高岡駅": 60,
+      "1|新高岡駅|麵屋大河": 20
     },
     "routeCache": {
       "TRANSIT|關西國際機場 (KIX)|東橫INN 大阪難波西": {
@@ -349,7 +361,7 @@
       }
     },
     "trashBin": [],
-    "trashDrawerOpen": false,
+    "trashDrawerOpen": true,
     "jpyRate": 0.215,
     "fixedExpenses": [
       {
