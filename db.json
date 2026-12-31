@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T09:12:56+09:00",
+  "updatedAt": "2027-01-01T08:56:17+09:00",
   "jrPasses": [
     {
       "id": "jr-kansai-mini-3",
@@ -386,7 +386,7 @@
       "airport": "關西國際機場 (KIX)",
       "terminal": "T1",
       "time": "08:10",
-      "aircraft": "A330-300",
+      "aircraft": "A350-900",
       "region": "kansai"
     },
     "CI157": {
@@ -464,9 +464,9 @@
     "IT240": {
       "airline": "台灣虎航 Tigerair Taiwan",
       "airport": "福岡機場 (FUK)",
-      "terminal": "International",
+      "terminal": "國際航廈",
       "time": "06:45",
-      "aircraft": "A320",
+      "aircraft": "A320neo",
       "region": "kyushu"
     },
     "IT241": {
@@ -480,7 +480,7 @@
     "IT230": {
       "airline": "台灣虎航 Tigerair Taiwan",
       "airport": "那霸機場 (OKA)",
-      "terminal": "International",
+      "terminal": "國際航廈",
       "time": "06:50",
       "aircraft": "A320neo",
       "region": "okinawa"
@@ -655,10 +655,10 @@
     },
     "BR192": {
       "airline": "長榮航空 EVA Air",
-      "airport": "羽田機場 (HND)",
+      "airport": "東京羽田機場 (HND)",
       "terminal": "T3",
       "time": "07:30",
-      "aircraft": "787-10",
+      "aircraft": "A330-300",
       "region": "kanto"
     },
     "BR191": {
@@ -736,9 +736,9 @@
     "BR116": {
       "airline": "長榮航空 EVA Air",
       "airport": "新千歲機場 (CTS)",
-      "terminal": "International",
+      "terminal": "國際航廈",
       "time": "09:30",
-      "aircraft": "787-9",
+      "aircraft": "B777-300ER",
       "region": "hokkaido"
     },
     "BR115": {
@@ -832,9 +832,9 @@
     "CI110": {
       "airline": "中華航空 China Airlines",
       "airport": "福岡機場 (FUK)",
-      "terminal": "International",
+      "terminal": "國際航廈",
       "time": "06:50",
-      "aircraft": "A330-300",
+      "aircraft": "A321neo",
       "region": "kyushu"
     },
     "CI111": {
@@ -1121,8 +1121,8 @@
       "airline": "樂桃航空 Peach Aviation",
       "airport": "成田國際機場 (NRT)",
       "terminal": "T1",
-      "time": "02:10",
-      "aircraft": "A320",
+      "time": "09:35",
+      "aircraft": "A320neo",
       "region": "kanto"
     },
     "MM922": {
@@ -1142,10 +1142,10 @@
       "region": "kansai"
     },
     "Z2124": {
-      "airline": "菲律賓亞航 AirAsia",
+      "airline": "亞洲航空 AirAsia",
       "airport": "成田國際機場 (NRT)",
       "terminal": "T2",
-      "time": "11:40",
+      "time": "11:25",
       "aircraft": "A320",
       "region": "kanto"
     },
@@ -2076,12 +2076,16 @@
       "category": "傳統祭典",
       "title": "十日戎",
       "wikiJa": "十日えびす",
-      "location": "今宮戎神社、今宮戎站",
+      "location": "大阪今宮戎神社",
       "dateLabel": "1月9日至11日",
       "duration": 60,
       "isIndoor": false,
       "desc": "祈求商業繁盛的慶典，可領取笹竹，體驗正宗關西商人文化。",
-      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Osaka_Castle_03bs3200.jpg/960px-Osaka_Castle_03bs3200.jpg?utm_source=ja.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Osaka_Castle_03bs3200.jpg/960px-Osaka_Castle_03bs3200.jpg?utm_source=ja.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "type": "event",
+      "tag": "開運祈福",
+      "periodText": "1月冬季限定",
+      "note": "祈求生意興隆的盛大祭典，可向福娘領取吉祥物「福笹」。"
     },
     {
       "id": "ev-kansai-3",
@@ -2202,16 +2206,16 @@
       "category": "傳統祭典",
       "title": "札幌雪祭",
       "wikiJa": "さっぽろ雪まつり",
-      "location": "地下鐵大通站直結",
+      "location": "札幌大通公園",
       "dateLabel": "2月上旬",
       "duration": 180,
       "isIndoor": false,
       "desc": "世界級冰雕盛事，大通會場壯觀巨型雪像，夜間點燈與小吃攤雲集。",
       "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Odori_Park_Sapporo_Snow_Festival_2007.JPG/330px-Odori_Park_Sapporo_Snow_Festival_2007.JPG?utm_source=ja.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
       "type": "event",
-      "tag": "傳統祭典",
+      "tag": "冰雪祭典",
       "periodText": "2月冬季限定",
-      "note": "大通會場巨型雪雕震撼力十足，夜間點燈後更具奇幻感。"
+      "note": "世界級冰雕盛會，大通會場巨型雪雕與薄野冰雕必看。"
     },
     {
       "id": "ev-kyushu-1",
@@ -2413,16 +2417,16 @@
       "category": "賞花紅葉",
       "title": "宮島紅葉谷公園",
       "wikiJa": "紅葉谷公園",
-      "location": "宮島棧橋步行20分鐘",
+      "location": "廣島宮島（嚴島神社）",
       "dateLabel": "11月中下旬",
-      "duration": 120,
+      "duration": 180,
       "isIndoor": false,
       "desc": "嚴島神社後方的紅葉勝地，可順道品嚐楓葉饅頭與現烤牡蠣。",
       "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Himeji_castle_in_may_2015.jpg/960px-Himeji_castle_in_may_2015.jpg?utm_source=ja.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "type": "event",
-      "tag": "楓紅名所",
-      "periodText": "10月下旬限定",
-      "note": "約700株楓樹染紅溪谷，與嚴島神社大鳥居一同遊覽最為經典。"
+      "type": "spot",
+      "tag": "海上鳥居",
+      "periodText": "10月秋季限定",
+      "note": "島上紅葉谷公園約700株楓樹，與海上大鳥居交相輝映。"
     },
     {
       "id": "ev-sanyo-2",
@@ -2463,12 +2467,12 @@
       "months": [
         7
       ],
-      "tag": "夏日祭典",
+      "tag": "傳統祭典",
       "periodText": "7月夏季限定",
       "location": "京都市區（八坂神社周邊）",
       "title": "祇園祭",
       "duration": 180,
-      "note": "日本三大祭之首，建議穿著浴衣前往，宵山期間人潮眾多。",
+      "note": "日本三大祭之首，建議預約山鉾巡行觀賞席，避開人潮。",
       "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Gion_Matsuri_2017-5.jpg/330px-Gion_Matsuri_2017-5.jpg?utm_source=ja.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
@@ -2493,12 +2497,12 @@
         7,
         8
       ],
-      "tag": "光影花火",
+      "tag": "花火大會",
       "periodText": "7月夏季限定",
-      "location": "淺草隅田公園周邊",
+      "location": "淺草隅田川周邊",
       "title": "隅田川花火大會",
-      "duration": 120,
-      "note": "日本歷史最悠久花火，建議在淺草站周邊提早卡位或預約餐廳。",
+      "duration": 90,
+      "note": "東京歷史最悠久花火，建議在晴空塔或淺草寺周邊觀賞。",
       "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/2012%E5%B9%B4%E9%9A%85%E7%94%B0%E5%B7%9D%E8%8A%B1%E7%81%AB%E5%A4%A7%E4%BC%9A.jpg/330px-2012%E5%B9%B4%E9%9A%85%E7%94%B0%E5%B7%9D%E8%8A%B1%E7%81%AB%E5%A4%A7%E4%BC%9A.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
@@ -2559,7 +2563,7 @@
       "location": "福岡櫛田神社周邊",
       "title": "博多祇園山笠",
       "duration": 120,
-      "note": "清晨壯觀的追山笠活動，建議住宿博多車站或中洲川端附近。",
+      "note": "壯觀的扛轎競速祭典，7/15清晨的「追山笠」是最高潮。",
       "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8b/H17_daikokunagare.jpg?utm_source=ja.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
     },
     {
@@ -2675,11 +2679,11 @@
         11
       ],
       "tag": "神話祭典",
-      "periodText": "農曆10月（約國曆10-11月）",
+      "periodText": "10月秋季限定",
       "location": "島根出雲大社",
       "title": "出雲大社神在祭",
       "duration": 120,
-      "note": "傳說全國神明聚集於此，氣氛莊嚴肅穆，是體驗日本神話的最佳時機。"
+      "note": "全國神明集結之月，氣氛莊嚴，是祈求良緣的最佳時機。"
     },
     {
       "id": "auto-sanin-17-3113",
@@ -2698,16 +2702,17 @@
     {
       "id": "auto-shikoku-18-39291",
       "region": "shikoku",
-      "type": "event",
+      "type": "spot",
       "months": [
+        10,
         11
       ],
-      "tag": "夜間點燈",
-      "periodText": "11月下旬",
-      "location": "JR高松站搭乘巴士15分鐘",
+      "tag": "名園紅葉",
+      "periodText": "10月秋季限定",
+      "location": "香川栗林公園",
       "title": "栗林公園秋季點燈",
       "duration": 90,
-      "note": "國家特別名勝，夜間燈光映照紅葉與湖面，呈現神祕的日式美學。"
+      "note": "米其林三星景點，秋季夜間點燈倒映在湖面美不勝收。"
     },
     {
       "id": "auto-shikoku-19-38828",
@@ -4034,12 +4039,12 @@
       "months": [
         10
       ],
-      "tag": "傳統祭典",
-      "periodText": "10月限定",
-      "location": "單軌列車首里站步行15分",
+      "tag": "琉球文化",
+      "periodText": "10月秋季限定",
+      "location": "那霸首里城公園",
       "title": "首里城祭",
       "duration": 150,
-      "note": "重現琉球王朝豪華的冊封儀式與遊行，是了解沖繩歷史的最佳時機。"
+      "note": "重現琉球王朝時代的冊封儀式，傳統服飾巡遊非常吸睛。"
     },
     {
       "id": "auto-okinawa-14-21096",
@@ -4301,30 +4306,31 @@
       "region": "chubu",
       "type": "event",
       "months": [
-        1
+        1,
+        2
       ],
-      "tag": "季節祭典",
-      "periodText": "1月冬季限定",
-      "location": "岐阜白川鄉合掌村",
+      "tag": "世界遺產",
+      "periodText": "1-2月冬季限定",
+      "location": "白川鄉合掌造集落",
       "title": "白川鄉冬季點燈",
       "duration": 180,
-      "note": "童話般的雪景，點燈採完全預約制，需提早規劃接駁巴士。"
+      "note": "童話般的雪地燈火，採完全預約制，需提前報名抽籤。"
     },
     {
       "id": "auto-tohoku-14-42954",
       "region": "tohoku",
-      "type": "event",
+      "type": "spot",
       "months": [
         1,
         2,
         3
       ],
-      "tag": "自然奇景",
-      "periodText": "1月冬季限定",
-      "location": "JR山形站轉乘巴士至藏王溫泉",
+      "tag": "奇幻雪景",
+      "periodText": "1-2月冬季限定",
+      "location": "山形藏王溫泉",
       "title": "藏王樹冰點燈",
       "duration": 120,
-      "note": "搭乘纜車觀賞被稱為「雪怪」的樹冰，夜間點燈更顯神祕魔幻。"
+      "note": "搭乘纜車觀賞「雪怪」奇景，夜間點燈更增添神祕感。"
     },
     {
       "id": "auto-sanyo-16-22235",
@@ -5729,12 +5735,12 @@
       "months": [
         1
       ],
-      "tag": "花季",
-      "periodText": "1月下旬限定",
-      "location": "名護城公園（建議自駕）",
+      "tag": "最早櫻花",
+      "periodText": "1月冬季限定",
+      "location": "名護中央公園",
       "title": "名護櫻花祭",
-      "duration": 120,
-      "note": "沖繩特有寒緋櫻，色澤鮮艷，可俯瞰名護市景與海景。"
+      "duration": 90,
+      "note": "全日本最早盛開的寒緋櫻，深粉色花朵沿著登山道綻放。"
     },
     {
       "id": "auto-okinawa-13-62291",
@@ -7284,6 +7290,177 @@
       "title": "金刀比羅宮初詣",
       "duration": 180,
       "note": "挑戰1368階石級參拜，新年期間人潮洶湧，可購買黃金守護符。"
+    },
+    {
+      "id": "auto-kansai-2-82464",
+      "region": "kansai",
+      "type": "spot",
+      "months": [
+        10
+      ],
+      "tag": "秋季楓紅",
+      "periodText": "10月下旬限定",
+      "location": "嵐山（嵯峨野觀光鐵道）",
+      "title": "嵐山紅葉小火車",
+      "duration": 120,
+      "note": "10月下旬開始轉紅，建議提前一個月在官網預訂車票。"
+    },
+    {
+      "id": "auto-kanto-4-61238",
+      "region": "kanto",
+      "type": "event",
+      "months": [
+        1,
+        2
+      ],
+      "tag": "冬季點燈",
+      "periodText": "1-2月冬季限定",
+      "location": "足利花卉公園",
+      "title": "光之花庭園",
+      "duration": 120,
+      "note": "日本三大燈節之一，500萬盞LED打造夢幻紫藤花海。"
+    },
+    {
+      "id": "auto-kanto-5-449",
+      "region": "kanto",
+      "type": "spot",
+      "months": [
+        10
+      ],
+      "tag": "自然景觀",
+      "periodText": "10月秋季限定",
+      "location": "國營常陸海濱公園",
+      "title": "茨城掃帚草嘉年華",
+      "duration": 150,
+      "note": "3萬株掃帚草由綠轉紅，與湛藍大海形成強烈對比。"
+    },
+    {
+      "id": "auto-hokkaido-7-74532",
+      "region": "hokkaido",
+      "type": "event",
+      "months": [
+        7
+      ],
+      "tag": "夏季花海",
+      "periodText": "7月夏季限定",
+      "location": "富良野富田農場",
+      "title": "富良野薰衣草季",
+      "duration": 120,
+      "note": "7月中旬為最佳賞花期，別忘了品嚐限定薰衣草霜淇淋。"
+    },
+    {
+      "id": "auto-hokkaido-8-79899",
+      "region": "hokkaido",
+      "type": "spot",
+      "months": [
+        10
+      ],
+      "tag": "溫泉紅葉",
+      "periodText": "10月秋季限定",
+      "location": "定山溪溫泉區",
+      "title": "定山溪紅葉周遊",
+      "duration": 240,
+      "note": "札幌近郊紅葉名所，推薦搭乘紅葉纜車俯瞰溪谷美景。"
+    },
+    {
+      "id": "auto-kyushu-10-12317",
+      "region": "kyushu",
+      "type": "event",
+      "months": [
+        1,
+        2
+      ],
+      "tag": "冬季點燈",
+      "periodText": "1-2月冬季限定",
+      "location": "長崎新地中華街",
+      "title": "長崎燈會",
+      "duration": 90,
+      "note": "慶祝農曆新年的盛會，1.5萬盞燈籠將長崎街道染成金紅。"
+    },
+    {
+      "id": "auto-kyushu-11-86293",
+      "region": "kyushu",
+      "type": "spot",
+      "months": [
+        10
+      ],
+      "tag": "秋季花季",
+      "periodText": "10月秋季限定",
+      "location": "大分久住花公園",
+      "title": "久住高原大波斯菊",
+      "duration": 120,
+      "note": "在阿蘇連山背景下，百萬株大波斯菊盛開極其壯觀。"
+    },
+    {
+      "id": "auto-chubu-15-97304",
+      "region": "chubu",
+      "type": "spot",
+      "months": [
+        10
+      ],
+      "tag": "高山紅葉",
+      "periodText": "10月秋季限定",
+      "location": "上高地（河童橋）",
+      "title": "上高地秋季散策",
+      "duration": 300,
+      "note": "10月落葉松轉為金黃，是登山健行與攝影的最佳時機。"
+    },
+    {
+      "id": "auto-tohoku-17-82556",
+      "region": "tohoku",
+      "type": "spot",
+      "months": [
+        10
+      ],
+      "tag": "溪谷紅葉",
+      "periodText": "10月秋季限定",
+      "location": "宮城鳴子峽",
+      "title": "鳴子峽紅葉隧道",
+      "duration": 90,
+      "note": "拍攝電車駛出隧道穿過紅葉峽谷的經典畫面，人氣極高。"
+    },
+    {
+      "id": "auto-sanyo-18-48476",
+      "region": "sanyo",
+      "type": "event",
+      "months": [
+        7
+      ],
+      "tag": "庭園點燈",
+      "periodText": "7月夏季限定",
+      "location": "岡山後樂園",
+      "title": "幻想庭園",
+      "duration": 90,
+      "note": "日本三大名園夏季夜間特別開放，蠟燭與燈光點亮園林。"
+    },
+    {
+      "id": "auto-sanin-21-31255",
+      "region": "sanin",
+      "type": "event",
+      "months": [
+        1,
+        2
+      ],
+      "tag": "沙丘點燈",
+      "periodText": "1-2月冬季限定",
+      "location": "鳥取沙丘",
+      "title": "鳥取沙丘幻境",
+      "duration": 60,
+      "note": "在廣闊沙丘上佈置大型燈飾，冬季星空與燈火共舞。"
+    },
+    {
+      "id": "auto-shikoku-22-16662",
+      "region": "shikoku",
+      "type": "event",
+      "months": [
+        1
+      ],
+      "tag": "傳統競技",
+      "periodText": "1月冬季限定",
+      "location": "愛媛宇和島鬥牛場",
+      "title": "宇和島定期鬥牛",
+      "duration": 120,
+      "note": "日本罕見的鬥牛比賽，正月場所氣氛熱烈，極具震撼力。"
     }
   ],
   "stations": [
