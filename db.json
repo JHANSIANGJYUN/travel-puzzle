@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T08:58:58+09:00",
+  "updatedAt": "2026-12-31T09:12:56+09:00",
   "jrPasses": [
     {
       "id": "jr-kansai-mini-3",
@@ -2056,16 +2056,16 @@
       "category": "光影花火",
       "title": "大阪光之文藝復興",
       "wikiJa": "OSAKA光のルネサンス",
-      "location": "大阪市役所至中之島公園",
+      "location": "大阪地鐵淀屋橋站至市役所周邊",
       "dateLabel": "12月中下旬",
-      "duration": 90,
+      "duration": 120,
       "isIndoor": false,
       "desc": "大阪中之島藝術牆面投影，鄰近北濱復古咖啡廳，冬季浪漫必訪。",
       "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/2019_OSAKA_Hikari-Renaissance01-r.jpg/960px-2019_OSAKA_Hikari-Renaissance01-r.jpg?utm_source=ja.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
       "type": "event",
       "tag": "光影花火",
       "periodText": "12月冬季限定",
-      "note": "中之島水岸光雕秀，從地鐵淀屋橋站或北濱站步行即可抵達。"
+      "note": "中之島水都光雕投影極其震撼，建議從淀屋橋站步行至會場。"
     },
     {
       "id": "ev-kansai-2",
@@ -2111,18 +2111,18 @@
         12
       ],
       "category": "光影花火",
-      "title": "足利花卉公園 光之花庭園",
+      "title": "足利花卉公園光之花庭園",
       "wikiJa": "あしかがフラワーパーク",
       "location": "JR富田站步行約13分鐘",
       "dateLabel": "冬季限定",
-      "duration": 150,
+      "duration": 180,
       "isIndoor": false,
       "desc": "日本三大燈節，500萬盞LED打造光之藤花，適合從東京當日往返。",
       "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Japanese_wisteria%2C_Ashikaga_Flower_Park_13.jpg/330px-Japanese_wisteria%2C_Ashikaga_Flower_Park_13.jpg?utm_source=ja.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
       "type": "event",
       "tag": "光影花火",
-      "periodText": "12月至1月限定",
-      "note": "日本三大燈節，500萬盞LED打造夢幻紫藤花隧道，防寒措施必備。"
+      "periodText": "12月至1月冬季",
+      "note": "日本三大燈節之一，以光影重現紫藤花海，建議傍晚前抵達。"
     },
     {
       "id": "ev-kanto-2",
@@ -2271,16 +2271,16 @@
       "category": "光影花火",
       "title": "豪斯登堡光之王國",
       "wikiJa": "ハウステンボス",
-      "location": "長崎豪斯登堡",
+      "location": "JR豪斯登堡站直結",
       "dateLabel": "冬季點燈",
-      "duration": 240,
+      "duration": 300,
       "isIndoor": false,
       "desc": "1300萬盞燈飾打造世界最大規模燈節，3D投影與白銀世界極致華麗。",
       "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Huis_Ten_Bosch_-_01.jpg/330px-Huis_Ten_Bosch_-_01.jpg?utm_source=ja.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
       "type": "event",
       "tag": "光影花火",
-      "periodText": "12月冬季限定",
-      "note": "世界級規模燈飾與聖誕市集，搭乘JR特急豪斯登堡號直達。"
+      "periodText": "12月至1月冬季",
+      "note": "世界最大級1300萬盞燈飾，運河遊船與光之噴泉秀不容錯過。"
     },
     {
       "id": "ev-chubu-1",
@@ -2413,16 +2413,16 @@
       "category": "賞花紅葉",
       "title": "宮島紅葉谷公園",
       "wikiJa": "紅葉谷公園",
-      "location": "宮島（嚴島神社周邊）",
+      "location": "宮島棧橋步行20分鐘",
       "dateLabel": "11月中下旬",
-      "duration": 150,
+      "duration": 120,
       "isIndoor": false,
       "desc": "嚴島神社後方的紅葉勝地，可順道品嚐楓葉饅頭與現烤牡蠣。",
       "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Himeji_castle_in_may_2015.jpg/960px-Himeji_castle_in_may_2015.jpg?utm_source=ja.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "type": "spot",
-      "tag": "自然紅葉",
-      "periodText": "10月下旬",
-      "note": "約700株楓樹染紅，與大鳥居相映，需注意潮汐時間以利拍照。"
+      "type": "event",
+      "tag": "楓紅名所",
+      "periodText": "10月下旬限定",
+      "note": "約700株楓樹染紅溪谷，與嚴島神社大鳥居一同遊覽最為經典。"
     },
     {
       "id": "ev-sanyo-2",
@@ -2541,11 +2541,11 @@
         12
       ],
       "tag": "光影花火",
-      "periodText": "12月冬季限定",
-      "location": "大通公園（地下鐵大通站直結）",
+      "periodText": "12月至1月冬季",
+      "location": "JR札幌站南口站前廣場",
       "title": "札幌白色燈樹節",
       "duration": 60,
-      "note": "札幌冬季代表性燈飾，搭配慕尼黑聖誕市集極具異國氣氛。"
+      "note": "大通公園與站前通被璀璨燈飾點亮，搭配雪景非常有聖誕氣氛。"
     },
     {
       "id": "auto-kyushu-6-13163",
@@ -2821,11 +2821,11 @@
         11
       ],
       "tag": "傳統祭典",
-      "periodText": "10月下旬",
-      "location": "那霸市首里城公園",
+      "periodText": "10月下旬限定",
+      "location": "單軌列車首里站步行15分鐘",
       "title": "首里城復興祭",
-      "duration": 150,
-      "note": "重現琉球王朝時代的冊封儀式與遊行，可深入體驗琉球文化。"
+      "duration": 120,
+      "note": "重現琉球王朝時代的華麗遊行，夜晚有浪漫的萬串燈火點亮城廓。"
     },
     {
       "id": "auto-chubu-10-65845",
@@ -2891,18 +2891,19 @@
       "region": "sanyo",
       "type": "event",
       "months": [
+        4,
         7,
         8,
         9,
         10,
         11
       ],
-      "tag": "光影花火",
-      "periodText": "8月夏季",
-      "location": "JR岡山站轉乘路面電車",
+      "tag": "浪漫櫻花",
+      "periodText": "4月春季限定",
+      "location": "JR岡山站步行25分鐘",
       "title": "岡山後樂園幻想庭園",
       "duration": 90,
-      "note": "日本三大名園夏季夜間特別開放，燭光與燈影交織極美。"
+      "note": "日本三大名園之一，春季夜間特別開園，櫻花與古式建築相輝映。"
     },
     {
       "id": "auto-sanyo-15-97707",
@@ -2932,7 +2933,8 @@
       "location": "JR安來站搭乘免費接駁巴士",
       "title": "足立美術館",
       "duration": 150,
-      "note": "連續多年蟬聯日本第一庭園，秋楓與初雪景色如畫。"
+      "note": "連續多年蟬聯日本第一庭園，秋楓與初雪景色如畫。",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Adachi_Museum_of_Art10st3200.jpg/330px-Adachi_Museum_of_Art10st3200.jpg?utm_source=ja.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
       "id": "auto-shikoku-18-43687",
@@ -4061,12 +4063,12 @@
         1,
         2
       ],
-      "tag": "冬季限定",
-      "periodText": "1月至2月特定日",
+      "tag": "光影花火",
+      "periodText": "1月冬季限定",
       "location": "JR高山站轉乘濃飛巴士",
       "title": "白川鄉合掌村點燈",
-      "duration": 120,
-      "note": "需提前預約抽籤方可入場，宛如童話世界的雪中薑餅屋。"
+      "duration": 180,
+      "note": "宛如童話世界的薑餅屋雪景，採完全預約制，務必提前半年規劃。"
     },
     {
       "id": "auto-chubu-16-3124",
@@ -4311,18 +4313,18 @@
     {
       "id": "auto-tohoku-14-42954",
       "region": "tohoku",
-      "type": "spot",
+      "type": "event",
       "months": [
         1,
         2,
         3
       ],
-      "tag": "經典名勝",
+      "tag": "自然奇景",
       "periodText": "1月冬季限定",
-      "location": "山形藏王溫泉滑雪場",
+      "location": "JR山形站轉乘巴士至藏王溫泉",
       "title": "藏王樹冰點燈",
       "duration": 120,
-      "note": "震撼的雪怪景觀，搭乘藏王纜車至山頂車站即可近距離觀賞。"
+      "note": "搭乘纜車觀賞被稱為「雪怪」的樹冰，夜間點燈更顯神祕魔幻。"
     },
     {
       "id": "auto-sanyo-16-22235",
@@ -4884,12 +4886,12 @@
         4,
         5
       ],
-      "tag": "花季",
-      "periodText": "4月下旬至5月上旬",
-      "location": "弘前公園（JR弘前站轉乘巴士）",
+      "tag": "浪漫櫻花",
+      "periodText": "4月下旬限定",
+      "location": "JR弘前站轉乘巴士約15分鐘",
       "title": "弘前櫻花祭",
       "duration": 180,
-      "note": "著名的櫻花地毯（花筏）必看，5月初通常是落櫻最美時。"
+      "note": "必看護城河上的「櫻花地毯」，50多個品種櫻花同時綻放極其壯觀。"
     },
     {
       "id": "auto-sanyo-14-37469",
@@ -4941,12 +4943,12 @@
         3,
         4
       ],
-      "tag": "花季",
-      "periodText": "3月底至4月初",
-      "location": "JR栗林公園北口站",
+      "tag": "浪漫櫻花",
+      "periodText": "4月春季限定",
+      "location": "JR高松站步行約20分鐘",
       "title": "栗林公園春季點燈",
-      "duration": 90,
-      "note": "米其林三星名園，夜櫻倒映水面極美，需留意閉園時間。"
+      "duration": 120,
+      "note": "米其林三星景點，春季夜櫻倒映在南湖水面，如詩如畫。"
     },
     {
       "id": "auto-shikoku-19-56810",
@@ -5558,12 +5560,12 @@
       "months": [
         4
       ],
-      "tag": "櫻花季",
-      "periodText": "4月上旬限定",
-      "location": "地下鐵「九段下」站步行5分",
-      "title": "千鳥之淵 綠道夜櫻",
-      "duration": 60,
-      "note": "東京最美護城河櫻花，推薦租借小船從水面欣賞點燈。"
+      "tag": "浪漫櫻花",
+      "periodText": "4月春季限定",
+      "location": "地鐵九段下站步行5分鐘",
+      "title": "千鳥之淵綠道夜櫻",
+      "duration": 90,
+      "note": "護城河兩岸櫻花隧道，推薦租借小船從水面欣賞夢幻夜櫻。"
     },
     {
       "id": "auto-kanto-4-92411",
@@ -7170,6 +7172,118 @@
       "title": "栗林公園名勝散策",
       "duration": 100,
       "note": "米其林三星景點，9月適合體驗南湖划船，由JR栗林公園北口站步行。"
+    },
+    {
+      "id": "auto-kansai-1-34993",
+      "region": "kansai",
+      "type": "event",
+      "months": [
+        4
+      ],
+      "tag": "浪漫櫻花",
+      "periodText": "4月春季限定",
+      "location": "地鐵醍醐站步行約10分鐘",
+      "title": "醍醐寺靈寶館賞櫻",
+      "duration": 150,
+      "note": "豐臣秀吉舉辦「醍醐之花見」名所，巨大枝垂櫻是必看重點。"
+    },
+    {
+      "id": "auto-hokkaido-5-23437",
+      "region": "hokkaido",
+      "type": "event",
+      "months": [
+        10
+      ],
+      "tag": "楓紅名所",
+      "periodText": "10月秋季限定",
+      "location": "JR札幌站搭乘巴士約1小時",
+      "title": "定山溪溫泉紅葉周遊",
+      "duration": 240,
+      "note": "溪谷與紅橋交織的絕景，推薦搭乘紅葉纜車俯瞰整片金黃山巒。"
+    },
+    {
+      "id": "auto-kyushu-6-95061",
+      "region": "kyushu",
+      "type": "event",
+      "months": [
+        10
+      ],
+      "tag": "傳統祭典",
+      "periodText": "10月7-9日限定",
+      "location": "JR長崎站周邊及諏訪神社",
+      "title": "長崎宮日祭 (Nagasaki Kunchi)",
+      "duration": 180,
+      "note": "融合中西文化的華麗祭典，龍舞表演氣勢磅礡，需提前預約觀覽席。"
+    },
+    {
+      "id": "auto-okinawa-9-50605",
+      "region": "okinawa",
+      "type": "event",
+      "months": [
+        1
+      ],
+      "tag": "浪漫櫻花",
+      "periodText": "1月下旬限定",
+      "location": "名護城公園或八重岳櫻之森",
+      "title": "寒緋櫻花季",
+      "duration": 120,
+      "note": "全日本最早盛開的櫻花，深粉紅色的鐘形花朵與碧海相映成趣。"
+    },
+    {
+      "id": "auto-chubu-11-43061",
+      "region": "chubu",
+      "type": "event",
+      "months": [
+        4
+      ],
+      "tag": "傳統祭典",
+      "periodText": "4月14-15日限定",
+      "location": "JR高山站步行10分鐘",
+      "title": "春之高山祭",
+      "duration": 240,
+      "note": "日本最美三大祭典之一，華麗的屋台與機關人偶表演極具工藝價值。"
+    },
+    {
+      "id": "auto-sanin-16-99583",
+      "region": "sanin",
+      "type": "event",
+      "months": [
+        12
+      ],
+      "tag": "光影花火",
+      "periodText": "12月冬季限定",
+      "location": "JR鳥取站轉乘巴士約20分鐘",
+      "title": "鳥取砂丘幻境點燈",
+      "duration": 90,
+      "note": "在廣闊砂丘上設置的大型燈飾，搭配星空是山陰地區冬季絕景。"
+    },
+    {
+      "id": "auto-sanin-17-67655",
+      "region": "sanin",
+      "type": "event",
+      "months": [
+        4
+      ],
+      "tag": "浪漫櫻花",
+      "periodText": "4月春季限定",
+      "location": "JR松江站轉乘巴士約10分鐘",
+      "title": "松江城山公園賞櫻",
+      "duration": 120,
+      "note": "國寶松江城下的櫻花隧道，推薦搭乘堀川遊覽船從護城河觀賞。"
+    },
+    {
+      "id": "auto-shikoku-18-46172",
+      "region": "shikoku",
+      "type": "spot",
+      "months": [
+        1
+      ],
+      "tag": "傳統祭典",
+      "periodText": "1月元旦期間",
+      "location": "JR琴平站步行約20分鐘",
+      "title": "金刀比羅宮初詣",
+      "duration": 180,
+      "note": "挑戰1368階石級參拜，新年期間人潮洶湧，可購買黃金守護符。"
     }
   ],
   "stations": [
