@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T08:56:17+09:00",
+  "updatedAt": "2027-01-02T09:22:13+09:00",
   "jrPasses": [
     {
       "id": "jr-kansai-mini-3",
@@ -386,7 +386,7 @@
       "airport": "關西國際機場 (KIX)",
       "terminal": "T1",
       "time": "08:10",
-      "aircraft": "A350-900",
+      "aircraft": "A330-300",
       "region": "kansai"
     },
     "CI157": {
@@ -434,7 +434,7 @@
       "airport": "成田國際機場 (NRT)",
       "terminal": "T1",
       "time": "08:50",
-      "aircraft": "787-10",
+      "aircraft": "B787-10",
       "region": "kanto"
     },
     "BR197": {
@@ -480,9 +480,9 @@
     "IT230": {
       "airline": "台灣虎航 Tigerair Taiwan",
       "airport": "那霸機場 (OKA)",
-      "terminal": "國際航廈",
-      "time": "06:50",
-      "aircraft": "A320neo",
+      "terminal": "Intl",
+      "time": "06:35",
+      "aircraft": "A320",
       "region": "okinawa"
     },
     "IT231": {
@@ -561,8 +561,8 @@
       "airline": "星宇航空 STARLUX",
       "airport": "關西國際機場 (KIX)",
       "terminal": "T1",
-      "time": "13:55",
-      "aircraft": "A321neo",
+      "time": "10:15",
+      "aircraft": "A330neo",
       "region": "kansai"
     },
     "JX823": {
@@ -655,10 +655,10 @@
     },
     "BR192": {
       "airline": "長榮航空 EVA Air",
-      "airport": "東京羽田機場 (HND)",
+      "airport": "羽田機場 (HND)",
       "terminal": "T3",
       "time": "07:30",
-      "aircraft": "A330-300",
+      "aircraft": "B787-10",
       "region": "kanto"
     },
     "BR191": {
@@ -736,9 +736,9 @@
     "BR116": {
       "airline": "長榮航空 EVA Air",
       "airport": "新千歲機場 (CTS)",
-      "terminal": "國際航廈",
+      "terminal": "Intl",
       "time": "09:30",
-      "aircraft": "B777-300ER",
+      "aircraft": "B787-9",
       "region": "hokkaido"
     },
     "BR115": {
@@ -1086,11 +1086,11 @@
       "region": "kanto"
     },
     "CI116": {
-      "airline": "中華航空 CHINA AIRLINES",
+      "airline": "中華航空 China Airlines",
       "airport": "福岡機場 (FUK)",
       "terminal": "Intl",
-      "time": "20:00",
-      "aircraft": "A321neo",
+      "time": "16:30",
+      "aircraft": "A330-300",
       "region": "kyushu"
     },
     "CX530": {
@@ -1105,7 +1105,7 @@
       "airline": "樂桃航空 Peach Aviation",
       "airport": "關西國際機場 (KIX)",
       "terminal": "T2",
-      "time": "09:15",
+      "time": "09:35",
       "aircraft": "A320neo",
       "region": "kansai"
     },
@@ -2498,11 +2498,11 @@
         8
       ],
       "tag": "花火大會",
-      "periodText": "7月夏季限定",
-      "location": "淺草隅田川周邊",
+      "periodText": "8月最後一個週六",
+      "location": "淺草站或押上站步行",
       "title": "隅田川花火大會",
-      "duration": 90,
-      "note": "東京歷史最悠久花火，建議在晴空塔或淺草寺周邊觀賞。",
+      "duration": 180,
+      "note": "東京規模最大的花火大會，需提早數小時佔位，或預約屋形船觀賞。",
       "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/2012%E5%B9%B4%E9%9A%85%E7%94%B0%E5%B7%9D%E8%8A%B1%E7%81%AB%E5%A4%A7%E4%BC%9A.jpg/330px-2012%E5%B9%B4%E9%9A%85%E7%94%B0%E5%B7%9D%E8%8A%B1%E7%81%AB%E5%A4%A7%E4%BC%9A.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
     },
     {
@@ -2871,11 +2871,11 @@
         8
       ],
       "tag": "傳統祭典",
-      "periodText": "8月2日至7日",
-      "location": "JR青森站步行5分鐘",
+      "periodText": "8月2日-7日",
+      "location": "JR青森站步行10分鐘",
       "title": "青森睡魔祭",
-      "duration": 180,
-      "note": "東北三大祭之首，巨型燈籠遊行極具震撼力，建議早訂房。"
+      "duration": 120,
+      "note": "東北三大祭之首，巨型燈籠山車極具魄力，建議提早預訂住宿與觀覽席。"
     },
     {
       "id": "auto-tohoku-13-65695",
@@ -3703,8 +3703,8 @@
       "periodText": "8月第一個週日",
       "location": "那霸市國際通",
       "title": "萬人Eisa太鼓舞巡遊",
-      "duration": 120,
-      "note": "集結全沖繩的太鼓隊伍，在國際通進行震撼演出，遊客可參與體驗。"
+      "duration": 180,
+      "note": "沖繩傳統太鼓舞震撼人心，國際通會封街表演，建議站在騎樓遮陽觀賞。"
     },
     {
       "id": "auto-chubu-12-17393",
@@ -3757,11 +3757,11 @@
         8
       ],
       "tag": "傳統祭典",
-      "periodText": "8月12日至15日",
+      "periodText": "8月12日-15日",
       "location": "JR德島站周邊",
       "title": "德島阿波舞",
-      "duration": 240,
-      "note": "日本最具代表性的舞蹈祭典，全城瘋狂起舞，氣氛極佳。"
+      "duration": 180,
+      "note": "日本最著名的舞蹈祭典，全城瘋狂起舞，建議購買演舞場門票近距離感受。"
     },
     {
       "id": "auto-kansai-0-84675",
@@ -4309,12 +4309,12 @@
         1,
         2
       ],
-      "tag": "世界遺產",
-      "periodText": "1-2月冬季限定",
-      "location": "白川鄉合掌造集落",
+      "tag": "光影花火",
+      "periodText": "1-2月指定週末",
+      "location": "白川鄉合掌造聚落",
       "title": "白川鄉冬季點燈",
       "duration": 180,
-      "note": "童話般的雪地燈火，採完全預約制，需提前報名抽籤。"
+      "note": "夢幻如童話世界，採完全預約制，未預約者無法進入聚落，請提早半年規劃。"
     },
     {
       "id": "auto-tohoku-14-42954",
@@ -4339,12 +4339,12 @@
       "months": [
         1
       ],
-      "tag": "經典名勝",
+      "tag": "常態名勝",
       "periodText": "1月元旦期間",
-      "location": "宮島（JR宮島口站轉乘渡輪）",
-      "title": "嚴島神社初詣",
-      "duration": 150,
-      "note": "海上大鳥居與神社的元旦參拜，氛圍莊嚴且景色絕美。"
+      "location": "宮島棧橋步行15分鐘",
+      "title": "嚴島神社 初詣",
+      "duration": 120,
+      "note": "海上大鳥居配上新年氛圍極佳，需注意潮汐時間以決定觀賞角度。"
     },
     {
       "id": "auto-sanin-17-46027",
@@ -5414,9 +5414,9 @@
       "tag": "傳統祭典",
       "periodText": "1月10日前後",
       "location": "南海電鐵今宮戎站",
-      "title": "今宮戎神社十日戎",
+      "title": "今宮戎神社 十日戎",
       "duration": 120,
-      "note": "祈求生意興隆的盛大祭典，可感受關西熱情的商賈文化。"
+      "note": "大阪求商貿繁盛的盛大祭典，必看福娘發放吉祥物，人潮擁擠建議搭電車。"
     },
     {
       "id": "auto-kanto-4-37998",
@@ -5705,14 +5705,15 @@
       "region": "hokkaido",
       "type": "event",
       "months": [
-        7
+        7,
+        8
       ],
-      "tag": "花季",
-      "periodText": "7月夏季限定",
-      "location": "JR中富良野站搭乘接駁車",
-      "title": "富田農場薰衣草花海",
+      "tag": "花季賞景",
+      "periodText": "8月上旬",
+      "location": "JR中富良野站計程車5分",
+      "title": "富田農場 薰衣草花海",
       "duration": 120,
-      "note": "7月中旬為最佳賞花期，必嚐薰衣草霜淇淋，建議早晨造訪避開人潮。"
+      "note": "雖然7月最盛，8月初仍有晚開品種，必吃薰衣草霜淇淋並搭乘接駁車。"
     },
     {
       "id": "auto-kyushu-11-5830",
@@ -5735,12 +5736,12 @@
       "months": [
         1
       ],
-      "tag": "最早櫻花",
-      "periodText": "1月冬季限定",
-      "location": "名護中央公園",
+      "tag": "花季賞景",
+      "periodText": "1月下旬",
+      "location": "名護城公園",
       "title": "名護櫻花祭",
-      "duration": 90,
-      "note": "全日本最早盛開的寒緋櫻，深粉色花朵沿著登山道綻放。"
+      "duration": 120,
+      "note": "全日本最早盛開的寒緋櫻，深粉色花朵極具特色，適合自駕前往。"
     },
     {
       "id": "auto-okinawa-13-62291",
@@ -6004,10 +6005,10 @@
       ],
       "tag": "傳統祭典",
       "periodText": "8月16日限定",
-      "location": "京都市內各處可見",
+      "location": "京都市內各處皆可遠眺",
       "title": "五山送火（大文字燒）",
       "duration": 60,
-      "note": "京都夏季代表性儀式，建議在鴨川沿岸或高層飯店觀賞。"
+      "note": "京都夏季盂蘭盆節終點，建議在鴨川三角洲或高樓餐廳觀賞，氣氛肅穆。"
     },
     {
       "id": "auto-kanto-4-49892",
@@ -6868,8 +6869,8 @@
       "periodText": "8月上旬",
       "location": "JR大分站周邊",
       "title": "大分七夕祭",
-      "duration": 120,
-      "note": "巨大的武士燈籠遊行極具魄力，是九州夏季代表祭典。"
+      "duration": 90,
+      "note": "巨大的武士山車與市民舞蹈非常壯觀，最後一晚通常有花火大會。"
     },
     {
       "id": "auto-okinawa-12-23530",
@@ -6934,12 +6935,12 @@
       "months": [
         8
       ],
-      "tag": "光影花火",
+      "tag": "傳統祭典",
       "periodText": "8月上旬",
-      "location": "JR松江站步行15分鐘",
+      "location": "JR松江站周邊",
       "title": "松江水鄉祭花火大會",
       "duration": 120,
-      "note": "西日本最大級湖上煙火，萬發煙火在宍道湖面綻放。"
+      "note": "西日本最大級湖上花火，在宍道湖畔施放，萬發煙火倒映水面非常壯觀。"
     },
     {
       "id": "auto-sanin-26-95786",
@@ -7370,12 +7371,12 @@
         1,
         2
       ],
-      "tag": "冬季點燈",
-      "periodText": "1-2月冬季限定",
-      "location": "長崎新地中華街",
+      "tag": "光影花火",
+      "periodText": "農曆春節期間",
+      "location": "長崎新地中華街及周邊",
       "title": "長崎燈會",
-      "duration": 90,
-      "note": "慶祝農曆新年的盛會，1.5萬盞燈籠將長崎街道染成金紅。"
+      "duration": 120,
+      "note": "超過1.5萬盞燈籠點亮街道，充滿異國情調，推薦傍晚開始散步觀賞。"
     },
     {
       "id": "auto-kyushu-11-86293",
@@ -7461,6 +7462,104 @@
       "title": "宇和島定期鬥牛",
       "duration": 120,
       "note": "日本罕見的鬥牛比賽，正月場所氣氛熱烈，極具震撼力。"
+    },
+    {
+      "id": "auto-kanto-2-76076",
+      "region": "kanto",
+      "type": "event",
+      "months": [
+        6
+      ],
+      "tag": "花季賞景",
+      "periodText": "6月中旬",
+      "location": "JR原宿站步行10分鐘",
+      "title": "明治神宮御苑 菖蒲花季",
+      "duration": 90,
+      "note": "都會中的靜謐綠洲，150種菖蒲花盛開，建議早晨前往避開人潮。"
+    },
+    {
+      "id": "auto-hokkaido-4-40278",
+      "region": "hokkaido",
+      "type": "event",
+      "months": [
+        2
+      ],
+      "tag": "冬季祭典",
+      "periodText": "2月上旬",
+      "location": "地鐵大通站直結",
+      "title": "札幌雪祭（大通會場）",
+      "duration": 150,
+      "note": "世界級冰雕盛事，夜間點燈極美，務必準備防滑鞋與保暖衣物。"
+    },
+    {
+      "id": "auto-chubu-11-36574",
+      "region": "chubu",
+      "type": "event",
+      "months": [
+        8
+      ],
+      "tag": "傳統祭典",
+      "periodText": "8月中旬",
+      "location": "岐阜縣郡上八幡站",
+      "title": "郡上舞（徹夜祭）",
+      "duration": 240,
+      "note": "日本三大盆舞之一，盂蘭盆節期間會徹夜跳舞，歡迎遊客隨時加入。"
+    },
+    {
+      "id": "auto-tohoku-13-6542",
+      "region": "tohoku",
+      "type": "event",
+      "months": [
+        2
+      ],
+      "tag": "冬季祭典",
+      "periodText": "2月15-16日",
+      "location": "JR橫手站周邊",
+      "title": "橫手雪屋祭（Kamakura）",
+      "duration": 90,
+      "note": "擁有450年歷史，可在雪屋內喝甘酒吃烤麻糬，夜間點燈氣氛溫馨。"
+    },
+    {
+      "id": "auto-sanyo-15-79365",
+      "region": "sanyo",
+      "type": "event",
+      "months": [
+        8
+      ],
+      "tag": "花火大會",
+      "periodText": "8月上旬",
+      "location": "JR尾道站步行5分鐘",
+      "title": "尾道住吉花火大會",
+      "duration": 90,
+      "note": "在瀨戶內海水道施放，山城夜景與花火交織，是廣島夏日的代表作。"
+    },
+    {
+      "id": "auto-sanin-16-435",
+      "region": "sanin",
+      "type": "spot",
+      "months": [
+        2
+      ],
+      "tag": "常態名勝",
+      "periodText": "2月冬季雪景",
+      "location": "JR鳥取站搭乘巴士20分",
+      "title": "鳥取砂丘 雪之砂丘",
+      "duration": 90,
+      "note": "難得一見的沙漠雪景，銀白世界與日本海交會，拍照極美但風大極冷。"
+    },
+    {
+      "id": "auto-shikoku-19-97379",
+      "region": "shikoku",
+      "type": "event",
+      "months": [
+        8
+      ],
+      "tag": "傳統祭典",
+      "periodText": "8月9日-12日",
+      "location": "高知市內各處",
+      "title": "高知夜來祭（Yosakoi）",
+      "duration": 150,
+      "note": "充滿活力的鳴子響板舞蹈，服裝華麗且節奏感強，是四國夏日的熱血回憶。"
     }
   ],
   "stations": [
